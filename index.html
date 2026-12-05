@@ -2,326 +2,382 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffd249">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paycheck Calculator 2026 — Calculate Your Take-Home Pay</title>
-<meta name="description" content="Free paycheck calculator for 2026. Estimate your net take-home pay after federal income tax, Social Security, and Medicare. Works for hourly and salaried workers.">
+<meta name="description" content="Free paycheck calculator for 2026. Estimate your net take-home pay after federal income tax, Social Security, and Medicare. Works for hourly and salaried workers, all 50 states.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PaycheckLab">
+<meta property="og:title" content="Paycheck Calculator 2026 — What lands in your account">
+<meta property="og:description" content="Free 2026 take-home pay calculator: federal tax, Social Security, Medicare, state tax. Hourly or salaried.">
+<meta property="og:url" content="https://paychecklab.app/">
+<meta property="og:image" content="https://paychecklab.app/favicon-192.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://paychecklab.app/favicon-192.png">
 <link rel="canonical" href="https://paychecklab.app/">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","WebPage"],"name":"Paycheck Calculator 2026","url":"https://paychecklab.app/","description":"Free 2026 paycheck calculator: take-home pay after federal income tax, Social Security and Medicare. Hourly or salaried, all 50 states.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PaycheckLab","url":"https://paychecklab.app/"}}</script>
 <style>
 :root{
-  --ink:#0d1b2a; --ink-2:#425466; --ink-3:#7a8899;
-  --bg:#fbfcfd; --card:#ffffff; --line:#e3e8ef;
-
-  --brand:#0f5132; --brand-2:#157347; --brand-soft:#e8f3ec;
-  --accent:#0b7285;
-  --pos:#0f7b46; --neg:#b42318;
-  --shadow:0 1px 2px rgba(13,27,42,.06),0 8px 24px -8px rgba(13,27,42,.10);
-  --r:16px;
+  --bg:#ffd249;--field-2:#ffffff;--field-3:#ffc4ef;--field-4:#a4f6f8;--field-5:#f9a21f;
+  --ink:#0a0a0a;--muted:#4a3c08;--accent:#f53fd6;
+  --t-display:clamp(2.5rem,1.2rem + 4.4vw,4.75rem);   /* 40 -> 76 */
+  --t-head:clamp(1.75rem,1rem + 2.2vw,2.75rem);        /* 28 -> 44 */
+  --t-lead:clamp(1.25rem,1.1rem + .7vw,1.625rem);      /* 20 -> 26 */
+  --t-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);    /* 17 -> 19 */
+  --t-small:clamp(.8125rem,.79rem + .1vw,.875rem);     /* 13 -> 14 */
+  --pad:clamp(20px,4vw,64px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;
-  font-feature-settings:"cv02","cv03","cv04","cv11";
-  line-height:1.65;color:var(--ink);background:var(--bg);
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Epilogue,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:var(--t-body);line-height:1.5;color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
 
-/* ---- header ---- */
-header{padding:56px 0 32px;text-align:center}
-.badge{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.8125rem;font-weight:600;letter-spacing:.02em;
-  color:var(--brand);background:var(--brand-soft);
-  border:1px solid #cfe3d6;border-radius:999px;padding:5px 12px;margin-bottom:18px;
-}
-h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.03em;font-weight:800}
-h1 span{color:var(--brand)}
-.sub{color:var(--ink-2);font-size:clamp(1rem,2.4vw,1.15rem);margin-top:12px;max-width:44ch;margin-left:auto;margin-right:auto}
+.chapter{padding:clamp(36px,4.4vw,64px) var(--pad);display:flex;flex-direction:column;
+  justify-content:center;min-height:auto;border-top:2px solid var(--ink)}
+.chapter:first-of-type{border-top:0;min-height:auto}
+.c1{background:var(--bg)}.c2{background:var(--field-2)}.c3{background:var(--field-3)}
+.c4{background:var(--field-4)}.c5{background:var(--field-5)}
+.grid{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;
+  gap:clamp(22px,3vw,40px)}
 
-/* ---- card ---- */
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  box-shadow:var(--shadow);padding:clamp(20px,4vw,32px);margin:0 0 20px;
-}
-fieldset{border:0;margin:0 0 22px}
-fieldset:last-of-type{margin-bottom:0}
-legend{
-  font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
-  color:#5b6b7c;padding:0 0 10px;
-}
-label{display:block;font-weight:600;font-size:.86rem;color:var(--ink);margin:0 0 7px}
-.hint{font-weight:400;color:#5b6b7c;font-size:.875rem}
-input,select{
-  width:100%;padding:13px 14px;font-size:1rem;font-family:inherit;color:var(--ink);
-  border:1.5px solid var(--line);border-radius:11px;background:#fff;
-  transition:border-color .16s,box-shadow .16s;
-}
-input:hover,select:hover{border-color:#c9d2dd}
-input:focus,select:focus{
-  outline:none;border-color:var(--brand);
-  box-shadow:0 0 0 4px rgba(15,81,50,.12);
-}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a8899' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+h1{font-size:var(--t-display);font-weight:900;letter-spacing:-.035em;line-height:.96;max-width:16ch}
+h2{font-size:var(--t-head);font-weight:900;letter-spacing:-.03em;line-height:1.02;max-width:26ch}
+h3{font-size:var(--t-lead);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p.lead{font-size:var(--t-lead);max-width:44ch;line-height:1.35}
+small,.small{font-size:var(--t-small);line-height:1.5}
 
-button{
-  width:100%;margin-top:26px;padding:16px;font-size:1.05rem;font-weight:700;font-family:inherit;
-  letter-spacing:.01em;color:#fff;background:var(--brand);border:0;border-radius:12px;cursor:pointer;
-  box-shadow:0 1px 2px rgba(15,81,50,.2),0 6px 16px -6px rgba(15,81,50,.5);
-  transition:background .16s,transform .1s,box-shadow .16s;
-}
-button:hover{background:var(--brand-2)}
-button:active{transform:translateY(1px)}
-button:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(15,81,50,.22)}
+/* nav */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  font-size:var(--t-small);font-weight:500}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:var(--t-body);text-decoration:none}
+.topbar nav{display:flex;gap:clamp(12px,2vw,22px);flex-wrap:wrap}
+.topbar nav a{text-decoration:none;border-bottom:1.5px solid transparent;padding-bottom:1px}
+.topbar nav a:hover{border-bottom-color:var(--ink)}
 
-/* ---- results ---- */
-.results{display:none;margin-top:26px}
-.results.on{display:block;animation:rise .28s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr .9fr;gap:clamp(22px,3vw,48px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
 
-.big{
-  position:relative;text-align:center;padding:34px 20px 30px;border-radius:14px;margin-bottom:22px;
-  background:linear-gradient(150deg,#0b3f27 0%,#0f5132 55%,#157347 100%);
-  color:#fff;overflow:hidden;
-}
-.big::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 80% at 50% -20%,rgba(255,255,255,.18),transparent 60%);
-}
-.big .lbl{
-  position:relative;font-size:.8125rem;font-weight:700;text-transform:uppercase;
-  letter-spacing:.12em;opacity:.9;margin-bottom:10px;
-}
-.big .num{
-  position:relative;font-size:clamp(2.6rem,9vw,4.1rem);font-weight:800;
-  letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;
-}
-.big .per{position:relative;margin-top:12px;font-size:.95rem;opacity:.9;font-variant-numeric:tabular-nums}
+/* calculator */
+.calc{background:var(--ink);color:#fff;padding:clamp(18px,2.4vw,26px);
+  display:flex;flex-direction:column;gap:14px}
+.calc .out{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:900;letter-spacing:-.04em;line-height:1;
+  color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.calc .outsub{font-size:var(--t-small);color:#c9c9c9}
+.calc-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.calc-form{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:var(--t-small);color:#a8a8a8;font-weight:400;letter-spacing:0}
+.field input,.field select{width:100%;padding:10px 11px;font-family:inherit;font-size:1rem;
+  background:#1c1c1c;color:#fff;border:1px solid #3f3f3f;border-radius:2px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+.calc-btn{margin-top:4px;padding:13px;font-family:inherit;font-size:1rem;font-weight:700;
+  color:var(--ink);background:var(--accent);border:2px solid var(--ink);border-radius:2px;cursor:pointer}
+.calc-btn:hover{background:#ff5ee0}
+.calc-btn.big{font-size:1.06rem;padding:15px 18px;letter-spacing:-.01em}
+.calc table{width:100%;border-collapse:collapse;font-size:var(--t-small)}
+.calc td{padding:6px 0;border-bottom:1px solid #262626}
+.calc td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc tr.total td{border-bottom:0;border-top:1px solid #4a4a4a;padding-top:10px;font-weight:700}
+.calc details summary{cursor:pointer;font-size:var(--t-small);color:#c9c9c9;padding:4px 0}
+.calc details summary:hover{color:#fff}
 
-table{width:100%;border-collapse:collapse;font-size:1rem}
-td{padding:11px 2px;border-bottom:1px solid #eef1f5;color:var(--ink-2);font-size:1rem}
-td:first-child{color:var(--ink)}
-td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
-tr.total td{
-  border-top:2px solid var(--ink);border-bottom:0;font-weight:800;
-  padding-top:14px;font-size:1.02rem;color:var(--ink);
-}
-tr.net td{color:var(--pos);font-weight:800;font-size:1.05rem;border-bottom:0}
+/* cta */
+.cta-btn{display:inline-block;background:var(--accent);color:var(--ink);font-weight:900;
+  font-size:var(--t-head);letter-spacing:-.03em;text-decoration:none;padding:.42em .62em;
+  border:2px solid var(--ink);border-radius:2px;transition:background .12s}
+.cta-btn:hover{background:#ff5ee0}
 
-.note{
-  font-size:.875rem;color:#5b6b7c;margin-top:18px;padding-top:16px;
-  border-top:1px solid var(--line);line-height:1.6;max-width:62ch;
-}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,32px)}
+@media(max-width:900px){.feat{grid-template-columns:1fr}}
+.feat article{border-top:3px solid var(--ink);padding-top:14px}
+.feat h3{margin-bottom:8px}
+.feat p{font-size:var(--t-body);max-width:38ch}
 
-/* ---- copy ---- */
-h2{font-size:clamp(1.25rem,3vw,1.45rem);letter-spacing:-.015em;margin:52px 0 14px;font-weight:750}
-p{margin-bottom:14px;color:var(--ink-2);font-size:1.0625rem;max-width:68ch}
-.faq{border-bottom:1px solid var(--line);padding:18px 0}
-.faq:first-of-type{border-top:1px solid var(--line)}
-.faq h3{font-size:1.02rem;font-weight:700;margin-bottom:8px;color:var(--ink)}
-.faq p{margin:0;font-size:1.0625rem}
+/* stages */
+ol.stages{list-style:none;display:flex;border:2px solid var(--ink);flex-wrap:wrap}
+ol.stages li{flex:1 1 0;min-width:200px;padding:clamp(14px,2vw,22px);
+  border-right:2px solid var(--ink);display:flex;flex-direction:column;gap:6px}
+ol.stages li:last-child{border-right:0}
+ol.stages p{font-size:var(--t-small)}
 
-footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
-footer p{font-size:.875rem;color:#5b6b7c;margin-bottom:6px}
-footer a{color:var(--ink-3)}
+/* lists */
+.statelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.statelist a{padding:10px 12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  text-decoration:none;font-weight:500;font-size:var(--t-small);display:flex;justify-content:space-between;
+  align-items:center;gap:8px;transition:background .12s}
+.statelist a:hover{background:var(--field-5)}
+.statelist a span{opacity:.55;font-size:var(--t-small)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  border-left:2px solid var(--ink);border-top:2px solid var(--ink)}
+.tools a{padding:14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  text-decoration:none;font-weight:700;font-size:var(--t-body);transition:background .12s}
+.tools a:hover{background:var(--field-3)}
 
-@media(max-width:560px){
-  .row{grid-template-columns:1fr}
-  header{padding:24px 0 16px}
-  h1{font-size:1.9rem}
-  .sub{font-size:.9375rem;margin-top:8px}
-  .badge{margin-bottom:12px}
-  .card{padding:18px}
-  fieldset{margin-bottom:16px}
-}
-</style>
+/* faq */
+.faq{border-top:2px solid var(--ink)}
+.faq details{border-bottom:2px solid var(--ink)}
+.faq summary{cursor:pointer;font-weight:700;font-size:var(--t-lead);letter-spacing:-.01em;
+  padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:900;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{padding:0 0 18px;max-width:66ch}
+
+/* footer */
+footer.chapter{min-height:0;padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
+footer .name{font-weight:900;font-size:var(--t-head);letter-spacing:-.035em;line-height:1}
+footer nav{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap;font-size:var(--t-small)}
+footer a{border-bottom:1.5px solid transparent}
+footer a:hover{border-bottom-color:var(--ink)}
+
+/* motion: one reveal per chapter */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}}
+.sumwrap{display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap;
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:22px 0;margin-bottom:clamp(28px,4vw,52px)}
+.sumbig{font-size:var(--t-head);font-weight:900;line-height:1;letter-spacing:-.03em}
+.sumbig span{display:block;font-size:var(--t-small);font-weight:500;letter-spacing:0;margin-top:8px;opacity:.75}
+.sumbig.out span{opacity:1}
+.sumarrow{font-size:var(--t-head);font-weight:900;line-height:1}
+@media (max-width:520px){.sumwrap{gap:10px}.sumarrow{font-size:var(--t-lead)}}
+@media (max-width:640px){
+  .hero{gap:20px}
+  h1{font-size:clamp(34px,9.2vw,44px)}
+  .hero .lead{margin-top:10px;font-size:var(--t-body)}
+  .calc{padding:16px}
+  .out{font-size:var(--t-head)}
+  .calc-form{gap:8px}
+  .calc-btn.big{padding:14px;margin-top:10px}
+}.hide-s{display:none}@media (min-width:641px){.hide-s{display:block}}</style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="badge">2026 IRS brackets · Rev. Proc. 2025-32</div>
-  <h1>Paycheck <span>Calculator</span></h1>
-  <p class="sub">See exactly what lands in your account after federal tax, Social Security and Medicare.</p>
-</header>
 
-<div class="card">
-  <fieldset>
-    <legend>Your pay</legend>
-    <div class="row">
-      <div><label for="pay">Pay amount</label><input id="pay" type="number" inputmode="decimal" placeholder="4000" value="4000"></div>
-      <div><label for="freq">Pay frequency</label>
-        <select id="freq">
-          <option value="hourly">Per hour</option>
-          <option value="weekly">Per week</option>
-          <option value="biweekly">Every 2 weeks</option>
-          <option value="semimonthly">Twice a month</option>
-          <option value="monthly" selected>Per month</option>
-          <option value="annual">Per year</option>
-        </select>
+<section class="chapter c1">
+  <div class="grid">
+    <header class="topbar">
+      <a class="brand" href="/">PaycheckLab</a>
+      <nav><a href="#states">All 50 states</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/about/">About</a></nav>
+    </header>
+    <div class="hero">
+      <div>
+        <h1>What lands in your account.</h1>
+        <p class="lead hide-s">Gross pay in, real take-home out &mdash; 2026 IRS brackets, Social Security and Medicare, all 50 states.</p>
+      </div>
+
+      <div class="calc" role="region" aria-label="Paycheck calculator">
+        <div class="out" id="net">&mdash;</div>
+        <div class="outsub" id="netper">per month</div>
+        <div class="calc-form">
+          <div class="field"><label for="pay">Gross pay</label><input id="pay" type="number" inputmode="decimal" value="4000"></div>
+          <div class="field"><label for="freq">Frequency</label>
+            <select id="freq">
+              <option value="hourly">Per hour</option>
+              <option value="weekly">Per week</option>
+              <option value="biweekly">Every 2 weeks</option>
+              <option value="semimonthly">Twice a month</option>
+              <option value="monthly" selected>Per month</option>
+              <option value="annual">Per year</option>
+            </select>
+          </div>
+          <div class="field"><label for="status">Filing status</label>
+            <select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married, jointly</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="field"><label for="hours">Hours per week</label><input id="hours" type="number" inputmode="decimal" value="40"></div>
+          <div class="field"><label for="pretax">401(k) per year</label><input id="pretax" type="number" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="state">State tax</label><input id="state" type="number" inputmode="decimal" value="0" aria-describedby="statenote"></div>
+        </div>
+        <button class="calc-btn big" id="go" type="button">Recalculate my pay</button>
+        <div id="brkbox"><table hidden><tbody id="brk"></tbody></table></div>
+        <p class="outsub" id="statenote" style="margin-top:2px">State tax: percentage you enter, 0&ndash;13.3.</p>
       </div>
     </div>
-    <div class="row" style="margin-top:16px">
-      <div><label for="hours">Hours per week <span class="hint">if hourly</span></label><input id="hours" type="number" inputmode="decimal" value="40"></div>
-      <div><label for="status">Filing status</label>
-        <select id="status">
-          <option value="single" selected>Single</option>
-          <option value="mfj">Married filing jointly</option>
-          <option value="hoh">Head of household</option>
-        </select>
-      </div>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Deductions &amp; state tax</legend>
-    <div class="row">
-      <div><label for="pretax">Pre-tax 401(k) <span class="hint">per year</span></label><input id="pretax" type="number" inputmode="decimal" value="0" placeholder="e.g. 23000"></div>
-      <div><label for="state">State income tax <span class="hint">%</span></label><input id="state" type="number" inputmode="decimal" value="0" placeholder="0 if none"></div>
-    </div>
-  </fieldset>
-
-  <button id="go">Calculate my take-home pay</button>
-
-  <div class="results" id="res">
-    <div class="big">
-      <div class="lbl">Your take-home pay</div>
-      <div class="num" id="net">$0</div>
-      <div class="per" id="netper"></div>
-    </div>
-    <table><tbody id="brk"></tbody></table>
   </div>
+</section>
 
-  <p class="note">Estimate only. Uses 2026 federal brackets, the standard deduction and FICA. State tax is applied at the flat rate you enter — real state rules, local taxes and credits are not included. Verify with a tax professional before making decisions.</p>
-</div>
+<section class="chapter c2">
+  <div class="grid reveal">
+    <div class="sumwrap" aria-label="Example take-home split">
+      <div class="sumbig">$4,000<span>gross per month</span></div>
+      <div class="sumarrow">&rarr;</div>
+      <div class="sumbig out">$3,183<span>lands in the account</span></div>
+    </div>
+    <h2>What nobody tells you before you take the job.</h2>
+    <div class="feat">
+      <article>
+        <h3>What the offer actually pays</h3>
+        <p>A $75,000 salary is not $6,250 a month. Federal tax is progressive, FICA takes 7.65%, and your state takes another cut. Most offers lose 22&ndash;32% before they reach your account.</p>
+      </article>
+      <article>
+        <h3>Which state taxes you least</h3>
+        <p>Nine states have no wage income tax. Others take up to 13.3%. The difference on $80,000 is often more than $9,000 a year, before you count cost of living.</p>
+      </article>
+      <article>
+        <h3>How the next raise splits</h3>
+        <p>A $5,000 raise never lands as $5,000. In the 24% bracket, after FICA and state, you keep roughly 63&ndash;67 cents of each extra dollar.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-<h2>How this paycheck calculator works</h2>
-<p>Enter your gross pay and how often you're paid. The calculator annualizes your income, subtracts pre-tax deductions and the standard deduction, applies the 2026 federal income tax brackets, then adds Social Security (6.2% up to the wage cap) and Medicare (1.45% plus the 0.9% additional tax for high earners). It divides the result back down to your pay period.</p>
+<section class="chapter c3">
+  <div class="grid reveal">
+    <h2>Enter one number. Get four that matter.</h2>
+    <ol class="stages">
+      <li><h3>Annualize the pay</h3><p>Hourly, weekly, biweekly, twice-monthly, monthly or annual, all converted to one gross annual figure.</p></li>
+      <li><h3>Subtract pre-tax</h3><p>401(k) contributions reduce federal taxable income but not Social Security or Medicare.</p></li>
+      <li><h3>Apply 2026 brackets</h3><p>Seven brackets and the standard deduction: $16,100 single, $32,200 joint. Source: IRS Rev. Proc. 2025-32.</p></li>
+      <li><h3>Divide back down</h3><p>Net annual income becomes net per paycheck, per month, per hour &mdash; the number you budget with.</p></li>
+    </ol>
+  </div>
+</section>
 
-<h2>Frequently asked questions</h2>
-<div class="faq"><h3>Why is my take-home pay lower than my salary divided by 12?</h3><p>Because your gross pay isn't taxed as a flat percentage. Federal tax is progressive, and you also pay FICA (Social Security and Medicare) on nearly all of your wages. The combination typically removes 20–30% of gross pay depending on income and state.</p></div>
-<div class="faq"><h3>Does this include state income tax?</h3><p>Yes, but as a flat rate you enter yourself, because all 50 states differ. Look up your state's effective rate for a closer estimate. This calculator also assumes your 401(k) input is a pre-tax elective deferral (it reduces federal income tax but not Social Security or Medicare).</p></div>
-<div class="faq"><h3>Is this accurate for 2026?</h3><p>It uses the 2026 federal standard deduction and bracket thresholds from IRS Revenue Procedure 2025-32, plus current FICA rates. Tax law can change; always verify with the IRS or a professional.</p></div>
+<section class="chapter c4" id="states">
+  <div class="grid reveal">
+    <h2>Start with your state.</h2>
+    <div class="statelist">
+      <a href="/paycheck-calculator-arizona/">Arizona<span>2026</span></a>
+      <a href="/paycheck-calculator-california/">California<span>2026</span></a>
+      <a href="/paycheck-calculator-colorado/">Colorado<span>2026</span></a>
+      <a href="/paycheck-calculator-florida/">Florida<span>2026</span></a>
+      <a href="/paycheck-calculator-georgia/">Georgia<span>2026</span></a>
+      <a href="/paycheck-calculator-illinois/">Illinois<span>2026</span></a>
+      <a href="/paycheck-calculator-indiana/">Indiana<span>2026</span></a>
+      <a href="/paycheck-calculator-maryland/">Maryland<span>2026</span></a>
+      <a href="/paycheck-calculator-massachusetts/">Massachusetts<span>2026</span></a>
+      <a href="/paycheck-calculator-michigan/">Michigan<span>2026</span></a>
+      <a href="/paycheck-calculator-minnesota/">Minnesota<span>2026</span></a>
+      <a href="/paycheck-calculator-missouri/">Missouri<span>2026</span></a>
+      <a href="/paycheck-calculator-nevada/">Nevada<span>2026</span></a>
+      <a href="/paycheck-calculator-new-jersey/">New Jersey<span>2026</span></a>
+      <a href="/paycheck-calculator-new-york/">New York<span>2026</span></a>
+      <a href="/paycheck-calculator-north-carolina/">North Carolina<span>2026</span></a>
+      <a href="/paycheck-calculator-ohio/">Ohio<span>2026</span></a>
+      <a href="/paycheck-calculator-oregon/">Oregon<span>2026</span></a>
+      <a href="/paycheck-calculator-pennsylvania/">Pennsylvania<span>2026</span></a>
+      <a href="/paycheck-calculator-tennessee/">Tennessee<span>2026</span></a>
+      <a href="/paycheck-calculator-texas/">Texas<span>2026</span></a>
+      <a href="/paycheck-calculator-utah/">Utah<span>2026</span></a>
+      <a href="/paycheck-calculator-virginia/">Virginia<span>2026</span></a>
+      <a href="/paycheck-calculator-washington/">Washington<span>2026</span></a>
+      <a href="/paycheck-calculator-wisconsin/">Wisconsin<span>2026</span></a>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">Other calculators</h3>
+      <div class="tools">
+      <a href="/25-an-hour-is-how-much-a-year/">$25 an Hour Is How Much a Year in</a>
+      <a href="/biweekly-paycheck-calculator/">Biweekly Paycheck Calculator</a>
+      <a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a>
+      <a href="/how-much-is-taken-out-of-paycheck/">How Much Is Taken Out of a Paycheck in</a>
+      <a href="/salary-to-hourly-calculator/">Salary to Hourly Calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<footer>
-  <p>Tax figures: IRS Rev. Proc. 2025-32 (IR-2025-103), published October 2025.</p>
-  <p>&copy; 2026 PaycheckLab &middot; Not tax advice</p>
+<section class="chapter c5" id="how">
+  <div class="grid reveal">
+    <h2>Where the numbers come from.</h2>
+    <p class="lead" style="max-width:56ch">2026 federal brackets and the standard deduction come from IRS Revenue Procedure 2025-32 (IR-2025-103), published October 2025. FICA is 6.2% Social Security up to the $184,500 wage base plus 1.45% Medicare, with an extra 0.9% above $200,000 single or $250,000 joint.</p>
+    <p style="max-width:62ch">State figures come from each state revenue department's 2026 schedule. Where a state uses graduated rates, the calculator applies its top marginal rate and standard deduction: close enough to plan with, not close enough to file with. Local county and city taxes in Maryland, New York City and Ohio municipalities are not modelled.</p>
+    <p class="small" style="max-width:72ch">This is an estimate, not tax advice. Bonuses, RSUs, multiple jobs, self-employment, credits and itemised deductions all move the real number. Verify with a tax professional before signing anything.</p>
+  </div>
+</section>
+
+<section class="chapter c2" id="faq">
+  <div class="grid reveal">
+    <h2>Questions people ask after the first number.</h2>
+    <div class="faq">
+      <details open><summary>Why is take-home lower than salary divided by 12?</summary>
+        <p>Because gross pay is not taxed at one flat percentage. Federal income tax is progressive and applies to income after the standard deduction; FICA is taken on nearly all wages; and state tax is taken on top. Together they remove roughly 20&ndash;32% depending on income, filing status and state.</p></details>
+      <details><summary>Does it include state income tax?</summary>
+        <p>The homepage applies the flat rate you type. Each state page uses that state's actual 2026 rate schedule and standard deduction, including the nine states with no wage income tax. Local income taxes are not included.</p></details>
+      <details><summary>Is this accurate for 2026?</summary>
+        <p>Federal figures are the 2026 standard deduction and bracket thresholds published in IRS Rev. Proc. 2025-32, plus current FICA rates and wage base. Tax law changes; always verify with the IRS or a professional.</p></details>
+      <details><summary>Does a 401(k) reduce my Social Security tax?</summary>
+        <p>No. Pre-tax deferrals reduce federal income tax but FICA is calculated on gross wages, so Social Security and Medicare stay the same.</p></details>
+      <details><summary>Why does a raise feel smaller than it looks?</summary>
+        <p>Each extra dollar is taxed at your marginal rate, plus 7.65% FICA, plus state. In the 24% federal bracket a $1,000 raise typically lands as $630 to $670.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c3">
+  <div class="grid reveal">
+    <h2>Know the number before you say yes.</h2>
+    <p><a class="cta-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Calculate</a></p>
+  </div>
+</section>
+
+<footer class="chapter c1">
+  <div class="grid">
+    <div class="name">PaycheckLab</div>
+    <p class="small" style="max-width:56ch">Free take-home pay estimates for 2026. Built for US workers comparing offers, planning a move, or checking a first paycheck.</p>
+    <nav><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
+    <p class="small">&copy; 2026 PaycheckLab &middot; Not tax advice &middot; Tax figures: IRS Rev. Proc. 2025-32 (IR-2025-103)</p>
+  </div>
 </footer>
-</div>
 
 <script>
-
-// Verified 2026 IRS figures: Rev. Proc. 2025-32 / IR-2025-103. Std deduction: 16100/32200/24150. SS wage base 184500.
-const FED = {
-  single: [
-    [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
-    [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
-  ],
-  mfj: [
-    [24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24],
-    [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
-  ],
-  hoh: [
-    [17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24],
-    [256200, 0.32], [640600, 0.35], [Infinity, 0.37]
-  ]
-};
-const STD_DEDUCTION = { single: 16100, mfj: 32200, hoh: 24150 };
-const FICA_SS = 0.062; const FICA_SS_CAP = 184500; const FICA_MED = 0.0145;
-const ADDL_MED_THRESH = { single: 200000, mfj: 250000, hoh: 200000 };
-const ADDL_MED = 0.009;
-
-function calcFederal(taxable, status) {
-  let tax = 0, prev = 0;
-  for (const [cap, rate] of FED[status]) {
-    if (taxable > prev) {
-      const amt = Math.min(taxable, cap) - prev;
-      tax += amt * rate;
-      prev = cap;
-    } else break;
-  }
-  return tax;
-}
-function calcFICA(gross, status) {
-  const ss = Math.min(gross, FICA_SS_CAP) * FICA_SS;
-  const med = gross * FICA_MED;
-  const addl = Math.max(0, gross - ADDL_MED_THRESH[status]) * ADDL_MED;
-  return { ss, med, addl, total: ss + med + addl };
-}
-
+const FED={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]};
+const STD={single:16100,mfj:32200,hoh:24150};
+const SS=.062,SSCAP=184500,MED=.0145,ADDTH={single:200000,mfj:250000,hoh:200000},ADD=.009;
+function fed(t,s){let x=0,p=0;for(const[c,r]of FED[s]){if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return x;}
 function fmt(n){return "$"+Math.round(n).toLocaleString("en-US");}
-function annualize(pay, freq, hours){
-  let annual;
-  switch(freq){
-    case "hourly": annual = pay * hours * 52; break;
-    case "weekly": annual = pay * 52; break;
-    case "biweekly": annual = pay * 26; break;
-    case "semimonthly": annual = pay * 24; break;
-    case "monthly": annual = pay * 12; break;
-    default: annual = pay;
-  }
-  return annual;
-}
-function num(id, def){
-  const v = parseFloat(document.getElementById(id).value);
-  return (isFinite(v) ? v : def);
-}
-function periodsPerYear(freq){
-  return {hourly:52*40,weekly:52,biweekly:26,semimonthly:24,monthly:12,annual:1}[freq]||12;
-}
-var els = ["pay","freq","hours","status","pretax","state"];
+function num(id,d){const v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:d;}
+function ppy(f,h){return f==="hourly"?h*52:{weekly:52,biweekly:26,semimonthly:24,monthly:12,annual:1}[f]||12;}
 function calc(){
-  try { doCalc(); } catch(e) { /* ignore */ }
+  const pay=num("pay",0),f=document.getElementById("freq").value,h=num("hours",40),
+    s=document.getElementById("status").value,pre=Math.max(0,num("pretax",0)),
+    sr=Math.max(0,num("state",0))/100;
+  let g;
+  if(f==="hourly")g=pay*h*52; else if(f==="weekly")g=pay*52; else if(f==="biweekly")g=pay*26;
+  else if(f==="semimonthly")g=pay*24; else if(f==="monthly")g=pay*12; else g=pay;
+  const adj=Math.max(0,g-pre),tax=Math.max(0,adj-STD[s]),fedt=fed(tax,s);
+  const ss=Math.min(g,SSCAP)*SS,med=g*MED,add=Math.max(0,g-ADDTH[s])*ADD;
+  const st=adj*sr,tot=fedt+ss+med+add+st,net=adj-tot;
+  const n=ppy(f,h),per=net/n;
+  document.getElementById("net").textContent=fmt(per);
+  const lbl={hourly:"per hour",weekly:"per week",biweekly:"every 2 weeks",semimonthly:"twice a month",monthly:"per month",annual:"per year"}[f];
+  document.getElementById("netper").textContent=lbl+" · "+fmt(net)+" take-home per year";
+  const rows=[["Gross pay (annual)",g],["Pre-tax deductions",-pre],["Federal income tax",-fedt],
+    ["Social Security",-ss],["Medicare",-(med+add)],["State tax ("+num("state",0)+"%)",-st]];
+  let h2="";
+  for(const[l,v]of rows){if(v===0&&l.indexOf("Federal")<0)continue;h2+="<tr><td>"+l+"</td><td>"+(v<0?"-":"")+fmt(Math.abs(v))+"</td></tr>";}
+  h2+="<tr class='sum'><td>Everything taken out</td><td>"+fmt(tot)+"</td></tr>";
+  h2+="<tr class='sum'><td>Lands in your account</td><td>"+fmt(net)+"</td></tr>";
+  document.getElementById("brk").innerHTML=h2;
 }
-function doCalc(){
-  const pay = num("pay", 0);
-  const freq = document.getElementById("freq").value;
-  const hours = num("hours", 40);
-  const status = document.getElementById("status").value;
-  const pretax = Math.max(0, num("pretax", 0));
-  const stateInput = Math.max(0, num("state", 0));
-  const stateRate = stateInput/100;
-
-  const gross = annualize(pay, freq, hours);
-  const adjusted = Math.max(0, gross - pretax);
-  const taxable = Math.max(0, adjusted - STD_DEDUCTION[status]);
-  const fed = calcFederal(taxable, status);
-  const fica = calcFICA(gross, status); // FICA is on gross wages; 401(k) doesn't reduce it
-  const state = adjusted * stateRate;
-  const totalTax = fed + fica.total + state;
-  const net = adjusted - totalTax;
-
-  const ppy = freq==="hourly" ? hours*52 : periodsPerYear(freq);
-  const perLabel = {hourly:"per hour",weekly:"per week",biweekly:"every 2 weeks",semimonthly:"twice a month",monthly:"per month",annual:"per year"}[freq];
-  const netPer = net / ppy;
-
-  document.getElementById("net").textContent = fmt(netPer);
-  document.getElementById("netper").textContent = perLabel + " · " + fmt(net) + "/yr";
-
-  const rows = [
-    ["Gross pay (annual)", gross],
-    ["Pre-tax deductions", -pretax],
-    ["Federal income tax", -fed],
-    ["Social Security", -fica.ss],
-    ["Medicare", -fica.med + (fica.addl? -fica.addl:0)],
-    ["State tax ("+stateInput+"%)", -state],
-  ];
-  let html = "";
-  for(const [l,v] of rows){ if(v===0 && l!=="Federal income tax") continue; html += "<tr><td>"+l+"</td><td>"+(v<0?"-":"")+fmt(Math.abs(v))+"</td></tr>"; }
-  html += "<tr class='total'><td>Total tax</td><td>"+fmt(totalTax)+"</td></tr>";
-  html += "<tr class='net'><td>Annual take-home</td><td>"+fmt(net)+"</td></tr>";
-  document.getElementById("brk").innerHTML = html;
-  document.getElementById("res").classList.add("on");
-}
-
-document.getElementById("go").addEventListener("click", calc);
-els.forEach(function(id){
-  var el = document.getElementById(id);
-  if (el) el.addEventListener("input", calc), el.addEventListener("change", calc);
-});
-// show a result immediately so the page never looks inert
+document.getElementById("go").addEventListener("click",calc);
+document.querySelectorAll("#pay,#freq,#hours,#status,#pretax,#state").forEach(function(el){
+  el.addEventListener("input",calc);el.addEventListener("change",calc);});
 calc();
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
 </script>
 </body>
 </html>

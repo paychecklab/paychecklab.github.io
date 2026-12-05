@@ -1,0 +1,28 @@
+{
+ "name": "PaycheckLab \u2014 2026 Paycheck Calculator",
+ "short_name": "PaycheckLab",
+ "description": "Free 2026 take-home pay calculator: federal tax, Social Security, Medicare, all 50 states.",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#ffd249",
+ "theme_color": "#ffd249",
+ "icons": [
+  {
+   "src": "/favicon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/favicon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
