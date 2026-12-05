@@ -71,7 +71,7 @@ p{margin-bottom:12px;color:#333}
   </div>
 </div>
 <div class="row">
-  <div><label for="pretax">Pre-tax deductions / yr</label><input id="pretax" type="number" inputmode="decimal" value="0" placeholder="401k, health insurance"></div>
+  <div><label for="pretax">Pre-tax 401(k) / yr</label><input id="pretax" type="number" inputmode="decimal" value="0" placeholder="e.g. 23000"></div>
   <div><label for="state">State tax rate (%)</label><input id="state" type="number" inputmode="decimal" value="0" placeholder="e.g. 5 (leave 0 if none)"></div>
 </div>
 <button id="go">Calculate Take-Home Pay</button>
@@ -92,7 +92,7 @@ p{margin-bottom:12px;color:#333}
 
 <h2>Frequently asked questions</h2>
 <div class="faq"><h3>Why is my take-home pay lower than my salary divided by 12?</h3><p>Because your gross pay isn't taxed as a flat percentage. Federal tax is progressive, and you also pay FICA (Social Security and Medicare) on nearly all of your wages. The combination typically removes 20–30% of gross pay depending on income and state.</p></div>
-<div class="faq"><h3>Does this include state income tax?</h3><p>No. Because all 50 states differ, we let you enter a flat state tax rate. Check your state's rate for a closer estimate.</p></div>
+<div class="faq"><h3>Does this include state income tax?</h3><p>Yes, but as a flat rate you enter yourself, because all 50 states differ. Look up your state's effective rate for a closer estimate. This calculator also assumes your 401(k) input is a pre-tax elective deferral (it reduces federal income tax but not Social Security or Medicare).</p></div>
 <div class="faq"><h3>Is this accurate for 2026?</h3><p>It uses the 2026 federal standard deduction and bracket thresholds plus current FICA rates. Tax law can change; always verify with the IRS or a professional.</p></div>
 
 <script>
@@ -148,22 +148,27 @@ function annualize(pay, freq, hours){
   }
   return annual;
 }
+function num(id, def){
+  const v = parseFloat(document.getElementById(id).value);
+  return (isFinite(v) ? v : def);
+}
 function periodsPerYear(freq){
   return {hourly:52*40,weekly:52,biweekly:26,semimonthly:24,monthly:12,annual:1}[freq]||12;
 }
 document.getElementById("go").addEventListener("click", function(){
-  const pay = parseFloat(document.getElementById("pay").value)||0;
+  const pay = num("pay", 0);
   const freq = document.getElementById("freq").value;
-  const hours = parseFloat(document.getElementById("hours").value)||40;
+  const hours = num("hours", 40);
   const status = document.getElementById("status").value;
-  const pretax = parseFloat(document.getElementById("pretax").value)||0;
-  const stateRate = (parseFloat(document.getElementById("state").value)||0)/100;
+  const pretax = Math.max(0, num("pretax", 0));
+  const stateInput = Math.max(0, num("state", 0));
+  const stateRate = stateInput/100;
 
   const gross = annualize(pay, freq, hours);
   const adjusted = Math.max(0, gross - pretax);
   const taxable = Math.max(0, adjusted - STD_DEDUCTION[status]);
   const fed = calcFederal(taxable, status);
-  const fica = calcFICA(adjusted, status);
+  const fica = calcFICA(gross, status); // FICA is on gross wages; 401(k) doesn't reduce it
   const state = adjusted * stateRate;
   const totalTax = fed + fica.total + state;
   const net = adjusted - totalTax;
@@ -181,7 +186,7 @@ document.getElementById("go").addEventListener("click", function(){
     ["Federal income tax", -fed],
     ["Social Security", -fica.ss],
     ["Medicare", -fica.med + (fica.addl? -fica.addl:0)],
-    ["State tax ("+(stateRate*100).toFixed(1)+"%)", -state],
+    ["State tax ("+stateInput+"%)", -state],
   ];
   let html = "";
   for(const [l,v] of rows){ if(v===0 && l!=="Federal income tax") continue; html += "<tr><td>"+l+"</td><td>"+(v<0?"-":"")+fmt(Math.abs(v))+"</td></tr>"; }
