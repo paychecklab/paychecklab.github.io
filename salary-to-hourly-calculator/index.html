@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary to Hourly Calculator 2026</title>
+<meta name="description" content="Convert an annual salary to an hourly rate and per-paycheck pay for 2026, and learn why the 2,080-hour rule is not always right.">
+<link rel="canonical" href="https://paychecklab.app/salary-to-hourly-calculator/">
+<style>
+
+:root{
+  --ink:#0d1b2a; --ink-2:#425466; --ink-3:#7a8899;
+  --bg:#fbfcfd; --card:#ffffff; --line:#e3e8ef;
+
+  --brand:#0f5132; --brand-2:#157347; --brand-soft:#e8f3ec;
+  --accent:#0b7285;
+  --pos:#0f7b46; --neg:#b42318;
+  --shadow:0 1px 2px rgba(13,27,42,.06),0 8px 24px -8px rgba(13,27,42,.10);
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;
+  font-feature-settings:"cv02","cv03","cv04","cv11";
+  line-height:1.65;color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+/* ---- header ---- */
+header{padding:56px 0 32px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.8125rem;font-weight:600;letter-spacing:.02em;
+  color:var(--brand);background:var(--brand-soft);
+  border:1px solid #cfe3d6;border-radius:999px;padding:5px 12px;margin-bottom:18px;
+}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+h1 span{color:var(--brand)}
+.sub{color:var(--ink-2);font-size:clamp(1rem,2.4vw,1.15rem);margin-top:12px;max-width:44ch;margin-left:auto;margin-right:auto}
+
+/* ---- card ---- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:clamp(20px,4vw,32px);margin:0 0 20px;
+}
+fieldset{border:0;margin:0 0 22px}
+fieldset:last-of-type{margin-bottom:0}
+legend{
+  font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  color:#5b6b7c;padding:0 0 10px;
+}
+label{display:block;font-weight:600;font-size:.86rem;color:var(--ink);margin:0 0 7px}
+.hint{font-weight:400;color:#5b6b7c;font-size:.875rem}
+input,select{
+  width:100%;padding:13px 14px;font-size:1rem;font-family:inherit;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:11px;background:#fff;
+  transition:border-color .16s,box-shadow .16s;
+}
+input:hover,select:hover{border-color:#c9d2dd}
+input:focus,select:focus{
+  outline:none;border-color:var(--brand);
+  box-shadow:0 0 0 4px rgba(15,81,50,.12);
+}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a8899' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+button{
+  width:100%;margin-top:26px;padding:16px;font-size:1.05rem;font-weight:700;font-family:inherit;
+  letter-spacing:.01em;color:#fff;background:var(--brand);border:0;border-radius:12px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,81,50,.2),0 6px 16px -6px rgba(15,81,50,.5);
+  transition:background .16s,transform .1s,box-shadow .16s;
+}
+button:hover{background:var(--brand-2)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(15,81,50,.22)}
+
+/* ---- results ---- */
+.results{display:none;margin-top:26px}
+.results.on{display:block;animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.big{
+  position:relative;text-align:center;padding:34px 20px 30px;border-radius:14px;margin-bottom:22px;
+  background:linear-gradient(150deg,#0b3f27 0%,#0f5132 55%,#157347 100%);
+  color:#fff;overflow:hidden;
+}
+.big::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% -20%,rgba(255,255,255,.18),transparent 60%);
+}
+.big .lbl{
+  position:relative;font-size:.8125rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;opacity:.9;margin-bottom:10px;
+}
+.big .num{
+  position:relative;font-size:clamp(2.6rem,9vw,4.1rem);font-weight:800;
+  letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;
+}
+.big .per{position:relative;margin-top:12px;font-size:.95rem;opacity:.9;font-variant-numeric:tabular-nums}
+
+table{width:100%;border-collapse:collapse;font-size:1rem}
+td{padding:11px 2px;border-bottom:1px solid #eef1f5;color:var(--ink-2);font-size:1rem}
+td:first-child{color:var(--ink)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+tr.total td{
+  border-top:2px solid var(--ink);border-bottom:0;font-weight:800;
+  padding-top:14px;font-size:1.02rem;color:var(--ink);
+}
+tr.net td{color:var(--pos);font-weight:800;font-size:1.05rem;border-bottom:0}
+
+.note{
+  font-size:.875rem;color:#5b6b7c;margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--line);line-height:1.6;max-width:62ch;
+}
+
+/* ---- copy ---- */
+h2{font-size:clamp(1.25rem,3vw,1.45rem);letter-spacing:-.015em;margin:52px 0 14px;font-weight:750}
+p{margin-bottom:14px;color:var(--ink-2);font-size:1.0625rem;max-width:68ch}
+.faq{border-bottom:1px solid var(--line);padding:18px 0}
+.faq:first-of-type{border-top:1px solid var(--line)}
+.faq h3{font-size:1.02rem;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.faq p{margin:0;font-size:1.0625rem}
+
+footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+footer p{font-size:.875rem;color:#5b6b7c;margin-bottom:6px}
+footer a{color:var(--ink-3)}
+
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  header{padding:24px 0 16px}
+  h1{font-size:1.9rem}
+  .sub{font-size:.9375rem;margin-top:8px}
+  .badge{margin-bottom:12px}
+  .card{padding:18px}
+  fieldset{margin-bottom:16px}
+}
+
+/* ---- article pages ---- */
+.page-nav{padding:22px 0 0;font-size:.9rem}
+.page-nav a{color:var(--brand);text-decoration:none;font-weight:600}
+.page-nav a:hover{text-decoration:underline}
+article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,4vw,38px);margin:18px 0 22px}
+article h1{font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:14px}
+article h2{font-size:1.22rem;margin:30px 0 10px;letter-spacing:-.01em}
+article h3{font-size:1.02rem;margin:22px 0 8px}
+article p{margin:0 0 14px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 14px 22px;color:var(--ink-2)}
+article li{margin-bottom:6px}
+article a{color:var(--brand)}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+article th,article td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+article th{font-weight:700;color:var(--ink);background:#f6f8fa}
+article td.num,article th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cta{display:block;margin:26px 0 6px;padding:16px 18px;border:1px solid #cfe3d6;background:var(--brand-soft);border-radius:12px;text-decoration:none;color:var(--ink)}
+.cta strong{color:var(--brand);display:block;margin-bottom:3px}
+.cta span{color:var(--ink-2);font-size:.92rem}
+.lead{font-size:1.05rem;color:var(--ink-2)}
+.muted{font-size:.88rem;color:var(--ink-3)}
+article footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
+<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/contact/">Contact</a></nav>
+<article>
+<h1>Salary to Hourly Calculator 2026</h1>
+<p class="lead">Turn an annual salary into an hourly rate and a per-paycheck figure. The default full-time year is 2,080 hours - 40 hours a week for 52 weeks - but the right number depends on how much leave you take and how many hours you actually work.</p>
+<h2>Common salaries as hourly rates</h2>
+<table>
+<thead><tr><th>Annual salary</th><th class="num">Hourly (2,080 hrs)</th><th class="num">Weekly</th><th class="num">Biweekly</th><th class="num">Monthly take-home*</th></tr></thead>
+<tbody>
+<tr><td>$40,000</td><td class="num">$19.23</td><td class="num">$769</td><td class="num">$1,538</td><td class="num">$2,860</td></tr>
+<tr><td>$50,000</td><td class="num">$24.04</td><td class="num">$962</td><td class="num">$1,923</td><td class="num">$3,530</td></tr>
+<tr><td>$60,000</td><td class="num">$28.85</td><td class="num">$1,154</td><td class="num">$2,308</td><td class="num">$4,199</td></tr>
+<tr><td>$75,000</td><td class="num">$36.06</td><td class="num">$1,442</td><td class="num">$2,885</td><td class="num">$5,133</td></tr>
+<tr><td>$100,000</td><td class="num">$48.08</td><td class="num">$1,923</td><td class="num">$3,846</td><td class="num">$6,598</td></tr>
+<tr><td>$150,000</td><td class="num">$72.12</td><td class="num">$2,885</td><td class="num">$5,769</td><td class="num">$9,483</td></tr>
+</tbody>
+</table>
+<p class="muted">*Single filer, no state income tax, no pre-tax deductions.</p>
+<a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
+<h2>The 2,080-hour rule, and why it can be wrong</h2>
+<p>2,080 = 40 x 52. It assumes every week is 40 hours and you take no unpaid leave. In practice most salaried employees work fewer paid hours because vacation and holidays are part of the total, and many work more because the job demands it. If your contract says 37.5 hours a week, use 1,950. If you get 15 days of vacation and 10 holidays, an honest paid-hour count is about 1,880.</p>
+<h2>Turning a salary offer into an effective hourly rate</h2>
+<p>Take the salary, subtract unpaid leave and add expected overtime, then divide by the real hours. A $75,000 offer at 45 hours a week is $32.05 an hour, not $36.06. That gap matters when you compare two offers with different expectations, especially if one involves regular on-call time.</p>
+<h2>What a salaried paycheck includes that an hourly one does not</h2>
+<ul>
+<li><strong>Benefits</strong> - health coverage, retirement match and paid leave are real compensation that does not show up in hourly pay.</li>
+<li><strong>Overtime exemption</strong> - salaried employees above the FLSA threshold are usually not paid overtime.</li>
+<li><strong>Predictability</strong> - a salary does not drop in a slow month, which is worth something for budgeting.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>How do I convert a salary to an hourly rate correctly?</h3>
+<p>Divide the annual salary by the hours you will actually be paid, not by a rough estimate. For a standard full-time role that is 2,080; for a 37.5-hour week it is 1,950. Then compare it to the market hourly rate for the same work.</p>
+<h3>Is it better to be paid hourly or salaried?</h3>
+<p>Hourly is better when overtime is common or work is seasonal. Salaried is better when hours are stable and benefits matter. The right answer depends on your schedule and the benefits package, not on the label.</p>
+<h3>Does a salary of $60,000 mean $28.85 an hour?</h3>
+<p>Yes at 2,080 hours. If you work 45 hours a week or take unpaid leave, the effective hourly rate is lower than that figure.</p>
+<footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32 and current FICA rates for tax year 2026. Not tax advice.</p></footer>
+</article>
+</div>
+</body>
+</html>

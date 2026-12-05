@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Is Taken Out of a Paycheck in 2026?</title>
+<meta name="description" content="See exactly how much federal tax, Social Security, Medicare and state tax take out of a paycheck in 2026, by income level.">
+<link rel="canonical" href="https://paychecklab.app/how-much-is-taken-out-of-paycheck/">
+<style>
+
+:root{
+  --ink:#0d1b2a; --ink-2:#425466; --ink-3:#7a8899;
+  --bg:#fbfcfd; --card:#ffffff; --line:#e3e8ef;
+
+  --brand:#0f5132; --brand-2:#157347; --brand-soft:#e8f3ec;
+  --accent:#0b7285;
+  --pos:#0f7b46; --neg:#b42318;
+  --shadow:0 1px 2px rgba(13,27,42,.06),0 8px 24px -8px rgba(13,27,42,.10);
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;
+  font-feature-settings:"cv02","cv03","cv04","cv11";
+  line-height:1.65;color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+/* ---- header ---- */
+header{padding:56px 0 32px;text-align:center}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.8125rem;font-weight:600;letter-spacing:.02em;
+  color:var(--brand);background:var(--brand-soft);
+  border:1px solid #cfe3d6;border-radius:999px;padding:5px 12px;margin-bottom:18px;
+}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.03em;font-weight:800}
+h1 span{color:var(--brand)}
+.sub{color:var(--ink-2);font-size:clamp(1rem,2.4vw,1.15rem);margin-top:12px;max-width:44ch;margin-left:auto;margin-right:auto}
+
+/* ---- card ---- */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:clamp(20px,4vw,32px);margin:0 0 20px;
+}
+fieldset{border:0;margin:0 0 22px}
+fieldset:last-of-type{margin-bottom:0}
+legend{
+  font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+  color:#5b6b7c;padding:0 0 10px;
+}
+label{display:block;font-weight:600;font-size:.86rem;color:var(--ink);margin:0 0 7px}
+.hint{font-weight:400;color:#5b6b7c;font-size:.875rem}
+input,select{
+  width:100%;padding:13px 14px;font-size:1rem;font-family:inherit;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:11px;background:#fff;
+  transition:border-color .16s,box-shadow .16s;
+}
+input:hover,select:hover{border-color:#c9d2dd}
+input:focus,select:focus{
+  outline:none;border-color:var(--brand);
+  box-shadow:0 0 0 4px rgba(15,81,50,.12);
+}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237a8899' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+button{
+  width:100%;margin-top:26px;padding:16px;font-size:1.05rem;font-weight:700;font-family:inherit;
+  letter-spacing:.01em;color:#fff;background:var(--brand);border:0;border-radius:12px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,81,50,.2),0 6px 16px -6px rgba(15,81,50,.5);
+  transition:background .16s,transform .1s,box-shadow .16s;
+}
+button:hover{background:var(--brand-2)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(15,81,50,.22)}
+
+/* ---- results ---- */
+.results{display:none;margin-top:26px}
+.results.on{display:block;animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.big{
+  position:relative;text-align:center;padding:34px 20px 30px;border-radius:14px;margin-bottom:22px;
+  background:linear-gradient(150deg,#0b3f27 0%,#0f5132 55%,#157347 100%);
+  color:#fff;overflow:hidden;
+}
+.big::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% -20%,rgba(255,255,255,.18),transparent 60%);
+}
+.big .lbl{
+  position:relative;font-size:.8125rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;opacity:.9;margin-bottom:10px;
+}
+.big .num{
+  position:relative;font-size:clamp(2.6rem,9vw,4.1rem);font-weight:800;
+  letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;
+}
+.big .per{position:relative;margin-top:12px;font-size:.95rem;opacity:.9;font-variant-numeric:tabular-nums}
+
+table{width:100%;border-collapse:collapse;font-size:1rem}
+td{padding:11px 2px;border-bottom:1px solid #eef1f5;color:var(--ink-2);font-size:1rem}
+td:first-child{color:var(--ink)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+tr.total td{
+  border-top:2px solid var(--ink);border-bottom:0;font-weight:800;
+  padding-top:14px;font-size:1.02rem;color:var(--ink);
+}
+tr.net td{color:var(--pos);font-weight:800;font-size:1.05rem;border-bottom:0}
+
+.note{
+  font-size:.875rem;color:#5b6b7c;margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--line);line-height:1.6;max-width:62ch;
+}
+
+/* ---- copy ---- */
+h2{font-size:clamp(1.25rem,3vw,1.45rem);letter-spacing:-.015em;margin:52px 0 14px;font-weight:750}
+p{margin-bottom:14px;color:var(--ink-2);font-size:1.0625rem;max-width:68ch}
+.faq{border-bottom:1px solid var(--line);padding:18px 0}
+.faq:first-of-type{border-top:1px solid var(--line)}
+.faq h3{font-size:1.02rem;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.faq p{margin:0;font-size:1.0625rem}
+
+footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+footer p{font-size:.875rem;color:#5b6b7c;margin-bottom:6px}
+footer a{color:var(--ink-3)}
+
+@media(max-width:560px){
+  .row{grid-template-columns:1fr}
+  header{padding:24px 0 16px}
+  h1{font-size:1.9rem}
+  .sub{font-size:.9375rem;margin-top:8px}
+  .badge{margin-bottom:12px}
+  .card{padding:18px}
+  fieldset{margin-bottom:16px}
+}
+
+/* ---- article pages ---- */
+.page-nav{padding:22px 0 0;font-size:.9rem}
+.page-nav a{color:var(--brand);text-decoration:none;font-weight:600}
+.page-nav a:hover{text-decoration:underline}
+article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:clamp(22px,4vw,38px);margin:18px 0 22px}
+article h1{font-size:clamp(1.6rem,4vw,2.15rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:14px}
+article h2{font-size:1.22rem;margin:30px 0 10px;letter-spacing:-.01em}
+article h3{font-size:1.02rem;margin:22px 0 8px}
+article p{margin:0 0 14px;color:var(--ink-2)}
+article ul,article ol{margin:0 0 14px 22px;color:var(--ink-2)}
+article li{margin-bottom:6px}
+article a{color:var(--brand)}
+article table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+article th,article td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+article th{font-weight:700;color:var(--ink);background:#f6f8fa}
+article td.num,article th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cta{display:block;margin:26px 0 6px;padding:16px 18px;border:1px solid #cfe3d6;background:var(--brand-soft);border-radius:12px;text-decoration:none;color:var(--ink)}
+.cta strong{color:var(--brand);display:block;margin-bottom:3px}
+.cta span{color:var(--ink-2);font-size:.92rem}
+.lead{font-size:1.05rem;color:var(--ink-2)}
+.muted{font-size:.88rem;color:var(--ink-3)}
+article footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
+<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/contact/">Contact</a></nav>
+<article>
+<h1>How Much Is Taken Out of a Paycheck in 2026?</h1>
+<p class="lead">Three deductions come out of almost every paycheck in the United States: federal income tax, Social Security and Medicare. A fourth - state income tax - depends on where you live. Here is how much each takes, by income level, and why the percentage you see is rarely the percentage you feel.</p>
+<h2>The four paycheck deductions</h2>
+<ul>
+<li><strong>Federal income tax</strong> - progressive, from 10% to 37%, applied after the standard deduction ($16,100 single / $32,200 married in 2026).</li>
+<li><strong>Social Security</strong> - 6.2% of wages up to $184,500 in 2026. Nothing is withheld above the cap.</li>
+<li><strong>Medicare</strong> - 1.45% of all wages, plus an extra 0.9% on wages above $200,000 (single) or $250,000 (married).</li>
+<li><strong>State income tax</strong> - 0% in nine states, a flat rate in about fifteen, and graduated brackets in the rest.</li>
+</ul>
+<h2>Total deductions by income</h2>
+<table>
+<thead><tr><th>Annual gross</th><th class="num">Federal tax</th><th class="num">FICA</th><th class="num">Total with 0% state</th><th class="num">Total with 5% state</th></tr></thead>
+<tbody>
+<tr><td>$30,000</td><td class="num">$1,420</td><td class="num">$2,295</td><td class="num">12.4%</td><td class="num">17.4%</td></tr>
+<tr><td>$50,000</td><td class="num">$3,820</td><td class="num">$3,825</td><td class="num">15.3%</td><td class="num">20.3%</td></tr>
+<tr><td>$75,000</td><td class="num">$7,670</td><td class="num">$5,738</td><td class="num">17.9%</td><td class="num">22.9%</td></tr>
+<tr><td>$100,000</td><td class="num">$13,170</td><td class="num">$7,650</td><td class="num">20.8%</td><td class="num">25.8%</td></tr>
+<tr><td>$150,000</td><td class="num">$24,734</td><td class="num">$11,475</td><td class="num">24.1%</td><td class="num">29.1%</td></tr>
+</tbody>
+</table>
+<a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
+<h2>Why the marginal rate is not the effective rate</h2>
+<p>If you earn $75,000 as a single filer, your top marginal bracket is 22%. But your first $12,400 of taxable income is taxed at 10%, the next $38,000 at 12%, and only the remainder at 22%. The average rate on your taxable income works out much lower than 22%. Add FICA and the share of gross that disappears is about 20% - not 22% plus 7.65% as people often assume.</p>
+<h2>What lowers the share that disappears</h2>
+<ul>
+<li><strong>401(k) contributions</strong> - a pre-tax deferral reduces federal and state taxable income but not FICA.</li>
+<li><strong>HSA contributions</strong> - similar effect, and often the most tax-efficient pre-tax deduction.</li>
+<li><strong>Filing jointly</strong> - doubles the standard deduction and widens every bracket.</li>
+<li><strong>Child tax credit</strong> - $2,000 per qualifying child, which reduces the actual tax owed.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Why do I take home about 70% of my salary?</h3>
+<p>Because the combined effect of federal tax, FICA and state tax usually lands between 15% and 30% of gross, depending on income and state. The 30-35% that people quote usually assumes a high-tax state, a mid-to-high income and no pre-tax deductions; a lower income or a no-income-tax state lands much closer to 15%.</p>
+<h3>Is FICA taken out before or after federal tax?</h3>
+<p>Both are calculated on gross wages independently. A 401(k) deferral reduces federal income tax but not FICA, because Social Security and Medicare are based on gross wages before that deduction.</p>
+<h3>Do I get FICA back?</h3>
+<p>Normally no. Social Security and Medicare withholdings are not refunded the way overpaid federal income tax is. There are limited cases - a nonresident alien under a totalization agreement, or a wrong SSN - but they are exceptions, not the rule.</p>
+<footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32 and current FICA rates for tax year 2026. Not tax advice.</p></footer>
+</article>
+</div>
+</body>
+</html>
