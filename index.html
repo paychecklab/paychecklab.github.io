@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Calculator 2026 — Calculate Your Take-Home Pay</title>
+<meta name="description" content="Free paycheck calculator for 2026. Estimate your net take-home pay after federal income tax, Social Security, and Medicare. Works for hourly and salaried workers.">
+<link rel="canonical" href="https://paychecklab.app/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:#1a1a2e;background:#f8f9fb}
+.wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+header{padding:20px 0 8px;text-align:center}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:8px;letter-spacing:-.02em}
+.sub{color:#555;font-size:1rem}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 16px rgba(20,20,60,.08);padding:26px;margin:22px 0}
+label{display:block;font-weight:600;font-size:.9rem;margin:16px 0 6px}
+input,select{width:100%;padding:11px 13px;font-size:1rem;border:1.5px solid #d8dbe3;border-radius:9px;background:#fff;transition:border .15s}
+input:focus,select:focus{outline:none;border-color:#3b5bdb}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{width:100%;margin-top:22px;padding:14px;font-size:1.05rem;font-weight:700;color:#fff;background:#3b5bdb;border:0;border-radius:10px;cursor:pointer;transition:background .15s}
+button:hover{background:#2f49b0}
+.results{display:none;margin-top:22px}
+.results.on{display:block}
+.big{text-align:center;padding:22px;background:linear-gradient(135deg,#3b5bdb,#5b7cf0);color:#fff;border-radius:12px;margin-bottom:16px}
+.big .num{font-size:2.6rem;font-weight:800;letter-spacing:-.02em}
+.big .lbl{font-size:.85rem;opacity:.9;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.big .per{opacity:.85;font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:9px 4px;border-bottom:1px solid #eef0f4}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+tr.total td{border-top:2px solid #1a1a2e;border-bottom:0;font-weight:800;padding-top:12px;font-size:1.05rem}
+tr.net td{color:#1f9d55}
+.note{font-size:.8rem;color:#777;margin-top:16px;line-height:1.5}
+h2{font-size:1.3rem;margin:36px 0 10px}
+p{margin-bottom:12px;color:#333}
+.faq{border-bottom:1px solid #eef0f4;padding:14px 0}
+.faq h3{font-size:1rem;margin-bottom:6px}
+@media(max-width:520px){.row{grid-template-columns:1fr}h1{font-size:1.5rem}.big .num{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Paycheck Calculator</h1>
+<p class="sub">Estimate your 2026 take-home pay after taxes</p>
+</header>
+
+<div class="card">
+<div class="row">
+  <div><label for="pay">Pay amount</label><input id="pay" type="number" inputmode="decimal" placeholder="4000" value="4000"></div>
+  <div><label for="freq">Pay frequency</label>
+    <select id="freq">
+      <option value="hourly">Per hour</option>
+      <option value="weekly">Per week</option>
+      <option value="biweekly">Every 2 weeks</option>
+      <option value="semimonthly">Twice a month</option>
+      <option value="monthly" selected>Per month</option>
+      <option value="annual">Per year</option>
+    </select>
+  </div>
+</div>
+<div class="row">
+  <div><label for="hours">Hours per week (if hourly)</label><input id="hours" type="number" inputmode="decimal" value="40"></div>
+  <div><label for="status">Filing status</label>
+    <select id="status">
+      <option value="single" selected>Single</option>
+      <option value="mfj">Married filing jointly</option>
+      <option value="hoh">Head of household</option>
+    </select>
+  </div>
+</div>
+<div class="row">
+  <div><label for="pretax">Pre-tax deductions / yr</label><input id="pretax" type="number" inputmode="decimal" value="0" placeholder="401k, health insurance"></div>
+  <div><label for="state">State tax rate (%)</label><input id="state" type="number" inputmode="decimal" value="0" placeholder="e.g. 5 (leave 0 if none)"></div>
+</div>
+<button id="go">Calculate Take-Home Pay</button>
+
+<div class="results" id="res">
+  <div class="big">
+    <div class="lbl">Take-home pay</div>
+    <div class="num" id="net">$0</div>
+    <div class="per" id="netper"></div>
+  </div>
+  <table><tbody id="brk"></tbody></table>
+</div>
+<p class="note">Estimates only. Uses 2026 federal brackets and the standard deduction plus FICA. Does not include state-specific rules, local taxes, credits, or deductions beyond what you enter. Consult a tax professional for exact figures.</p>
+</div>
+
+<h2>How this paycheck calculator works</h2>
+<p>Enter your gross pay and how often you're paid. The calculator annualizes your income, subtracts pre-tax deductions and the standard deduction, applies the 2026 federal income tax brackets, then adds Social Security (6.2% up to the wage cap) and Medicare (1.45% plus the 0.9% additional tax for high earners). It divides the result back down to your pay period.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>Why is my take-home pay lower than my salary divided by 12?</h3><p>Because your gross pay isn't taxed as a flat percentage. Federal tax is progressive, and you also pay FICA (Social Security and Medicare) on nearly all of your wages. The combination typically removes 20–30% of gross pay depending on income and state.</p></div>
+<div class="faq"><h3>Does this include state income tax?</h3><p>No. Because all 50 states differ, we let you enter a flat state tax rate. Check your state's rate for a closer estimate.</p></div>
+<div class="faq"><h3>Is this accurate for 2026?</h3><p>It uses the 2026 federal standard deduction and bracket thresholds plus current FICA rates. Tax law can change; always verify with the IRS or a professional.</p></div>
+
+<script>
+
+// Verified 2026 IRS figures: Rev. Proc. 2025-32 / IR-2025-103. Std deduction: 16100/32200/24150. SS wage base 184500.
+const FED = {
+  single: [
+    [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
+    [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+  ],
+  mfj: [
+    [24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24],
+    [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
+  ],
+  hoh: [
+    [17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24],
+    [256200, 0.32], [640600, 0.35], [Infinity, 0.37]
+  ]
+};
+const STD_DEDUCTION = { single: 16100, mfj: 32200, hoh: 24150 };
+const FICA_SS = 0.062; const FICA_SS_CAP = 184500; const FICA_MED = 0.0145;
+const ADDL_MED_THRESH = { single: 200000, mfj: 250000, hoh: 200000 };
+const ADDL_MED = 0.009;
+
+function calcFederal(taxable, status) {
+  let tax = 0, prev = 0;
+  for (const [cap, rate] of FED[status]) {
+    if (taxable > prev) {
+      const amt = Math.min(taxable, cap) - prev;
+      tax += amt * rate;
+      prev = cap;
+    } else break;
+  }
+  return tax;
+}
+function calcFICA(gross, status) {
+  const ss = Math.min(gross, FICA_SS_CAP) * FICA_SS;
+  const med = gross * FICA_MED;
+  const addl = Math.max(0, gross - ADDL_MED_THRESH[status]) * ADDL_MED;
+  return { ss, med, addl, total: ss + med + addl };
+}
+
+function fmt(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function annualize(pay, freq, hours){
+  let annual;
+  switch(freq){
+    case "hourly": annual = pay * hours * 52; break;
+    case "weekly": annual = pay * 52; break;
+    case "biweekly": annual = pay * 26; break;
+    case "semimonthly": annual = pay * 24; break;
+    case "monthly": annual = pay * 12; break;
+    default: annual = pay;
+  }
+  return annual;
+}
+function periodsPerYear(freq){
+  return {hourly:52*40,weekly:52,biweekly:26,semimonthly:24,monthly:12,annual:1}[freq]||12;
+}
+document.getElementById("go").addEventListener("click", function(){
+  const pay = parseFloat(document.getElementById("pay").value)||0;
+  const freq = document.getElementById("freq").value;
+  const hours = parseFloat(document.getElementById("hours").value)||40;
+  const status = document.getElementById("status").value;
+  const pretax = parseFloat(document.getElementById("pretax").value)||0;
+  const stateRate = (parseFloat(document.getElementById("state").value)||0)/100;
+
+  const gross = annualize(pay, freq, hours);
+  const adjusted = Math.max(0, gross - pretax);
+  const taxable = Math.max(0, adjusted - STD_DEDUCTION[status]);
+  const fed = calcFederal(taxable, status);
+  const fica = calcFICA(adjusted, status);
+  const state = adjusted * stateRate;
+  const totalTax = fed + fica.total + state;
+  const net = adjusted - totalTax;
+
+  const ppy = freq==="hourly" ? hours*52 : periodsPerYear(freq);
+  const perLabel = {hourly:"per hour",weekly:"per week",biweekly:"every 2 weeks",semimonthly:"twice a month",monthly:"per month",annual:"per year"}[freq];
+  const netPer = net / ppy;
+
+  document.getElementById("net").textContent = fmt(netPer);
+  document.getElementById("netper").textContent = perLabel + " · " + fmt(net) + "/yr";
+
+  const rows = [
+    ["Gross pay (annual)", gross],
+    ["Pre-tax deductions", -pretax],
+    ["Federal income tax", -fed],
+    ["Social Security", -fica.ss],
+    ["Medicare", -fica.med + (fica.addl? -fica.addl:0)],
+    ["State tax ("+(stateRate*100).toFixed(1)+"%)", -state],
+  ];
+  let html = "";
+  for(const [l,v] of rows){ if(v===0 && l!=="Federal income tax") continue; html += "<tr><td>"+l+"</td><td>"+(v<0?"-":"")+fmt(Math.abs(v))+"</td></tr>"; }
+  html += "<tr class='total'><td>Total tax</td><td>"+fmt(totalTax)+"</td></tr>";
+  html += "<tr class='net'><td>Annual take-home</td><td>"+fmt(net)+"</td></tr>";
+  document.getElementById("brk").innerHTML = html;
+  document.getElementById("res").classList.add("on");
+});
+</script>
+</body>
+</html>
