@@ -1,0 +1,1699 @@
+{
+ "url": "http://127.0.0.1:8123/index.html",
+ "at": "2026-12-05T14:41:59.393Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.48,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.71
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 6096,
+     "screens": 6.8,
+     "words": 634,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "What actually lands in your account.",
+     "words": 6,
+     "chars": 36,
+     "lines": 5,
+     "size": 120,
+     "vw": 8.3,
+     "font": "Epilogue",
+     "weight": 900,
+     "tracking": -0.04,
+     "leading": 0.9,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.45,
+     "top": 122,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "What actually lands in your account.",
+     "words": 6,
+     "lines": 5,
+     "size": 120,
+     "font": "Epilogue"
+    },
+    "headings": [
+     {
+      "text": "What actually lands in your account.",
+      "words": 6,
+      "chars": 36,
+      "lines": 5,
+      "size": 120,
+      "vw": 8.3,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.45,
+      "top": 122,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "$3,396",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.3,
+      "top": 415,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Three numbers nobody tells you before you take the job.",
+      "words": 10,
+      "chars": 55,
+      "lines": 3,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 1076,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Enter one number. Get four that matter.",
+      "words": 7,
+      "chars": 39,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 1930,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with your state — it changes the answer most.",
+      "words": 10,
+      "chars": 51,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.59,
+      "top": 2643,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Where the numbers come from.",
+      "words": 5,
+      "chars": 28,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.54,
+      "top": 3412,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Questions people ask after the first number.",
+      "words": 7,
+      "chars": 44,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 4257,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Know the number before you say yes.",
+      "words": 7,
+      "chars": 35,
+      "lines": 2,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 5288,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Calculate",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 35.2,
+      "vw": 2.4,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.03,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 5432,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "PaycheckLab",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 5867,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 10,
+     "maxLines": 5,
+     "over2Lines": 2,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 7,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Epilogue",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      12,
+      14,
+      16,
+      17,
+      19,
+      26,
+      35,
+      42,
+      58,
+      64,
+      120
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Epilogue",
+      "size": 19,
+      "leading": 1.35,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 9.6
+     },
+     "measureChars": 52,
+     "max": {
+      "size": 120,
+      "vw": 8.3,
+      "font": "Epilogue",
+      "text": "What actuallylands in youraccount."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 7,
+     "microLabelShare": 0.019,
+     "microSamples": [
+      "Gross pay",
+      "Frequency",
+      "Filing status",
+      "Hours / week",
+      "401(k) / yr",
+      "State tax %"
+     ],
+     "upperShare": 0.02,
+     "centerShare": 0,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "PaycheckLab",
+      "above": "What actually lands in your account.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16.8,
+      "top": 56
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 14,
+      "top": 2098
+     },
+     {
+      "text": "02",
+      "size": 14,
+      "top": 2098
+     },
+     {
+      "text": "03",
+      "size": 14,
+      "top": 2098
+     },
+     {
+      "text": "04",
+      "size": 14,
+      "top": 2098
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffd249",
+     "bodyBgHsl": {
+      "h": 45,
+      "s": 1,
+      "l": 0.64
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffd249",
+       "top": 0,
+       "hsl": {
+        "h": 45,
+        "s": 1,
+        "l": 0.64
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 851,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#ffc4ef",
+       "top": 1679,
+       "hsl": {
+        "h": 316,
+        "s": 1,
+        "l": 0.88
+       }
+      },
+      {
+       "color": "#a4f6f8",
+       "top": 2507,
+       "hsl": {
+        "h": 181,
+        "s": 0.86,
+        "l": 0.81
+       }
+      },
+      {
+       "color": "#f9a21f",
+       "top": 3335,
+       "hsl": {
+        "h": 36,
+        "s": 0.95,
+        "l": 0.55
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0a0a0a",
+       "share": 0.94
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#9d9d9d",
+       "share": 0.01
+      },
+      {
+       "color": "#c9c9c9",
+       "share": 0.01
+      }
+     ],
+     "button": null,
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 0,
+     "inHero": 0,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 1,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "a.cta-btn → rgb(10, 10, 10) 6px 6px 0px 0px"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 1271
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": false,
+     "height": 23,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "epilogue"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 6096,
+    "margins": {
+     "left": 130,
+     "right": 144
+    },
+    "sections": [
+     {
+      "sel": "section.chapter.c1",
+      "tag": "section",
+      "top": 0,
+      "height": 851,
+      "words": 72,
+      "media": 0,
+      "middle": 131,
+      "heading": {
+       "text": "What actually",
+       "size": 120,
+       "tag": "h1"
+      },
+      "left": 130,
+      "right": 130,
+      "textLeft": 130,
+      "textRight": 130,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter.c2",
+      "tag": "section",
+      "top": 851,
+      "height": 828,
+      "words": 108,
+      "media": 0,
+      "middle": 37,
+      "heading": {
+       "text": "Three numbers nobody tells you before you take the",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 180,
+      "textLeft": 130,
+      "textRight": 180,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter.c3",
+      "tag": "section",
+      "top": 1679,
+      "height": 828,
+      "words": 82,
+      "media": 0,
+      "middle": 49,
+      "heading": {
+       "text": "Enter one number. Get four that matter.",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 164,
+      "textLeft": 130,
+      "textRight": 164,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#states.chapter.c4",
+      "tag": "section",
+      "top": 2507,
+      "height": 828,
+      "words": 94,
+      "media": 0,
+      "middle": 26,
+      "heading": {
+       "text": "Start with your state — it changes the answer most",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 144,
+      "textLeft": 130,
+      "textRight": 144,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how.chapter.c5",
+      "tag": "section",
+      "top": 3335,
+      "height": 828,
+      "words": 139,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Where the numbers come from.",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 576,
+      "textLeft": 130,
+      "textRight": 576,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq.chapter.c2",
+      "tag": "section",
+      "top": 4163,
+      "height": 828,
+      "words": 216,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Questions people ask after the first number.",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 304,
+      "textLeft": 130,
+      "textRight": 304,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter.c3",
+      "tag": "section",
+      "top": 4991,
+      "height": 828,
+      "words": 8,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Know the number before you say yes.",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 130,
+      "right": 772,
+      "textLeft": 130,
+      "textRight": 772,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.chapter.c1",
+      "tag": "footer",
+      "top": 5819,
+      "height": 277,
+      "words": 42,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "PaycheckLab",
+       "size": 42,
+       "tag": "div"
+      },
+      "left": 130,
+      "right": 727,
+      "textLeft": 130,
+      "textRight": 727,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 1456,
+      "height": 468
+     },
+     {
+      "top": 2232,
+      "height": 404
+     },
+     {
+      "top": 4952,
+      "height": 328
+     },
+     {
+      "top": 5496,
+      "height": 368
+     }
+    ],
+    "h1s": [
+     {
+      "text": "What actually lands in your account.",
+      "size": 120,
+      "top": 122,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 130,
+      "n": 20
+     },
+     {
+      "x": 154,
+      "n": 2
+     },
+     {
+      "x": 449,
+      "n": 2
+     },
+     {
+      "x": 533,
+      "n": 2
+     },
+     {
+      "x": 743,
+      "n": 2
+     },
+     {
+      "x": 935,
+      "n": 2
+     },
+     {
+      "x": 1038,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 32,
+    "bodySize": 19,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.14,
+    "voidBox": {
+     "x": 660,
+     "y": 120,
+     "w": 780,
+     "h": 240
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    0.77,
+    0.99,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0.73
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 6218,
+     "screens": 7.4,
+     "words": 634,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "What actually lands in your account.",
+     "words": 6,
+     "chars": 36,
+     "lines": 3,
+     "size": 48,
+     "vw": 12.3,
+     "font": "Epilogue",
+     "weight": 900,
+     "tracking": -0.04,
+     "leading": 0.9,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 111,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "What actually lands in your account.",
+     "words": 6,
+     "lines": 3,
+     "size": 48,
+     "font": "Epilogue"
+    },
+    "headings": [
+     {
+      "text": "What actually lands in your account.",
+      "words": 6,
+      "chars": 36,
+      "lines": 3,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 111,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "$3,396",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 38.4,
+      "vw": 9.8,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.81,
+      "top": 404,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Three numbers nobody tells you before you take the job.",
+      "words": 10,
+      "chars": 55,
+      "lines": 4,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1099,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Enter one number. Get four that matter.",
+      "words": 7,
+      "chars": 39,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1833,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Start with your state — it changes the answer most.",
+      "words": 10,
+      "chars": 51,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2558,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Where the numbers come from.",
+      "words": 5,
+      "chars": 28,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3657,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Questions people ask after the first number.",
+      "words": 7,
+      "chars": 44,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4385,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Know the number before you say yes.",
+      "words": 7,
+      "chars": 35,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 0.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5510,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "PaycheckLab",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 25.6,
+      "vw": 6.6,
+      "font": "Epilogue",
+      "weight": 900,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5992,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 9,
+     "maxLines": 4,
+     "over2Lines": 4,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 7,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Epilogue",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      26,
+      32,
+      38,
+      48
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": {
+      "font": "Epilogue",
+      "size": 17,
+      "leading": 1.35,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 9.6
+     },
+     "measureChars": 41,
+     "max": {
+      "size": 48,
+      "vw": 12.3,
+      "font": "Epilogue",
+      "text": "What actuallylands in youraccount."
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 7,
+     "microLabelShare": 0.019,
+     "microSamples": [
+      "Gross pay",
+      "Frequency",
+      "Filing status",
+      "Hours / week",
+      "401(k) / yr",
+      "State tax %"
+     ],
+     "upperShare": 0.02,
+     "centerShare": 0,
+     "smallText": 2
+    },
+    "eyebrows": [
+     {
+      "text": "PaycheckLab",
+      "above": "What actually lands in your account.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 16.8,
+      "top": 28
+     },
+     {
+      "text": "Total taken out",
+      "above": "Three numbers nobody tells you before yo",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13,
+      "top": 1051
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 13,
+      "top": 1927
+     },
+     {
+      "text": "02",
+      "size": 13,
+      "top": 2065
+     },
+     {
+      "text": "03",
+      "size": 13,
+      "top": 2184
+     },
+     {
+      "text": "04",
+      "size": 13,
+      "top": 2322
+     }
+    ],
+    "color": {
+     "bodyBg": "#ffd249",
+     "bodyBgHsl": {
+      "h": 45,
+      "s": 1,
+      "l": 0.64
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#ffd249",
+       "top": 0,
+       "hsl": {
+        "h": 45,
+        "s": 1,
+        "l": 0.64
+       }
+      },
+      {
+       "color": "#0a0a0a",
+       "top": 386,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 975,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#ffc4ef",
+       "top": 1752,
+       "hsl": {
+        "h": 316,
+        "s": 1,
+        "l": 0.88
+       }
+      },
+      {
+       "color": "#a4f6f8",
+       "top": 2528,
+       "hsl": {
+        "h": 181,
+        "s": 0.86,
+        "l": 0.81
+       }
+      },
+      {
+       "color": "#f9a21f",
+       "top": 3578,
+       "hsl": {
+        "h": 36,
+        "s": 0.95,
+        "l": 0.55
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#0a0a0a",
+       "share": 0.94
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.03
+      },
+      {
+       "color": "#9d9d9d",
+       "share": 0.01
+      },
+      {
+       "color": "#c9c9c9",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#f53fd6",
+      "hsl": {
+       "h": 310,
+       "s": 0.9,
+       "l": 0.6
+      },
+      "fg": "#0a0a0a"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 0,
+     "radius": 0,
+     "height": 56,
+     "withShadow": 1,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 1,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "a.cta-btn → rgb(10, 10, 10) 6px 6px 0px 0px"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 1234
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": false,
+     "height": 22,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "epilogue"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 6218,
+    "margins": {
+     "left": 20,
+     "right": 22
+    },
+    "sections": [
+     {
+      "sel": "section.chapter.c1",
+      "tag": "section",
+      "top": 0,
+      "height": 975,
+      "words": 65,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "What actually",
+       "size": 48,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 38,
+      "textLeft": 20,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter.c2",
+      "tag": "section",
+      "top": 975,
+      "height": 776,
+      "words": 108,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Three numbers nobody tells you before you take the",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 61,
+      "textLeft": 20,
+      "textRight": 61,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter.c3",
+      "tag": "section",
+      "top": 1752,
+      "height": 776,
+      "words": 82,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Enter one number. Get four that matter.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 40,
+      "textLeft": 20,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#states.chapter.c4",
+      "tag": "section",
+      "top": 2528,
+      "height": 1050,
+      "words": 94,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Start with your state — it changes the answer most",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 34,
+      "textLeft": 20,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#how.chapter.c5",
+      "tag": "section",
+      "top": 3578,
+      "height": 776,
+      "words": 139,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Where the numbers come from.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 22,
+      "textLeft": 20,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq.chapter.c2",
+      "tag": "section",
+      "top": 4355,
+      "height": 833,
+      "words": 189,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Questions people ask after the first number.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 22,
+      "textLeft": 20,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.chapter.c3",
+      "tag": "section",
+      "top": 5187,
+      "height": 776,
+      "words": 8,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Know the number before you say yes.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 71,
+      "textLeft": 20,
+      "textRight": 71,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.chapter.c1",
+      "tag": "footer",
+      "top": 5964,
+      "height": 254,
+      "words": 42,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "PaycheckLab",
+       "size": 26,
+       "tag": "div"
+      },
+      "left": 20,
+      "right": 32,
+      "textLeft": 20,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 5628,
+      "height": 360
+     }
+    ],
+    "h1s": [
+     {
+      "text": "What actually lands in your account.",
+      "size": 48,
+      "top": 111,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 20
+     },
+     {
+      "x": 36,
+      "n": 4
+     }
+    ],
+    "leftBlocks": 24,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "2 headline(s) wrap past two lines at 1440px: \"What actually lands in your account.\" → 5 lines (6 words, 120px); \"Three numbers nobody tells you before you take t\" → 3 lines (10 words, 57.6px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "1 eyebrow/kicker label(s) above headings: \"PaycheckLab\" above \"What actually lands in your account.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"04\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "7 tiny uppercase letter-spaced labels (e.g. \"Gross pay\", \"Frequency\", \"Filing status\", \"Hours / week\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "1 box-shadow(s) on elements at rest: a.cta-btn → rgb(10, 10, 10) 6px 6px 0px 0px",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "11 different font sizes (12, 14, 16, 17, 19, 26, 35, 42, 58, 64, 120).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "first-action",
+   "width": 1440,
+   "message": "No visible button in the first screen.",
+   "fix": "Give the one primary action a real button in the first screen (a filled or solid-bordered control, 44px or taller), not only a link in the navigation.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "small-text",
+   "width": 1440,
+   "message": "2 text block(s) under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "blank-gap",
+   "width": 1440,
+   "message": "2 stretch(es) of the page hold nothing at all: 468px at 1456px; 404px at 2232px (the screen is 900px tall).",
+   "fix": "Close the gap: a section gap is 120–240px on desktop and 72–112px on a phone. Look for a min-height: 100vh on a short section, an empty grid row, a hidden element still holding its space, or a reveal that never fired. A deliberate rest is a placed picture or colour field, not nothing."
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 0 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "4 headline(s) wrap past two lines at 390px: \"What actually lands in your account.\" → 3 lines (6 words, 48px); \"Three numbers nobody tells you before you take t\" → 4 lines (10 words, 32px); \"Start with your state — it changes the answer mo\" → 3 lines (10 words, 32px); \"Questions people ask after the first number.\" → 3 lines (7 words, 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 390,
+   "message": "Buttons with shadow/glow.",
+   "fix": "Flat fill, one colour."
+  },
+  {
+   "level": "WARN",
+   "id": "blank-gap",
+   "width": 390,
+   "message": "A 360px stretch at 5628px holds nothing.",
+   "fix": "Check that it is a deliberate rest (once per page at most); otherwise close it to the normal section gap."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/root/.openclaw/workspace/projects/paychecklab/.taste-skill/home/desktop-fold.jpg",
+   "pages": [
+    "/root/.openclaw/workspace/projects/paychecklab/.taste-skill/home/desktop-page-01.jpg",
+    "/root/.openclaw/workspace/projects/paychecklab/.taste-skill/home/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/root/.openclaw/workspace/projects/paychecklab/.taste-skill/home/mobile-fold.jpg",
+   "pages": [
+    "/root/.openclaw/workspace/projects/paychecklab/.taste-skill/home/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

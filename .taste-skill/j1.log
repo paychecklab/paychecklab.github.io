@@ -1,0 +1,40 @@
+TASTESKILL · INSPECT   http://127.0.0.1:8126/index.html
+
+MEASURED (first viewport listed)
+  hero headline   "What lands in your account."  5 words · 2 line(s) · 76px (5.3vw) · Epilogue 900 · tracking -0.035em · leading 0.96
+  @390px          2 line(s) · 40px
+  typefaces       Epilogue 100%
+  sizes in use    14 / 16 / 19 / 26 / 44 / 54 / 76 px   body 19px / 1.5
+  colour          page #ffd249 · sections #ffd249 #ffffff #ffc4ef #a4f6f8 #f9a21f · button #f53fd6
+  page            6.5 screens · 629 words · 0 images · hero media none
+  headings        10 · longest 2 line(s) · median 7 words
+
+FAIL — fix every one of these
+  [few-pictures] @1440px  Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.
+      → Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve.
+  [blank-gap] @1440px  2 stretch(es) of the page hold nothing at all: 460px at 1332px; 392px at 2080px (the screen is 900px tall).
+      → Close the gap: a section gap is 120–240px on desktop and 72–112px on a phone. Look for a min-height: 100vh on a short section, an empty grid row, a hidden element still holding its space, or a reveal that never fired. A deliberate rest is a placed picture or colour field, not nothing.
+  [still-page] @1440px  Only 6 element(s) moved while the page loaded and scrolled.
+      → Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback.
+  [headline-lines] @390px  2 headline(s) wrap past two lines at 390px: "Three numbers nobody tells you before you take t" → 3 lines (10 words, 28px); "Start with your state. It changes the answer mos" → 3 lines (9 words, 28px)
+      → Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less.
+  [eyebrow] @390px  2 eyebrow/kicker label(s) above headings: "PaycheckLab" above "What lands in your account."; "Medicare" above "Three numbers nobody tells you before yo"
+      → Delete them. If the label carried real information, fold it into the headline or the supporting sentence.
+
+WARN — fix, or be able to defend
+  [no-footage] @1440px  No video anywhere on the page.
+      → Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject.
+  [measure] @1440px  Longest paragraph runs about 124 characters per line.
+      → Cap paragraphs at 45–75 characters (max-width: 60ch).
+  [first-action] @390px  No visible button in the first phone screen.
+      → On a phone the first screen still holds the headline, the supporting sentence and the action; move navigation into one row or a menu so it does not push them down.
+
+LOOK AT THE RENDER — open these with your image viewer / Read tool before saying anything about quality:
+  desktop 1440px  .taste-skill/j1/desktop-fold.jpg
+                  .taste-skill/j1/desktop-page-01.jpg
+                  .taste-skill/j1/desktop-page-02.jpg
+  mobile 390px    .taste-skill/j1/mobile-fold.jpg
+                  .taste-skill/j1/mobile-page-01.jpg
+
+report: .taste-skill/j1/report.json
+RESULT: 5 FAIL, 3 WARN — not done.

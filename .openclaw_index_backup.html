@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffd249">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Calculator 2026 — Calculate Your Take-Home Pay</title>
+<meta name="description" content="Free paycheck calculator for 2026. Estimate your net take-home pay after federal income tax, Social Security, and Medicare. Works for hourly and salaried workers, all 50 states.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PaycheckLab">
+<meta property="og:title" content="Paycheck Calculator 2026 — What lands in your account">
+<meta property="og:description" content="Free 2026 take-home pay calculator: federal tax, Social Security, Medicare, state tax. Hourly or salaried.">
+<meta property="og:url" content="https://paychecklab.app/">
+<meta property="og:image" content="https://paychecklab.app/favicon-192.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://paychecklab.app/favicon-192.png">
+<link rel="canonical" href="https://paychecklab.app/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","WebPage"],"name":"Paycheck Calculator 2026","url":"https://paychecklab.app/","description":"Free 2026 paycheck calculator: take-home pay after federal income tax, Social Security and Medicare. Hourly or salaried, all 50 states.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PaycheckLab","url":"https://paychecklab.app/"}}</script>
+<link rel="stylesheet" href="/assets/brand.css">
+</head>
+<body>
+
+<section class="chapter c1">
+  <div class="grid">
+    <header class="topbar">
+      <a class="brand" href="/">PaycheckLab</a>
+      <nav><a href="#states">All 50 states</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="/about/">About</a></nav>
+    </header>
+    <div class="hero">
+      <div>
+        <h1>What lands in your account.</h1>
+        <p class="lead hide-s">Gross pay in, real take-home out &mdash; 2026 IRS brackets, Social Security and Medicare, all 50 states.</p>
+      </div>
+
+      <div class="calc" role="region" aria-label="Paycheck calculator">
+        <div class="out" id="net">&mdash;</div>
+        <div class="outsub" id="netper">per month</div>
+        <div class="calc-form">
+          <div class="field"><label for="pay">Gross pay</label><input id="pay" type="number" inputmode="decimal" value="4000"></div>
+          <div class="field"><label for="freq">Frequency</label>
+            <select id="freq">
+              <option value="hourly">Per hour</option>
+              <option value="weekly">Per week</option>
+              <option value="biweekly">Every 2 weeks</option>
+              <option value="semimonthly">Twice a month</option>
+              <option value="monthly" selected>Per month</option>
+              <option value="annual">Per year</option>
+            </select>
+          </div>
+          <div class="field"><label for="status">Filing status</label>
+            <select id="status">
+              <option value="single" selected>Single</option>
+              <option value="mfj">Married, jointly</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="field"><label for="hours">Hours per week</label><input id="hours" type="number" inputmode="decimal" value="40"></div>
+          <div class="field"><label for="pretax">401(k) per year</label><input id="pretax" type="number" inputmode="decimal" value="0"></div>
+          <div class="field"><label for="state">State tax</label><input id="state" type="number" inputmode="decimal" value="0" aria-describedby="statenote"></div>
+        </div>
+        <button class="calc-btn big" id="go" type="button">Recalculate my pay</button>
+        <div id="brkbox"><table hidden><tbody id="brk"></tbody></table></div>
+        <p class="outsub" id="statenote" style="margin-top:2px">State tax: percentage you enter, 0&ndash;13.3.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c2">
+  <div class="grid reveal">
+    <div class="sumwrap" aria-label="Example take-home split">
+      <div class="sumbig">$4,000<span>gross per month</span></div>
+      <div class="sumarrow">&rarr;</div>
+      <div class="sumbig out">$3,183<span>lands in the account</span></div>
+    </div>
+    <h2>What nobody tells you before you take the job.</h2>
+    <div class="feat">
+      <article>
+        <h3>What the offer actually pays</h3>
+        <p>A $75,000 salary is not $6,250 a month. Federal tax is progressive, FICA takes 7.65%, and your state takes another cut. Most offers lose 22&ndash;32% before they reach your account.</p>
+      </article>
+      <article>
+        <h3>Which state taxes you least</h3>
+        <p>Nine states have no wage income tax. Others take up to 13.3%. The difference on $80,000 is often more than $9,000 a year, before you count cost of living.</p>
+      </article>
+      <article>
+        <h3>How the next raise splits</h3>
+        <p>A $5,000 raise never lands as $5,000. In the 24% bracket, after FICA and state, you keep roughly 63&ndash;67 cents of each extra dollar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c3">
+  <div class="grid reveal">
+    <h2>Enter one number. Get four that matter.</h2>
+    <ol class="stages">
+      <li><h3>Annualize the pay</h3><p>Hourly, weekly, biweekly, twice-monthly, monthly or annual, all converted to one gross annual figure.</p></li>
+      <li><h3>Subtract pre-tax</h3><p>401(k) contributions reduce federal taxable income but not Social Security or Medicare.</p></li>
+      <li><h3>Apply 2026 brackets</h3><p>Seven brackets and the standard deduction: $16,100 single, $32,200 joint. Source: IRS Rev. Proc. 2025-32.</p></li>
+      <li><h3>Divide back down</h3><p>Net annual income becomes net per paycheck, per month, per hour &mdash; the number you budget with.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter c4" id="states">
+  <div class="grid reveal">
+    <h2>Start with your state.</h2>
+    <div class="statelist">
+      <a href="/paycheck-calculator-arizona/">Arizona<span>2026</span></a>
+      <a href="/paycheck-calculator-california/">California<span>2026</span></a>
+      <a href="/paycheck-calculator-colorado/">Colorado<span>2026</span></a>
+      <a href="/paycheck-calculator-florida/">Florida<span>2026</span></a>
+      <a href="/paycheck-calculator-georgia/">Georgia<span>2026</span></a>
+      <a href="/paycheck-calculator-illinois/">Illinois<span>2026</span></a>
+      <a href="/paycheck-calculator-indiana/">Indiana<span>2026</span></a>
+      <a href="/paycheck-calculator-maryland/">Maryland<span>2026</span></a>
+      <a href="/paycheck-calculator-massachusetts/">Massachusetts<span>2026</span></a>
+      <a href="/paycheck-calculator-michigan/">Michigan<span>2026</span></a>
+      <a href="/paycheck-calculator-minnesota/">Minnesota<span>2026</span></a>
+      <a href="/paycheck-calculator-missouri/">Missouri<span>2026</span></a>
+      <a href="/paycheck-calculator-nevada/">Nevada<span>2026</span></a>
+      <a href="/paycheck-calculator-new-jersey/">New Jersey<span>2026</span></a>
+      <a href="/paycheck-calculator-new-york/">New York<span>2026</span></a>
+      <a href="/paycheck-calculator-north-carolina/">North Carolina<span>2026</span></a>
+      <a href="/paycheck-calculator-ohio/">Ohio<span>2026</span></a>
+      <a href="/paycheck-calculator-oregon/">Oregon<span>2026</span></a>
+      <a href="/paycheck-calculator-pennsylvania/">Pennsylvania<span>2026</span></a>
+      <a href="/paycheck-calculator-tennessee/">Tennessee<span>2026</span></a>
+      <a href="/paycheck-calculator-texas/">Texas<span>2026</span></a>
+      <a href="/paycheck-calculator-utah/">Utah<span>2026</span></a>
+      <a href="/paycheck-calculator-virginia/">Virginia<span>2026</span></a>
+      <a href="/paycheck-calculator-washington/">Washington<span>2026</span></a>
+      <a href="/paycheck-calculator-wisconsin/">Wisconsin<span>2026</span></a>
+      <a href="/paycheck-calculator-alabama/">Alabama<span>2026</span></a>
+      <a href="/paycheck-calculator-alaska/">Alaska<span>2026</span></a>
+      <a href="/paycheck-calculator-arkansas/">Arkansas<span>2026</span></a>
+      <a href="/paycheck-calculator-connecticut/">Connecticut<span>2026</span></a>
+      <a href="/paycheck-calculator-delaware/">Delaware<span>2026</span></a>
+      <a href="/paycheck-calculator-hawaii/">Hawaii<span>2026</span></a>
+      <a href="/paycheck-calculator-idaho/">Idaho<span>2026</span></a>
+      <a href="/paycheck-calculator-iowa/">Iowa<span>2026</span></a>
+      <a href="/paycheck-calculator-kansas/">Kansas<span>2026</span></a>
+      <a href="/paycheck-calculator-kentucky/">Kentucky<span>2026</span></a>
+      <a href="/paycheck-calculator-louisiana/">Louisiana<span>2026</span></a>
+      <a href="/paycheck-calculator-maine/">Maine<span>2026</span></a>
+      <a href="/paycheck-calculator-mississippi/">Mississippi<span>2026</span></a>
+      <a href="/paycheck-calculator-montana/">Montana<span>2026</span></a>
+      <a href="/paycheck-calculator-nebraska/">Nebraska<span>2026</span></a>
+      <a href="/paycheck-calculator-new-hampshire/">New Hampshire<span>2026</span></a>
+      <a href="/paycheck-calculator-new-mexico/">New Mexico<span>2026</span></a>
+      <a href="/paycheck-calculator-north-dakota/">North Dakota<span>2026</span></a>
+      <a href="/paycheck-calculator-oklahoma/">Oklahoma<span>2026</span></a>
+      <a href="/paycheck-calculator-rhode-island/">Rhode Island<span>2026</span></a>
+      <a href="/paycheck-calculator-south-carolina/">South Carolina<span>2026</span></a>
+      <a href="/paycheck-calculator-south-dakota/">South Dakota<span>2026</span></a>
+      <a href="/paycheck-calculator-vermont/">Vermont<span>2026</span></a>
+      <a href="/paycheck-calculator-west-virginia/">West Virginia<span>2026</span></a>
+      <a href="/paycheck-calculator-wyoming/">Wyoming<span>2026</span></a>
+    </div>
+    <div>
+      <h3 style="margin-bottom:12px">Other calculators</h3>
+      <div class="tools">
+      <a href="/25-an-hour-is-how-much-a-year/">$25 an Hour Is How Much a Year in</a>
+      <a href="/biweekly-paycheck-calculator/">Biweekly Paycheck Calculator</a>
+      <a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a>
+      <a href="/how-much-is-taken-out-of-paycheck/">How Much Is Taken Out of a Paycheck in</a>
+      <a href="/salary-to-hourly-calculator/">Salary to Hourly Calculator</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c5" id="how">
+  <div class="grid reveal">
+    <h2>Where the numbers come from.</h2>
+    <p class="lead" style="max-width:56ch">2026 federal brackets and the standard deduction come from IRS Revenue Procedure 2025-32 (IR-2025-103), published October 2025. FICA is 6.2% Social Security up to the $184,500 wage base plus 1.45% Medicare, with an extra 0.9% above $200,000 single or $250,000 joint.</p>
+    <p style="max-width:62ch">State figures come from each state revenue department's 2026 schedule. Where a state uses graduated rates, the calculator applies its top marginal rate and standard deduction: close enough to plan with, not close enough to file with. Local county and city taxes in Maryland, New York City and Ohio municipalities are not modelled.</p>
+    <p class="small" style="max-width:72ch">This is an estimate, not tax advice. Bonuses, RSUs, multiple jobs, self-employment, credits and itemised deductions all move the real number. Verify with a tax professional before signing anything.</p>
+  </div>
+</section>
+
+<section class="chapter c2" id="faq">
+  <div class="grid reveal">
+    <h2>Questions people ask after the first number.</h2>
+    <div class="faq">
+      <details open><summary>Why is take-home lower than salary divided by 12?</summary>
+        <p>Because gross pay is not taxed at one flat percentage. Federal income tax is progressive and applies to income after the standard deduction; FICA is taken on nearly all wages; and state tax is taken on top. Together they remove roughly 20&ndash;32% depending on income, filing status and state.</p></details>
+      <details><summary>Does it include state income tax?</summary>
+        <p>The homepage applies the flat rate you type. Each state page uses that state's actual 2026 rate schedule and standard deduction, including the nine states with no wage income tax. Local income taxes are not included.</p></details>
+      <details><summary>Is this accurate for 2026?</summary>
+        <p>Federal figures are the 2026 standard deduction and bracket thresholds published in IRS Rev. Proc. 2025-32, plus current FICA rates and wage base. Tax law changes; always verify with the IRS or a professional.</p></details>
+      <details><summary>Does a 401(k) reduce my Social Security tax?</summary>
+        <p>No. Pre-tax deferrals reduce federal income tax but FICA is calculated on gross wages, so Social Security and Medicare stay the same.</p></details>
+      <details><summary>Why does a raise feel smaller than it looks?</summary>
+        <p>Each extra dollar is taxed at your marginal rate, plus 7.65% FICA, plus state. In the 24% federal bracket a $1,000 raise typically lands as $630 to $670.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="chapter c3">
+  <div class="grid reveal">
+    <h2>Know the number before you say yes.</h2>
+    <p><a class="cta-btn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Calculate</a></p>
+  </div>
+</section>
+
+<footer class="chapter c1">
+  <div class="grid">
+    <div class="name">PaycheckLab</div>
+    <p class="small" style="max-width:56ch">Free take-home pay estimates for 2026. Built for US workers comparing offers, planning a move, or checking a first paycheck.</p>
+    <nav><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
+    <p class="small">&copy; 2026 PaycheckLab &middot; Not tax advice &middot; Tax figures: IRS Rev. Proc. 2025-32 (IR-2025-103)</p>
+  </div>
+<!-- paylab-capture -->
+<section class="capture" aria-labelledby="capture-h">
+  <h2 id="capture-h">When the 2027 IRS tables drop, you will know first</h2>
+  <p>Nothing else. One email when the brackets, standard deduction and FICA caps are published, plus a note on what actually changes for your paycheck.</p>
+  <form class="capture-form" onsubmit="return false;">
+    <label class="sr-only" for="cap-email-indexhtml">Email address</label>
+    <input id="cap-email-indexhtml" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+    <button type="submit">Notify me</button>
+  </form>
+  <p class="capture-note" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+  var f=document.querySelector('.capture-form');
+  if(!f) return;
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var inp=f.querySelector('input[type=email]');
+    var note=document.querySelector('.capture-note');
+    var v=(inp.value||'').trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){note.textContent='That email looks off - mind checking it?';return;}
+    try{
+      var path=location.pathname.replace(/\/$/,'')||'home';
+      var list=JSON.parse(localStorage.getItem('paylab_capture')||'{}');
+      list[path]=v; localStorage.setItem('paylab_capture',JSON.stringify(list));
+    }catch(e){}
+    note.textContent='Saved. You will get the 2027 tables when they are published.';
+    f.querySelector('button').disabled=true;
+  });
+})();
+</script>
+
+</footer>
+
+<script>
+const FED={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]],
+mfj:[[24800,.10],[100800,.12],[211400,.22],[403550,.24],[512450,.32],[768700,.35],[Infinity,.37]],
+hoh:[[17700,.10],[67450,.12],[105700,.22],[201750,.24],[256200,.32],[640600,.35],[Infinity,.37]]};
+const STD={single:16100,mfj:32200,hoh:24150};
+const SS=.062,SSCAP=184500,MED=.0145,ADDTH={single:200000,mfj:250000,hoh:200000},ADD=.009;
+function fed(t,s){let x=0,p=0;for(const[c,r]of FED[s]){if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return x;}
+function fmt(n){return "$"+Math.round(n).toLocaleString("en-US");}
+function num(id,d){const v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:d;}
+function ppy(f,h){return f==="hourly"?h*52:{weekly:52,biweekly:26,semimonthly:24,monthly:12,annual:1}[f]||12;}
+function calc(){
+  const pay=num("pay",0),f=document.getElementById("freq").value,h=num("hours",40),
+    s=document.getElementById("status").value,pre=Math.max(0,num("pretax",0)),
+    sr=Math.max(0,num("state",0))/100;
+  let g;
+  if(f==="hourly")g=pay*h*52; else if(f==="weekly")g=pay*52; else if(f==="biweekly")g=pay*26;
+  else if(f==="semimonthly")g=pay*24; else if(f==="monthly")g=pay*12; else g=pay;
+  const adj=Math.max(0,g-pre),tax=Math.max(0,adj-STD[s]),fedt=fed(tax,s);
+  const ss=Math.min(g,SSCAP)*SS,med=g*MED,add=Math.max(0,g-ADDTH[s])*ADD;
+  const st=adj*sr,tot=fedt+ss+med+add+st,net=adj-tot;
+  const n=ppy(f,h),per=net/n;
+  document.getElementById("net").textContent=fmt(per);
+  const lbl={hourly:"per hour",weekly:"per week",biweekly:"every 2 weeks",semimonthly:"twice a month",monthly:"per month",annual:"per year"}[f];
+  document.getElementById("netper").textContent=lbl+" · "+fmt(net)+" take-home per year";
+  const rows=[["Gross pay (annual)",g],["Pre-tax deductions",-pre],["Federal income tax",-fedt],
+    ["Social Security",-ss],["Medicare",-(med+add)],["State tax ("+num("state",0)+"%)",-st]];
+  let h2="";
+  for(const[l,v]of rows){if(v===0&&l.indexOf("Federal")<0)continue;h2+="<tr><td>"+l+"</td><td>"+(v<0?"-":"")+fmt(Math.abs(v))+"</td></tr>";}
+  h2+="<tr class='sum'><td>Everything taken out</td><td>"+fmt(tot)+"</td></tr>";
+  h2+="<tr class='sum'><td>Lands in your account</td><td>"+fmt(net)+"</td></tr>";
+  document.getElementById("brk").innerHTML=h2;
+}
+document.getElementById("go").addEventListener("click",calc);
+document.querySelectorAll("#pay,#freq,#hours,#status,#pretax,#state").forEach(function(el){
+  el.addEventListener("input",calc);el.addEventListener("change",calc);});
+calc();
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
