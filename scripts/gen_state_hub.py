@@ -88,6 +88,24 @@ nav.foot a{color:var(--ink-2);margin-right:14px}
 <ul class="states">
 __ROWS__
 </ul>
+<h2>Hourly pay by state</h2>
+<p>The same data from the other end: enter an hourly rate and see the annual and monthly take-home, plus what it looks like inside a specific state.</p>
+<ul class="states hourly">
+<li><a href="/15-an-hour-is-how-much-a-year/"><strong>$15 an hour</strong><span>Annual and monthly, after federal tax</span></a></li>
+<li><a href="/20-an-hour-is-how-much-a-year/"><strong>$20 an hour</strong><span>Most common entry wage</span></a></li>
+<li><a href="/25-an-hour-is-how-much-a-year/"><strong>$25 an hour</strong><span>$52,000 a year</span></a></li>
+<li><a href="/30-an-hour-is-how-much-a-year/"><strong>$30 an hour</strong><span>$62,400 a year</span></a></li>
+<li><a href="/40-an-hour-is-how-much-a-year/"><strong>$40 an hour</strong><span>$83,200 a year</span></a></li>
+<li><a href="/50-an-hour-is-how-much-a-year/"><strong>$50 an hour</strong><span>$104,000 a year</span></a></li>
+</ul>
+<h2>State hourly calculators</h2>
+<p>Hourly to take-home inside one state, with that state's brackets applied:</p>
+<ul class="states hourly">
+<li><a href="/iowa-salary-calculator/"><strong>Iowa</strong><span>Hourly to take-home</span></a></li>
+<li><a href="/alabama-salary-calculator/"><strong>Alabama</strong><span>Hourly to take-home</span></a></li>
+<li><a href="/kentucky-salary-calculator/"><strong>Kentucky</strong><span>Hourly to take-home</span></a></li>
+<li><a href="/hawaii-salary-calculator/"><strong>Hawaii</strong><span>Hourly to take-home</span></a></li>
+</ul>
 <p style="margin-top:26px"><a href="/"><strong>Run your own number</strong></a> - the full calculator with filing status and pre-tax deductions.</p>
 <nav class="foot"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
 </main>

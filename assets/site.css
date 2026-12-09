@@ -253,3 +253,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .brandline{font-size:var(--t-small);font-weight:800;letter-spacing:0;text-transform:none}
 .brandline a{opacity:1}
 .quickcalc .cta:hover{background:var(--accent-2)}
+
+/* hourly pages */
+.qc-cur{font-weight:800;color:var(--ink);align-self:center}
+.qc-suffix{align-self:center;font-size:var(--t-small);color:var(--ink-2)}
+.quickcalc .qc-row input{flex:0 0 96px;margin-top:0;padding:8px 10px;border:0;border-radius:8px;background:#eaeff4;font:inherit;font-size:var(--t-body)}
+.quickcalc>label{display:block;margin:0 0 8px;font-size:var(--t-small);font-weight:600}
+.faq h3{font-size:var(--t-lead);margin:26px 0 6px}
+.faq p{margin:0}
+

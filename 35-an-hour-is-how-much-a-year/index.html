@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffd249">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$35 an Hour Is How Much a Year? (2026 Take-Home)</title>
+<meta name="description" content="$35 an hour is $72,800 a year before tax, about $60,045 after federal tax and FICA in 2026. Full breakdown by hours worked, plus a live calculator.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PaycheckLab">
+<meta property="og:title" content="$35 an Hour Is How Much a Year? (2026 Take-Home)">
+<meta property="og:description" content="$35 an hour is $72,800 a year before tax, about $60,045 after federal tax and FICA in 2026. Full breakdown by hours worked, plus a live calculator.">
+<meta property="og:url" content="https://paychecklab.app/35-an-hour-is-how-much-a-year/">
+<meta property="og:image" content="https://paychecklab.app/favicon-192.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://paychecklab.app/favicon-192.png">
+<link rel="canonical" href="https://paychecklab.app/35-an-hour-is-how-much-a-year/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is $35 an hour good pay?", "acceptedAnswer": {"@type": "Answer", "text": "At 40 hours a week that is $72,800 a year, which sits above the median US individual wage and below median household income. Whether it is good depends on your state, your housing cost and whether the job carries benefits - a health plan alone can be worth several dollars an hour."}}, {"@type": "Question", "name": "How much is $35 an hour after tax?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly $60,045 a year, or $5,004 a month, for a single filer in a state with no income tax. State income tax and any 401(k) contribution come off on top."}}, {"@type": "Question", "name": "Does $35 an hour include overtime?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every number here is regular hours. Hours past 40 in a week are usually paid at 1.5x, so one extra shift is worth more than the grid shows - a 45-hour week at this rate is on the table above."}}, {"@type": "Question", "name": "What is that per day?", "acceptedAnswer": {"@type": "Answer", "text": "An 8-hour day before tax is $280. After tax it is closer to $231."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+
+<body>
+<div class="wrap">
+<header>
+<div class="header-inner">
+  <p class="brandline"><a href="/">PaycheckLab</a></p>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
+</div>
+</header>
+<main>
+<h2>What is $35 an hour per year?</h2>
+<h1>$35 an hour is how much a year?</h1>
+<p class="lead">$72,800 a year at 40 hours a week. $6,067 a month, $1,400 a week, $280 a day - before tax.</p>
+<p class="lead">After federal tax and FICA that is about <strong>$60,045</strong> a year if you live in a state with no income tax. Change the rate below to run your own.</p>
+<div class="quickcalc">
+  <label for="qc-rate">Hourly rate</label>
+  <div class="qc-row">
+    <span class="qc-cur">$</span>
+    <input id="qc-rate" type="number" inputmode="decimal" step="0.25" min="0" value="35" aria-label="Hourly rate in dollars">
+    <span class="qc-suffix">per hour,</span>
+    <input id="qc-hours" type="number" inputmode="numeric" step="1" min="1" max="80" value="40" aria-label="Hours per week">
+    <span class="qc-suffix">hours a week</span>
+  </div>
+  <a class="cta" href="#grid-h"><strong>See the hour-by-hour table</strong></a>
+  <p class="qc-out"><strong id="qc-annual">-</strong> a year before tax &middot; <strong id="qc-net">-</strong> take-home</p>
+</div>
+<script type="application/json" id="qc-data">{"rate": 35.0, "std": 16100}</script>
+
+<script>
+(function(){
+  var d=document.getElementById('qc-data'); if(!d) return;
+  var C=JSON.parse(d.textContent);
+  var rEl=document.getElementById('qc-rate'), hEl=document.getElementById('qc-hours');
+  var aEl=document.getElementById('qc-annual'), nEl=document.getElementById('qc-net');
+  var FED=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]];
+  var STD=C.std||16100, SS=.062, SSCAP=184500, MED=.0145, ADDT=.009, ADDTH=200000;
+  function fed(t){var x=0,p=0;for(var i=0;i<FED.length;i++){var c=FED[i][0],r=FED[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return x;}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var r=parseFloat(rEl.value), h=parseFloat(hEl.value);
+    if(!isFinite(r)||r<0||!isFinite(h)||h<=0){aEl.textContent='-';nEl.textContent='-';return;}
+    var g=r*h*52;
+    var f=fed(Math.max(0,g-STD));
+    var ss=Math.min(g,SSCAP)*SS, me=g*MED+Math.max(0,g-ADDTH)*ADDT;
+    aEl.textContent=money(g); nEl.textContent=money(g-f-ss-me);
+  }
+  rEl.addEventListener('input',calc); hEl.addEventListener('input',calc); calc();
+})();
+</script>
+<h2 class="reveal" id="grid-h">By hours worked</h2>
+<div class="tablewrap">
+<p>Same rate, different weeks. Take-home is a single filer with the standard deduction and no state income tax.</p>
+<table class="data">
+<thead><tr><th>Hours per week</th><th>Weekly</th><th>Annual</th><th>Take-home</th></tr></thead>
+<tbody>
+<tr><td>20 hrs/week</td><td>$700</td><td>$36,400</td><td>$31,427</td></tr>
+<tr><td>25 hrs/week</td><td>$875</td><td>$45,500</td><td>$38,739</td></tr>
+<tr><td>30 hrs/week</td><td>$1,050</td><td>$54,600</td><td>$46,051</td></tr>
+<tr><td>35 hrs/week</td><td>$1,225</td><td>$63,700</td><td>$53,363</td></tr>
+<tr><td>40 hrs/week</td><td>$1,400</td><td>$72,800</td><td>$60,045</td></tr>
+<tr><td>45 hrs/week</td><td>$1,575</td><td>$81,900</td><td>$66,447</td></tr>
+<tr><td>50 hrs/week</td><td>$1,750</td><td>$91,000</td><td>$72,848</td></tr>
+</tbody>
+</table>
+</div>
+<h2 class="reveal">What $35 an hour really buys</h2>
+<p>The annual figure is the headline, but the month is what a budget runs on. At 40 hours that is $6,067 gross, or about $5,004 after tax. Rent, transport and food come out of the net figure, so comparing an hourly rate against a salaried offer means converting the salary the same way - 52 weeks of paid hours, not 48, unless the job gives you unpaid leave.</p>
+<h2 class="reveal" id="faq-h">Common questions</h2>
+<div class="faq">
+<h3>Is $35 an hour good pay?</h3>
+<p>At 40 hours a week that is $72,800 a year, which sits above the median US individual wage and below median household income. Whether it is good depends on your state, your housing cost and whether the job carries benefits - a health plan alone can be worth several dollars an hour.</p>
+<h3>How much is $35 an hour after tax?</h3>
+<p>Roughly $60,045 a year, or $5,004 a month, for a single filer in a state with no income tax. State income tax and any 401(k) contribution come off on top.</p>
+<h3>Does $35 an hour include overtime?</h3>
+<p>No. Every number here is regular hours. Hours past 40 in a week are usually paid at 1.5x, so one extra shift is worth more than the grid shows - a 45-hour week at this rate is on the table above.</p>
+<h3>What is that per day?</h3>
+<p>An 8-hour day before tax is $280. After tax it is closer to $231.</p>
+</div>
+<!-- paylab-capture -->
+<section class="capture" aria-labelledby="capture-h">
+  <h2 id="capture-h">When the 2027 IRS tables drop, you will know first</h2>
+  <p>One email when the brackets and FICA caps are published, plus what actually changes for your paycheck.</p>
+  <form class="capture-form" onsubmit="return false;">
+    <label class="sr-only" for="cap-email-35">Email address</label>
+    <input id="cap-email-35" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
+    <button type="submit">Notify me</button>
+  </form>
+  <p class="capture-note" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p></footer>
+</article>
+</div>
+</body>
+</html>
+
