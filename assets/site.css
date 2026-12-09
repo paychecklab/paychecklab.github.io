@@ -118,7 +118,7 @@ ul.states li{display:block;min-width:0}
 ul.states a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:11px 13px;min-width:0;
   text-decoration:none;font-weight:600;background:#f3f6f9;border:0;border-radius:10px;transition:background .12s}
 ul.states a:hover{background:var(--yellow);color:var(--ink)}
-ul.states a span{font-size:var(--t-small);font-weight:500;color:var(--ink-2);white-space:nowrap}
+ul.states a span{font-size:var(--t-small);font-weight:500;color:var(--ink-2);white-space:normal;text-align:right;min-width:0}
 
 /* ---- notes / callouts ---- */
 .netcap{
