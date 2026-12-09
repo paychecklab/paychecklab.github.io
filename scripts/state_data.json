@@ -1,0 +1,477 @@
+{
+ "alabama": {
+  "name": "Alabama",
+  "std": 3000,
+  "brackets": [
+   [
+    500,
+    0.02
+   ],
+   [
+    3000,
+    0.04
+   ],
+   [
+    999999999,
+    0.05
+   ]
+  ],
+  "note": "Alabama allows a deduction for federal income tax paid on the state return, so the effective state levy on a typical W-2 is usually below the statutory 5% top rate."
+ },
+ "alaska": {
+  "name": "Alaska",
+  "std": 0,
+  "brackets": [],
+  "none": true,
+  "note": "Alaska has no state wage income tax and no local wage tax, so the state line on your stub is empty and take-home is federal plus FICA only."
+ },
+ "arkansas": {
+  "name": "Arkansas",
+  "std": 2470,
+  "brackets": [
+   [
+    4600,
+    0.02
+   ],
+   [
+    999999999,
+    0.039
+   ]
+  ],
+  "note": "Arkansas cut its top rate to 3.9% for 2026, and its standard deduction is small, so the state layer tracks pay closely."
+ },
+ "connecticut": {
+  "name": "Connecticut",
+  "std": 15000,
+  "brackets": [
+   [
+    10000,
+    0.02
+   ],
+   [
+    50000,
+    0.045
+   ],
+   [
+    100000,
+    0.055
+   ],
+   [
+    200000,
+    0.06
+   ],
+   [
+    250000,
+    0.065
+   ],
+   [
+    500000,
+    0.069
+   ],
+   [
+    999999999,
+    0.0699
+   ]
+  ],
+  "note": "Connecticut also levies a separate paid-family-leave payroll tax of about 0.5% of wages, which appears on real stubs and is not included in the state income tax line."
+ },
+ "delaware": {
+  "name": "Delaware",
+  "std": 3250,
+  "brackets": [
+   [
+    2000,
+    0.022
+   ],
+   [
+    5000,
+    0.039
+   ],
+   [
+    10000,
+    0.048
+   ],
+   [
+    20000,
+    0.052
+   ],
+   [
+    25000,
+    0.0555
+   ],
+   [
+    60000,
+    0.066
+   ],
+   [
+    999999999,
+    0.066
+   ]
+  ],
+  "note": "Delaware has no zero-rate band; the first 2,200 dollars of taxable income is untaxed and the top 6.6% rate starts at a relatively low income."
+ },
+ "hawaii": {
+  "name": "Hawaii",
+  "std": 4400,
+  "brackets": [
+   [
+    9600,
+    0.014
+   ],
+   [
+    14400,
+    0.032
+   ],
+   [
+    19200,
+    0.055
+   ],
+   [
+    24000,
+    0.064
+   ],
+   [
+    36000,
+    0.068
+   ],
+   [
+    48000,
+    0.072
+   ],
+   [
+    125000,
+    0.076
+   ],
+   [
+    175000,
+    0.079
+   ],
+   [
+    225000,
+    0.09
+   ],
+   [
+    275000,
+    0.1
+   ],
+   [
+    325000,
+    0.11
+   ],
+   [
+    999999999,
+    0.11
+   ]
+  ],
+  "note": "Hawaii runs twelve brackets; the top 11% rate only starts at about 325,000 of taxable income, so a normal W-2 sits far below it."
+ },
+ "idaho": {
+  "name": "Idaho",
+  "std": 16100,
+  "brackets": [
+   [
+    4811,
+    0.0
+   ],
+   [
+    999999999,
+    0.053
+   ]
+  ],
+  "note": "Idaho moved to a flat 5.3% rate applied from the first dollar, with no standard deduction, so the state layer is simple to estimate."
+ },
+ "iowa": {
+  "name": "Iowa",
+  "std": 16100,
+  "brackets": [
+   [
+    999999999,
+    0.038
+   ]
+  ],
+  "note": "Iowa moved to a flat 3.8% rate, so state tax is simply gross minus the standard deduction times 3.8%."
+ },
+ "kansas": {
+  "name": "Kansas",
+  "std": 3605,
+  "brackets": [
+   [
+    23000,
+    0.052
+   ],
+   [
+    999999999,
+    0.0558
+   ]
+  ],
+  "note": "Kansas applies 5.2% up to 23,000 of taxable income and 5.58% above; it also gives a personal exemption this calculator does not model."
+ },
+ "kentucky": {
+  "name": "Kentucky",
+  "std": 3360,
+  "brackets": [
+   [
+    999999999,
+    0.035
+   ]
+  ],
+  "note": "Kentucky has a flat 3.5% rate with a modest deduction, so the state layer is easy to estimate."
+ },
+ "louisiana": {
+  "name": "Louisiana",
+  "std": 12875,
+  "brackets": [
+   [
+    999999999,
+    0.03
+   ]
+  ],
+  "note": "Louisiana moved to a flat 3.0% rate with a larger standard deduction, cutting the state layer for middle incomes."
+ },
+ "maine": {
+  "name": "Maine",
+  "std": 8350,
+  "brackets": [
+   [
+    27399,
+    0.058
+   ],
+   [
+    64849,
+    0.0675
+   ],
+   [
+    999999999,
+    0.0715
+   ]
+  ],
+  "note": "Maine's middle bracket is 6.75% rather than the 7.5% that applied before 2024, so the state layer is lower than older calculators show."
+ },
+ "mississippi": {
+  "name": "Mississippi",
+  "std": 2300,
+  "brackets": [
+   [
+    10000,
+    0.0
+   ],
+   [
+    999999999,
+    0.04
+   ]
+  ],
+  "note": "Mississippi taxes nothing below 10,000 of taxable income and 4.0% above, so low incomes see almost no state tax."
+ },
+ "montana": {
+  "name": "Montana",
+  "std": 16100,
+  "brackets": [
+   [
+    47500,
+    0.047
+   ],
+   [
+    999999999,
+    0.0565
+   ]
+  ],
+  "note": "Montana runs two rates, 4.7% up to 47,500 of taxable income and 5.65% above, so it stays simple for most salaries."
+ },
+ "nebraska": {
+  "name": "Nebraska",
+  "std": 8850,
+  "brackets": [
+   [
+    4130,
+    0.0246
+   ],
+   [
+    24760,
+    0.0351
+   ],
+   [
+    999999999,
+    0.0455
+   ]
+  ],
+  "note": "Nebraska has three brackets and indexes its standard deduction; the top 4.55% rate applies above about 24,760 of taxable income."
+ },
+ "new-hampshire": {
+  "name": "New Hampshire",
+  "std": 0,
+  "brackets": [],
+  "none": true,
+  "note": "New Hampshire repealed its interest and dividends tax in 2025, so wages pay no state income tax at all."
+ },
+ "new-mexico": {
+  "name": "New Mexico",
+  "std": 16100,
+  "brackets": [
+   [
+    5500,
+    0.015
+   ],
+   [
+    16500,
+    0.032
+   ],
+   [
+    33500,
+    0.043
+   ],
+   [
+    66500,
+    0.047
+   ],
+   [
+    210000,
+    0.049
+   ],
+   [
+    999999999,
+    0.059
+   ]
+  ],
+  "note": "New Mexico uses six brackets up to 5.9%, but also gives a low-income rebate that offsets part of the state tax."
+ },
+ "north-dakota": {
+  "name": "North Dakota",
+  "std": 16100,
+  "brackets": [
+   [
+    48475,
+    0.0195
+   ],
+   [
+    999999999,
+    0.025
+   ]
+  ],
+  "note": "North Dakota's first rate is 1.95% up to 48,475 of taxable income and 2.5% above, so most W-2 filers sit in the lower band."
+ },
+ "oklahoma": {
+  "name": "Oklahoma",
+  "std": 6350,
+  "brackets": [
+   [
+    3750,
+    0.025
+   ],
+   [
+    4900,
+    0.035
+   ],
+   [
+    7200,
+    0.045
+   ],
+   [
+    999999999,
+    0.045
+   ]
+  ],
+  "note": "Oklahoma moved to three rates with a top of 4.5%, so the state layer is flatter than older four-bracket versions."
+ },
+ "rhode-island": {
+  "name": "Rhode Island",
+  "std": 11200,
+  "brackets": [
+   [
+    82050,
+    0.0375
+   ],
+   [
+    186450,
+    0.0475
+   ],
+   [
+    999999999,
+    0.0599
+   ]
+  ],
+  "note": "Rhode Island keeps a 3.75% rate across most middle incomes and only applies higher rates above about 82,000 and 186,000."
+ },
+ "south-carolina": {
+  "name": "South Carolina",
+  "std": 8350,
+  "brackets": [
+   [
+    3640,
+    0.0
+   ],
+   [
+    18230,
+    0.03
+   ],
+   [
+    999999999,
+    0.06
+   ]
+  ],
+  "note": "South Carolina taxes nothing below 3,640 of taxable income, 3% to 18,230, then 6% above."
+ },
+ "south-dakota": {
+  "name": "South Dakota",
+  "std": 0,
+  "brackets": [],
+  "none": true,
+  "note": "South Dakota is one of the nine states with no state wage income tax, so the only tax lines on your stub are federal and FICA."
+ },
+ "vermont": {
+  "name": "Vermont",
+  "std": 7650,
+  "brackets": [
+   [
+    49400,
+    0.0335
+   ],
+   [
+    119700,
+    0.066
+   ],
+   [
+    249700,
+    0.076
+   ],
+   [
+    999999999,
+    0.0875
+   ]
+  ],
+  "note": "Vermont adds higher bands above about 119,700 and 249,700, so higher earners feel the state layer clearly."
+ },
+ "west-virginia": {
+  "name": "West Virginia",
+  "std": 0,
+  "brackets": [
+   [
+    10000,
+    0.0222
+   ],
+   [
+    25000,
+    0.0296
+   ],
+   [
+    40000,
+    0.0333
+   ],
+   [
+    60000,
+    0.0444
+   ],
+   [
+    999999999,
+    0.0482
+   ]
+  ],
+  "note": "West Virginia has no standard deduction but gives a personal exemption this calculator does not model, so low incomes are slightly over-estimated."
+ },
+ "wyoming": {
+  "name": "Wyoming",
+  "std": 0,
+  "brackets": [],
+  "none": true,
+  "note": "Wyoming has no state wage income tax and no local wage tax, so take-home pay is federal and FICA only."
+ }
+}
