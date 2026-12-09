@@ -262,3 +262,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .faq h3{font-size:var(--t-lead);margin:26px 0 6px}
 .faq p{margin:0}
 
+
+/* related link blocks */
+.related{margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.related h2{font-size:1.15rem;margin:0 0 8px}
+.related p{color:var(--ink-2);margin:0 0 4px;max-width:64ch}
