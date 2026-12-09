@@ -167,13 +167,22 @@
   <li><a href="/paycheck-calculator-vermont/">Vermont<span>2026</span></a></li>
   <li><a href="/paycheck-calculator-west-virginia/">West Virginia<span>2026</span></a></li>
   <li><a href="/paycheck-calculator-wyoming/">Wyoming<span>2026</span></a></li>
-</ul>
 
-<h2 class="reveal">How the number is built</h2>
+
+<h2 class="reveal" id="built-h">The maths</h2>
+<table class="data" aria-labelledby="built-h">
+  <thead><tr><th>Component</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Federal income tax</td><td>Seven 2026 brackets applied to income after the $16,100 standard deduction (single).</td></tr>
+    <tr><td>Social Security</td><td>6.2% of wages up to the $184,500 wage base.</td></tr>
+    <tr><td>Medicare</td><td>1.45% of all wages, plus 0.9% above $200,000 single.</td></tr>
+    <tr><td>State income tax</td><td>Your state schedule, or zero in the nine states with no wage income tax.</td></tr>
+  </tbody>
+</table>
 <p>2026 federal brackets and the standard deduction come from IRS Revenue Procedure 2025-32 (IR-2025-103), published October 2025. FICA is 6.2% Social Security up to the $184,500 wage base plus 1.45% Medicare, with an extra 0.9% above $200,000 single or $250,000 joint.</p>
 <p class="small">This is an estimate, not tax advice. Bonuses, RSUs, multiple jobs, self-employment, credits and itemised deductions all move the real number. Verify with a tax professional before signing anything.</p>
 
-<h2 class="reveal">Questions people ask after the first number</h2>
+<h2 class="reveal">Common questions</h2>
 
       <details><summary>Why is take-home lower than salary divided by 12?</summary>
         <p>Because gross pay is not taxed at one flat percentage. Federal income tax is progressive and applies to income after the standard deduction; FICA is taken on nearly all wages; and state tax is taken on top. Together they remove roughly 20&ndash;32% depending on income, filing status and state.</p></details>
