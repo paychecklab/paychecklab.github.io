@@ -94,6 +94,7 @@ def build(slug, s):
             .replace("{{SLUG}}", slug)
             .replace("{{ROWS}}", "\n".join(rows))
             .replace("{{LEAD}}", lead_text(s))
+            .replace("{{QCDATA}}", json.dumps({"brackets": s["brackets"] if not s.get("none") else [[999999999,0.0]], "std": s.get("std",0)}, separators=(",",":")))
             .replace("{{STATE_DETAIL}}", state_detail(s))
             .replace("{{NOTE}}", html.escape(s["note"]))
             .replace("{{STD_DEDUCT}}", money(STD_DEDUCT_SINGLE))

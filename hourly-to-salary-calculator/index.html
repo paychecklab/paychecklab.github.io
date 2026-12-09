@@ -30,14 +30,18 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
+<header>
+<div class="header-inner">
+  <p class="brandline"><a href="/">PaycheckLab</a></p>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
+</div>
+</header>
 <article>
 <h1>Hourly to Salary Calculator 2026</h1>
 <p class="lead">Turn an hourly wage into an annual salary, a biweekly paycheck and a monthly take-home figure, using 2026 federal tax and FICA rates. These numbers assume a full-time year of 2,080 hours (40 hours x 52 weeks).</p>
-<h2>Hourly wage to yearly and take-home pay</h2>
+<h2 class="reveal">Hourly wage to yearly and take-home pay</h2>
 <p>Take-home figures below are for a single filer in a state with no income tax. Subtract your state's rate if it has one.</p>
-<table>
+<table class="reveal">
 <thead><tr><th>Hourly wage</th><th class="num">Annual gross (2,080 hrs)</th><th class="num">Weekly net</th><th class="num">Biweekly net</th><th class="num">Monthly net</th></tr></thead>
 <tbody>
 <tr><td>$12/hr</td><td class="num">$24,960</td><td class="num">$426</td><td class="num">$852</td><td class="num">$1,847</td></tr>
@@ -52,19 +56,19 @@
 </tbody>
 </table>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
-<h2>How the hourly-to-salary conversion works</h2>
+<h2 class="reveal">How the hourly-to-salary conversion works</h2>
 <p>The standard full-time year is 2,080 hours: 40 hours a week, 52 weeks. Multiply the hourly wage by 2,080 for gross annual pay. It is not 2,000, and it is not 12 times a monthly number - those shortcuts understate or overstate the real total. If you work 37.5 hours a week, use 1,950; if you work 45 hours, use 2,340.</p>
 <p>Once you have annual gross, subtract federal income tax, Social Security (6.2%) and Medicare (1.45%), then divide the result by the number of pay periods. A biweekly schedule has 26 periods, semimonthly has 24, and monthly has 12.</p>
-<h2>Why the weekly and biweekly numbers do not add up perfectly</h2>
+<h2 class="reveal">Why the weekly and biweekly numbers do not add up perfectly</h2>
 <p>Twenty-six biweekly paychecks are more than twelve months of pay, because 26 x 2 = 52 weeks covers the whole year. That is why a biweekly paycheck looks smaller than half a monthly paycheck but you receive two more of them. Some months you get three paychecks; those are the months your budgeting feels easier.</p>
-<h2>What changes your actual take-home</h2>
-<ul>
+<h2 class="reveal">What changes your actual take-home</h2>
+<ul class="reveal">
 <li><strong>Overtime</strong> - hourly workers who regularly work over 40 hours earn 1.5x on that extra time, which raises both gross pay and tax.</li>
 <li><strong>State tax</strong> - nine states have no income tax; the rest apply either a flat rate or graduated brackets.</li>
 <li><strong>Pre-tax benefits</strong> - a 401(k) deferral or health premium lowers taxable income.</li>
 <li><strong>Filing status</strong> - married filing jointly widens the brackets and doubles the standard deduction.</li>
 </ul>
-<h2>Frequently asked questions</h2>
+<h2 class="reveal">Frequently asked questions</h2>
 <h3>Is $25 an hour a good wage in 2026?</h3>
 <p>At $25 an hour full time you earn $52,000 gross a year. After federal tax and FICA, a single filer in a no-income-tax state takes home roughly $43,000. In a high-tax state that can fall by two to three thousand dollars. Whether that is "good" depends on where you live and your household size, not on the hourly number alone.</p>
 <h3>How many hours is a salaried job?</h3>
@@ -72,6 +76,12 @@
 <h3>Do I pay less tax if I am paid hourly instead of salary?</h3>
 <p>No. Your tax depends on total annual income, not on how you are paid. The withholding pattern can differ, which is why hourly workers sometimes get a bigger refund or owe more at filing time.</p>
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32 and current FICA rates for tax year 2026. Not tax advice.</p></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </div>
 </body>

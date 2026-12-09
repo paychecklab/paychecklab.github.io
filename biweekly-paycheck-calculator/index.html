@@ -30,13 +30,17 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
+<header>
+<div class="header-inner">
+  <p class="brandline"><a href="/">PaycheckLab</a></p>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
+</div>
+</header>
 <article>
 <h1>Biweekly Paycheck Calculator 2026</h1>
 <p class="lead">If you are paid every two weeks you get 26 paychecks a year, not 24. This page shows what each biweekly paycheck looks like after federal tax, FICA and a typical state rate, and explains the 26-vs-24 confusion that trips up most budgets.</p>
-<h2>Biweekly paycheck by annual salary</h2>
-<table>
+<h2 class="reveal">Biweekly paycheck by annual salary</h2>
+<table class="reveal">
 <thead><tr><th>Annual salary</th><th class="num">Gross per paycheck</th><th class="num">Net per paycheck (no state tax)</th><th class="num">Net per paycheck (5% state)</th></tr></thead>
 <tbody>
 <tr><td>$40,000</td><td class="num">$1,538</td><td class="num">$1,320</td><td class="num">$1,243</td></tr>
@@ -48,13 +52,13 @@
 </table>
 <p class="muted">Single filer, standard deduction, no pre-tax deductions. Round to the nearest dollar.</p>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
-<h2>Why 26 paychecks, not 24</h2>
+<h2 class="reveal">Why 26 paychecks, not 24</h2>
 <p>Biweekly means every two weeks, so you are paid 52 / 2 = 26 times a year. Semimonthly means twice a month, so you are paid 24 times. The two are not the same schedule even though both feel "twice a month" in casual conversation, and the difference matters for budgeting and for how much each check contains.</p>
-<h2>How to budget on a biweekly paycheck</h2>
+<h2 class="reveal">How to budget on a biweekly paycheck</h2>
 <p>The most common approach is to budget as if you got 24 paychecks - two per month - and treat the two extra checks as a bonus. Those extra checks land when a month has three pay dates, which happens twice a year for most biweekly schedules. Use them for annual expenses, debt, or savings so the rest of the year is predictable.</p>
-<h2>Three-paycheck months in 2026</h2>
+<h2 class="reveal">Three-paycheck months in 2026</h2>
 <p>A month with three paydays depends on your specific start date, not on the calendar. If your first 2026 check is January 2, count every 14 days and note the months with three dates. It is typically once in the spring and once in the autumn. Your employer's payroll calendar will show the exact dates.</p>
-<h2>Frequently asked questions</h2>
+<h2 class="reveal">Frequently asked questions</h2>
 <h3>Is biweekly better than semimonthly?</h3>
 <p>Neither is better in total pay - 26 smaller checks and 24 larger checks usually total the same annual gross. Biweekly is easier for payroll systems because the interval is constant; semimonthly is easier for people who budget by calendar month.</p>
 <h3>Why does my biweekly check look smaller than half my monthly pay?</h3>
@@ -62,6 +66,12 @@
 <h3>Does overtime change my biweekly calculation?</h3>
 <p>Yes - overtime is added to gross pay for that specific period. If you are paid biweekly, overtime is calculated on the hours worked in that two-week window, not per week.</p>
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32 and current FICA rates for tax year 2026. Not tax advice.</p></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </div>
 </body>

@@ -32,15 +32,30 @@
 <div class="wrap">
 
 <header>
-  <a class="badge" href="/">PaycheckLab &middot; 2026</a>
+  <div class="header-inner">
+    <p class="brandline"><a href="/">PaycheckLab &middot; 2026</a></p>
+    <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/about/">About</a></nav>
+  </div>
   <h1>What lands in <span>your account</span></h1>
   <p class="sub">Gross pay in, real take-home out. 2026 IRS brackets, Social Security, Medicare and all 50 states.</p>
 </header>
 <main>
-<div class="card" role="region" aria-label="Paycheck calculator">
-<div class="calc" role="region" aria-label="Paycheck calculator">
-        <div class="out" id="net">&mdash;</div>
-        <div class="outsub" id="netper">per month</div>
+<div class="hero-panel">
+  <div class="prose">
+    <p>Your gross pay is the only input. The 2026 federal brackets, Social Security, Medicare and your state rate do the rest.</p>
+    <div class="quickcalc">
+      <h2>Take-home right now</h2>
+      <div class="qc-row"><label class="field" for="hero-pay">Gross pay per year
+        <input id="hero-pay" type="number" inputmode="decimal" value="50000" step="1000"></label></div>
+      <p class="qc-out" id="hero-out" aria-live="polite"></p>
+      <a class="cta" href="#full-calc"><strong>Full calculator</strong><span>Filing status, 401(k), hourly or salary</span></a>
+    </div>
+  </div>
+  <div id="full-calc" class="main-calc">
+    <h2>Full calculator</h2>
+    <p class="small">Federal and FICA only. Add your state rate in the last field.</p>
+<div class="panel" aria-label="Paycheck calculator">
+
         <div class="calc-form">
           <div class="field"><label for="pay">Gross pay</label><input id="pay" type="number" inputmode="decimal" value="4000"></div>
           <div class="field"><label for="freq">Frequency</label>
@@ -62,20 +77,22 @@
           </div>
           <div class="field"><label for="hours">Hours per week</label><input id="hours" type="number" inputmode="decimal" value="40"></div>
           <div class="field"><label for="pretax">401(k) per year</label><input id="pretax" type="number" inputmode="decimal" value="0"></div>
-          <div class="field"><label for="state">State tax</label><input id="state" type="number" inputmode="decimal" value="0" aria-describedby="statenote"></div>
+          <div class="field"><label for="state">State tax <span class="hint-inline">%</span></label><input id="state" type="number" inputmode="decimal" value="0" aria-describedby="statenote"></div>
         </div>
         <button class="calc-btn big" id="go" type="button">Recalculate my pay</button>
-        <div id="brkbox"><table hidden><tbody id="brk"></tbody></table></div>
-        <p class="outsub" id="statenote">State tax: percentage you enter, 0&ndash;13.3.</p>
+        <p class="sr-only" id="statenote">Enter your state income tax rate as a percentage, 0 to 13.3.</p>
   <div class="result" hidden id="resbox">
     <div class="big" id="net">&mdash;</div>
     <div class="cap" id="netper">per month</div>
     <table id="brkbox" hidden><tbody id="brk"></tbody></table>
   </div>
 </div>
+</div>
 
-<h2>What this gives you</h2>
-<table class="data">
+</div>
+
+<h2 class="reveal" id="gives-h">What this gives you</h2>
+<table class="data" aria-labelledby="gives-h">
   <thead><tr><th>Step</th><th>What happens</th></tr></thead>
   <tbody>
     <tr><td>Annualise</td><td>Hourly, weekly, biweekly, twice-monthly, monthly or annual &rarr; one gross annual figure.</td></tr>
@@ -85,66 +102,78 @@
   </tbody>
 </table>
 
-<h2>Start with your state</h2>
+<script>
+(function(){
+  var pay=document.getElementById('hero-pay'), out=document.getElementById('hero-out');
+  var F=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]];
+  function fed(t){var x=0,p=0;for(var i=0;i<F.length;i++){var c=F[i][0],r=F[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c}else break}return x}
+  function m(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function run(){var g=parseFloat(pay.value);if(!isFinite(g)||g<0){out.innerHTML='';return}
+    var f=fed(Math.max(0,g-16100)), ss=Math.min(g,184500)*.062, me=g*.0145+Math.max(0,g-200000)*.009;
+    var n=g-f-ss-me; var pn=document.getElementById('net'); if(pn){pn.textContent=m(n/12);} var pp=document.getElementById('netper'); if(pp){pp.textContent='per month · '+m(n)+' a year, before state tax';} out.innerHTML='About <b>'+m(n)+'</b> a year &middot; <b>'+m(n/12)+'</b> a month, before state tax.'}
+  if(pay){pay.addEventListener('input',run);run()}
+})();
+</script>
+<h2 class="reveal" id="states-h">Every state, 2026</h2>
 <p class="small">Each state page applies that state's real 2026 rate schedule and standard deduction.</p>
-<ul class="states">
-      <a href="/paycheck-calculator-arizona/">Arizona<span>2026</span></a>
-      <a href="/paycheck-calculator-california/">California<span>2026</span></a>
-      <a href="/paycheck-calculator-colorado/">Colorado<span>2026</span></a>
-      <a href="/paycheck-calculator-florida/">Florida<span>2026</span></a>
-      <a href="/paycheck-calculator-georgia/">Georgia<span>2026</span></a>
-      <a href="/paycheck-calculator-illinois/">Illinois<span>2026</span></a>
-      <a href="/paycheck-calculator-indiana/">Indiana<span>2026</span></a>
-      <a href="/paycheck-calculator-maryland/">Maryland<span>2026</span></a>
-      <a href="/paycheck-calculator-massachusetts/">Massachusetts<span>2026</span></a>
-      <a href="/paycheck-calculator-michigan/">Michigan<span>2026</span></a>
-      <a href="/paycheck-calculator-minnesota/">Minnesota<span>2026</span></a>
-      <a href="/paycheck-calculator-missouri/">Missouri<span>2026</span></a>
-      <a href="/paycheck-calculator-nevada/">Nevada<span>2026</span></a>
-      <a href="/paycheck-calculator-new-jersey/">New Jersey<span>2026</span></a>
-      <a href="/paycheck-calculator-new-york/">New York<span>2026</span></a>
-      <a href="/paycheck-calculator-north-carolina/">North Carolina<span>2026</span></a>
-      <a href="/paycheck-calculator-ohio/">Ohio<span>2026</span></a>
-      <a href="/paycheck-calculator-oregon/">Oregon<span>2026</span></a>
-      <a href="/paycheck-calculator-pennsylvania/">Pennsylvania<span>2026</span></a>
-      <a href="/paycheck-calculator-tennessee/">Tennessee<span>2026</span></a>
-      <a href="/paycheck-calculator-texas/">Texas<span>2026</span></a>
-      <a href="/paycheck-calculator-utah/">Utah<span>2026</span></a>
-      <a href="/paycheck-calculator-virginia/">Virginia<span>2026</span></a>
-      <a href="/paycheck-calculator-washington/">Washington<span>2026</span></a>
-      <a href="/paycheck-calculator-wisconsin/">Wisconsin<span>2026</span></a>
-      <a href="/paycheck-calculator-alabama/">Alabama<span>2026</span></a>
-      <a href="/paycheck-calculator-alaska/">Alaska<span>2026</span></a>
-      <a href="/paycheck-calculator-arkansas/">Arkansas<span>2026</span></a>
-      <a href="/paycheck-calculator-connecticut/">Connecticut<span>2026</span></a>
-      <a href="/paycheck-calculator-delaware/">Delaware<span>2026</span></a>
-      <a href="/paycheck-calculator-hawaii/">Hawaii<span>2026</span></a>
-      <a href="/paycheck-calculator-idaho/">Idaho<span>2026</span></a>
-      <a href="/paycheck-calculator-iowa/">Iowa<span>2026</span></a>
-      <a href="/paycheck-calculator-kansas/">Kansas<span>2026</span></a>
-      <a href="/paycheck-calculator-kentucky/">Kentucky<span>2026</span></a>
-      <a href="/paycheck-calculator-louisiana/">Louisiana<span>2026</span></a>
-      <a href="/paycheck-calculator-maine/">Maine<span>2026</span></a>
-      <a href="/paycheck-calculator-mississippi/">Mississippi<span>2026</span></a>
-      <a href="/paycheck-calculator-montana/">Montana<span>2026</span></a>
-      <a href="/paycheck-calculator-nebraska/">Nebraska<span>2026</span></a>
-      <a href="/paycheck-calculator-new-hampshire/">New Hampshire<span>2026</span></a>
-      <a href="/paycheck-calculator-new-mexico/">New Mexico<span>2026</span></a>
-      <a href="/paycheck-calculator-north-dakota/">North Dakota<span>2026</span></a>
-      <a href="/paycheck-calculator-oklahoma/">Oklahoma<span>2026</span></a>
-      <a href="/paycheck-calculator-rhode-island/">Rhode Island<span>2026</span></a>
-      <a href="/paycheck-calculator-south-carolina/">South Carolina<span>2026</span></a>
-      <a href="/paycheck-calculator-south-dakota/">South Dakota<span>2026</span></a>
-      <a href="/paycheck-calculator-vermont/">Vermont<span>2026</span></a>
-      <a href="/paycheck-calculator-west-virginia/">West Virginia<span>2026</span></a>
-      <a href="/paycheck-calculator-wyoming/">Wyoming<span>2026</span></a>
+<ul class="states" aria-labelledby="states-h">
+  <li><a href="/paycheck-calculator-arizona/">Arizona<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-california/">California<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-colorado/">Colorado<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-florida/">Florida<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-georgia/">Georgia<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-illinois/">Illinois<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-indiana/">Indiana<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-maryland/">Maryland<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-massachusetts/">Massachusetts<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-michigan/">Michigan<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-minnesota/">Minnesota<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-missouri/">Missouri<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-nevada/">Nevada<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-new-jersey/">New Jersey<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-new-york/">New York<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-north-carolina/">North Carolina<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-ohio/">Ohio<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-oregon/">Oregon<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-pennsylvania/">Pennsylvania<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-tennessee/">Tennessee<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-texas/">Texas<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-utah/">Utah<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-virginia/">Virginia<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-washington/">Washington<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-wisconsin/">Wisconsin<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-alabama/">Alabama<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-alaska/">Alaska<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-arkansas/">Arkansas<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-connecticut/">Connecticut<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-delaware/">Delaware<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-hawaii/">Hawaii<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-idaho/">Idaho<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-iowa/">Iowa<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-kansas/">Kansas<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-kentucky/">Kentucky<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-louisiana/">Louisiana<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-maine/">Maine<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-mississippi/">Mississippi<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-montana/">Montana<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-nebraska/">Nebraska<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-new-hampshire/">New Hampshire<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-new-mexico/">New Mexico<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-north-dakota/">North Dakota<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-oklahoma/">Oklahoma<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-rhode-island/">Rhode Island<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-south-carolina/">South Carolina<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-south-dakota/">South Dakota<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-vermont/">Vermont<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-west-virginia/">West Virginia<span>2026</span></a></li>
+  <li><a href="/paycheck-calculator-wyoming/">Wyoming<span>2026</span></a></li>
 </ul>
 
-<h2>How the number is built</h2>
+<h2 class="reveal">How the number is built</h2>
 <p>2026 federal brackets and the standard deduction come from IRS Revenue Procedure 2025-32 (IR-2025-103), published October 2025. FICA is 6.2% Social Security up to the $184,500 wage base plus 1.45% Medicare, with an extra 0.9% above $200,000 single or $250,000 joint.</p>
 <p class="small">This is an estimate, not tax advice. Bonuses, RSUs, multiple jobs, self-employment, credits and itemised deductions all move the real number. Verify with a tax professional before signing anything.</p>
 
-<h2>Questions people ask after the first number</h2>
+<h2 class="reveal">Questions people ask after the first number</h2>
 
       <details><summary>Why is take-home lower than salary divided by 12?</summary>
         <p>Because gross pay is not taxed at one flat percentage. Federal income tax is progressive and applies to income after the standard deduction; FICA is taken on nearly all wages; and state tax is taken on top. Together they remove roughly 20&ndash;32% depending on income, filing status and state.</p></details>
@@ -191,7 +220,7 @@
 })();
 </script>
 </main>
-<nav class="foot">
+<nav class="foot" aria-label="Site">
   <a href="/">Home</a>
   <a href="/paycheck-calculator/">All 50 states</a>
   <a href="/25-an-hour-is-how-much-a-year/">$25/hour calculator</a>
@@ -245,6 +274,13 @@ var io=new IntersectionObserver(function(es){
   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
 },{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+</script>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>

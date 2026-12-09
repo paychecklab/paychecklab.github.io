@@ -31,26 +31,31 @@
 
 </head>
 <body>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
 <article>
 <a class="back" href="/">&larr; Paycheck calculator</a>
 <h1>Privacy Policy</h1>
 <p>Last updated: 5 December 2026.</p>
-<h2>What we collect</h2>
+<h2 class="reveal">What we collect</h2>
 <p>PaycheckLab has no account system. The salary, filing status and pay frequency you enter are processed in your browser and are not sent to us or stored on a server.</p>
 <p>Like most sites, our hosting provider records standard server logs (IP address, user agent, requested URL, timestamp) for security and abuse prevention.</p>
-<h2>Advertising and cookies</h2>
+<h2 class="reveal">Advertising and cookies</h2>
 <p>This site displays advertising served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and other sites on the internet.</p>
 <p>You can opt out of personalised advertising by visiting Google's Ads Settings at <a href="https://adssettings.google.com" rel="nofollow noopener" target="_blank">adssettings.google.com</a>, or opt out of third-party vendor cookies at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info</a>.</p>
-<h2>Your choices</h2>
+<h2 class="reveal">Your choices</h2>
 <p>You can block or delete cookies in your browser settings. Blocking advertising cookies does not break the calculator; it only makes ads non-personalised.</p>
-<h2>Children</h2>
+<h2 class="reveal">Children</h2>
 <p>This site is not directed at children under 13 and we do not knowingly collect data from them.</p>
-<h2>Contact</h2>
+<h2 class="reveal">Contact</h2>
 <p>Questions about this policy: <a href="mailto:privacy@paychecklab.app">privacy@paychecklab.app</a>.</p>
 <footer style="margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem">
 <p>&copy; 2026 PaycheckLab &middot; Not tax advice</p>
 </footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </body>
 </html>

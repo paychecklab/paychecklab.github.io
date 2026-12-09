@@ -31,24 +31,29 @@
 
 </head>
 <body>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
 <article>
 <a class="back" href="/">&larr; Paycheck calculator</a>
 <h1>Terms of Use</h1>
 <p>Last updated: 5 December 2026.</p>
-<h2>What this site is</h2>
+<h2 class="reveal">What this site is</h2>
 <p>PaycheckLab provides estimates of US take-home pay for information only. It is not a payroll service, accounting service or tax adviser.</p>
-<h2>No professional advice</h2>
+<h2 class="reveal">No professional advice</h2>
 <p>Nothing on this site constitutes tax, legal, accounting or financial advice. Estimates are calculated from published 2026 federal and state rules and do not account for your full personal circumstances. Do not rely on a figure from this site for a tax filing, a loan application or a legal dispute.</p>
-<h2>Accuracy</h2>
+<h2 class="reveal">Accuracy</h2>
 <p>We aim to keep rates current, but tax law changes. Figures may be out of date or contain errors. The site is provided "as is" without warranties of any kind.</p>
-<h2>Limitation of liability</h2>
+<h2 class="reveal">Limitation of liability</h2>
 <p>To the extent permitted by law, PaycheckLab is not liable for any loss arising from use of, or reliance on, this site.</p>
-<h2>Changes</h2>
+<h2 class="reveal">Changes</h2>
 <p>These terms may be updated. Continued use after an update means you accept the revised terms.</p>
 <footer style="margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem">
 <p>&copy; 2026 PaycheckLab &middot; Not tax advice</p>
 </footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </body>
 </html>

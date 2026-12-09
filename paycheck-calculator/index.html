@@ -22,12 +22,16 @@
 <body>
 <div class="wrap">
 <header>
-  <a class="badge" href="/">PaycheckLab</a>
+  <div class="header-inner">
+    <p class="brandline"><a href="/">PaycheckLab</a></p>
+    <nav class="header-nav"><a href="/">Calculator</a><a href="/about/">About</a></nav>
+  </div>
   <h1>Paycheck calculator <span>by state</span></h1>
   <p class="sub">All 50 states, 2026 tax year. Each page shows what $50,000, $75,000 and $100,000 actually take home after federal income tax, Social Security, Medicare and that state's income tax.</p>
 </header>
 <main>
-<ul class="states">
+<p class="sub">Pick your state. Every page runs the same 2026 federal brackets, FICA rates and that state's own rate schedule, and shows what $50,000, $75,000 and $100,000 leave you.</p>
+<ul class="reveal" class="states">
 <li><a href="/paycheck-calculator-alabama/"><strong>Alabama</strong><span>2.00% – 5.00%</span></a></li>
 <li><a href="/paycheck-calculator-alaska/"><strong>Alaska</strong><span>No state income tax</span></a></li>
 <li><a href="/paycheck-calculator-arizona/"><strong>Arizona</strong><span>State income tax applies</span></a></li>
@@ -79,6 +83,12 @@
 <li><a href="/paycheck-calculator-wisconsin/"><strong>Wisconsin</strong><span>State income tax applies</span></a></li>
 <li><a href="/paycheck-calculator-wyoming/"><strong>Wyoming</strong><span>No state income tax</span></a></li>
 </ul>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </main>
 <nav class="foot">
   <a href="/">Home</a>

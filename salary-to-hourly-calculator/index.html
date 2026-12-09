@@ -30,13 +30,17 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
+<header>
+<div class="header-inner">
+  <p class="brandline"><a href="/">PaycheckLab</a></p>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
+</div>
+</header>
 <article>
 <h1>Salary to Hourly Calculator 2026</h1>
 <p class="lead">Turn an annual salary into an hourly rate and a per-paycheck figure. The default full-time year is 2,080 hours - 40 hours a week for 52 weeks - but the right number depends on how much leave you take and how many hours you actually work.</p>
-<h2>Common salaries as hourly rates</h2>
-<table>
+<h2 class="reveal">Common salaries as hourly rates</h2>
+<table class="reveal">
 <thead><tr><th>Annual salary</th><th class="num">Hourly (2,080 hrs)</th><th class="num">Weekly</th><th class="num">Biweekly</th><th class="num">Monthly take-home*</th></tr></thead>
 <tbody>
 <tr><td>$40,000</td><td class="num">$19.23</td><td class="num">$769</td><td class="num">$1,538</td><td class="num">$2,860</td></tr>
@@ -49,17 +53,17 @@
 </table>
 <p class="muted">*Single filer, no state income tax, no pre-tax deductions.</p>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
-<h2>The 2,080-hour rule, and why it can be wrong</h2>
+<h2 class="reveal">The 2,080-hour rule, and why it can be wrong</h2>
 <p>2,080 = 40 x 52. It assumes every week is 40 hours and you take no unpaid leave. In practice most salaried employees work fewer paid hours because vacation and holidays are part of the total, and many work more because the job demands it. If your contract says 37.5 hours a week, use 1,950. If you get 15 days of vacation and 10 holidays, an honest paid-hour count is about 1,880.</p>
-<h2>Turning a salary offer into an effective hourly rate</h2>
+<h2 class="reveal">Turning a salary offer into an effective hourly rate</h2>
 <p>Take the salary, subtract unpaid leave and add expected overtime, then divide by the real hours. A $75,000 offer at 45 hours a week is $32.05 an hour, not $36.06. That gap matters when you compare two offers with different expectations, especially if one involves regular on-call time.</p>
-<h2>What a salaried paycheck includes that an hourly one does not</h2>
-<ul>
+<h2 class="reveal">What a salaried paycheck includes that an hourly one does not</h2>
+<ul class="reveal">
 <li><strong>Benefits</strong> - health coverage, retirement match and paid leave are real compensation that does not show up in hourly pay.</li>
 <li><strong>Overtime exemption</strong> - salaried employees above the FLSA threshold are usually not paid overtime.</li>
 <li><strong>Predictability</strong> - a salary does not drop in a slow month, which is worth something for budgeting.</li>
 </ul>
-<h2>Frequently asked questions</h2>
+<h2 class="reveal">Frequently asked questions</h2>
 <h3>How do I convert a salary to an hourly rate correctly?</h3>
 <p>Divide the annual salary by the hours you will actually be paid, not by a rough estimate. For a standard full-time role that is 2,080; for a 37.5-hour week it is 1,950. Then compare it to the market hourly rate for the same work.</p>
 <h3>Is it better to be paid hourly or salaried?</h3>
@@ -67,6 +71,12 @@
 <h3>Does a salary of $60,000 mean $28.85 an hour?</h3>
 <p>Yes at 2,080 hours. If you work 45 hours a week or take unpaid leave, the effective hourly rate is lower than that figure.</p>
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32 and current FICA rates for tax year 2026. Not tax advice.</p></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </div>
 </body>

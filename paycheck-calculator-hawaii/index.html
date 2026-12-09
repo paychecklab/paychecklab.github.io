@@ -30,15 +30,49 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
+<header>
+<div class="header-inner">
+  <p class="brandline"><a href="/">PaycheckLab</a></p>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
+</div>
+</header>
 <article>
 <h1>Hawaii Paycheck Calculator 2026</h1>
 <p class="lead">Hawaii uses a graduated state income tax with a top rate of <strong>11.00%</strong>, on top of federal tax, Social Security and Medicare.</p>
+<div class="quickcalc" data-state="hawaii">
+  <h2 class="reveal">Try your salary in Hawaii</h2>
+  <div class="qc-row"><label class="field" for="qc-pay">Gross pay per year<input id="qc-pay" type="number" inputmode="decimal" value="50000" step="1000"></label></div>
+  <p class="qc-out" id="qc-out" aria-live="polite"></p>
+      <a class="cta" href="#table"><strong>See the full table</strong></a>
 
-<h2>Take-home pay in Hawaii at three common salaries</h2>
+  <script type="application/json" id="qc-data">{"brackets": [[9600, 0.014], [14400, 0.032], [19200, 0.055], [24000, 0.064], [36000, 0.068], [48000, 0.072], [125000, 0.076], [175000, 0.079], [225000, 0.09], [275000, 0.1], [325000, 0.11], [999999999, 0.11]], "std": 4400}</script>
+  <script>
+(function(){
+  var d=document.getElementById('qc-data'); if(!d) return;
+  var C=JSON.parse(d.textContent);
+  var pay=document.getElementById('qc-pay'), out=document.getElementById('qc-out');
+  var FED={single:[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]]};
+  var STD=16100, SS=.062, SSCAP=184500, MED=.0145, ADDT=.009, ADDTH=200000;
+  function fed(t){var x=0,p=0;for(var i=0;i<FED.single.length;i++){var c=FED.single[i][0],r=FED.single[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return x;}
+  function statetax(t){var x=0,p=0,B=C.brackets;for(var i=0;i<B.length;i++){var c=B[i][0],r=B[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return Math.max(0,x);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var g=parseFloat(pay.value); if(!isFinite(g)||g<0){out.innerHTML='';return;}
+    var adj=Math.max(0,g-STD);
+    var f=fed(adj), st=statetax(Math.max(0,g-(C.std||0)));
+    var ss=Math.min(g,SSCAP)*SS, me=g*MED+Math.max(0,g-ADDTH)*ADDT;
+    var net=g-f-st-ss-me;
+    out.innerHTML='On '+money(g)+' gross you take home about <b>'+money(net)+'</b> a year &middot; <b>'+money(net/12)+'</b> a month.';
+  }
+  if(pay){pay.addEventListener('input',calc);calc();}
+})();
+</script>
+</div>
+
+
+<h2 class="reveal">Take-home pay in Hawaii at three common salaries</h2>
 <p>These figures are for single filers with no pre-tax deductions, using 2026 federal brackets and Hawaii state rules. Your actual paycheck changes with filing status, 401(k) contributions and local taxes, so treat this as a baseline.</p>
-<table>
+<table class="reveal" id="table">
 <thead><tr><th>Salary</th><th class="num">Net / year</th><th class="num">Net / mo</th><th class="num">Effective tax rate</th></tr></thead>
 <tbody>
 <tr><td>$50,000</td><td class="num">$39,989</td><td class="num">$3,332</td><td class="num">20.0%</td></tr>
@@ -47,18 +81,18 @@
 </tbody></table>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
 
-<h2>How the Hawaii take-home figure is built</h2>
+<h2 class="reveal">How the Hawaii take-home figure is built</h2>
 <p>Start with gross wages, then subtract four things: federal income tax, Social Security, Medicare and state income tax. Federal tax uses the progressive 2026 brackets and a standard deduction of $16,100 for single filers. Social Security is 6.2% up to a wage cap of $184,500; Medicare is 1.45%, plus an extra 0.9% above $200,000. The state layer is then applied according to Hawaii's schedule.</p>
 
-<h2>Why your real paycheck can be different</h2>
-<ul>
+<h2 class="reveal">Why your real paycheck can be different</h2>
+<ul class="reveal">
 <li><strong>Filing status.</strong> Married-filing-jointly brackets are wider and the standard deduction is double, so a two-earner household usually keeps a higher percentage.</li>
 <li><strong>Pre-tax deductions.</strong> A 401(k) deferral reduces federal and state taxable income, but not Social Security or Medicare.</li>
 <li><strong>Local taxes.</strong> Cities and counties can add their own wage taxes in some states.</li>
 <li><strong>Credits.</strong> The child tax credit and earned income credit can lower your effective rate below a straight bracket calculation.</li>
 </ul>
 
-<h2>How Hawaii taxes your paycheck</h2>
+<h2 class="reveal">How Hawaii taxes your paycheck</h2>
 <p>Hawaii uses a graduated schedule: 1.40% above $9,600, 3.20% above $14,400, 5.50% above $19,200, 6.40% above $24,000, 6.80% above $36,000, 7.20% above $48,000, 7.60% above $125,000, 7.90% above $175,000, 9.00% above $225,000, 10.00% above $275,000, 11.00% above $325,000, with a top rate of <strong>11.00%</strong> above $325,000, after a standard deduction of <strong>$4,400</strong>.</p>
 <p>Hawaii runs twelve brackets; the top 11% rate only starts at about 325,000 of taxable income, so a normal W-2 sits far below it.</p>
 
@@ -67,10 +101,10 @@
 <p><a href="/">Open the full calculator</a> and run your own gross pay, filing status and 401(k) to see the number that lands in your account.</p>
 </div>
 
-<h2>How to use a paycheck calculator correctly</h2>
+<h2 class="reveal">How to use a paycheck calculator correctly</h2>
 <p>Enter your gross pay per paycheck, and your weekly hours if you are hourly. Pick your filing status. Add any pre-tax 401(k) percentage. Then compare the result against your pay stub. Payroll systems round FICA and withholding slightly differently, so expect a few dollars of difference, not a different answer.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 class="reveal">Frequently asked questions</h2>
 <h3>Is the Hawaii estimate accurate?</h3>
 <p>The federal layer uses 2026 IRS figures and current FICA rates. The state layer follows Hawaii's published schedule. Neither accounts for personal credits, exemptions or local add-ons, so the number is a close baseline rather than a filing-quality result.</p>
 <h3>Does Hawaii tax overtime differently?</h3>
@@ -80,7 +114,7 @@
 
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p><!-- paylab-capture -->
 <section class="capture" aria-labelledby="capture-h">
-  <h2 id="capture-h">When the 2027 IRS tables drop, you will know first</h2>
+  <h2 class="reveal" id="capture-h">When the 2027 IRS tables drop, you will know first</h2>
   <p>Nothing else. One email when the brackets, standard deduction and FICA caps are published, plus a note on what actually changes for your paycheck.</p>
   <form class="capture-form" onsubmit="return false;">
     <label class="sr-only" for="cap-email-paycheck-calculator-hawaii-indexhtml">Email address</label>
@@ -111,6 +145,12 @@
 </script>
 
 </footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </div>
 </body>

@@ -30,20 +30,24 @@
 </head>
 <body>
 <div class="wrap">
-<nav class="page-nav"><a href="/">&larr; Paycheck calculator</a></nav>
-<nav style="max-width:760px;margin:0 auto;padding:18px 20px 0;font-size:.88rem"><a href="/">Calculator</a> &middot; <a href="/paycheck-calculator/">All states</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></nav>
+<header>
+<div class="header-inner">
+  <p class="brandline"><a href="/">PaycheckLab</a></p>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
+</div>
+</header>
 <article>
 <h1>How Much Is Taken Out of a Paycheck in 2026?</h1>
 <p class="lead">Three deductions come out of almost every paycheck in the United States: federal income tax, Social Security and Medicare. A fourth - state income tax - depends on where you live. Here is how much each takes, by income level, and why the percentage you see is rarely the percentage you feel.</p>
-<h2>The four paycheck deductions</h2>
-<ul>
+<h2 class="reveal">The four paycheck deductions</h2>
+<ul class="reveal">
 <li><strong>Federal income tax</strong> - progressive, from 10% to 37%, applied after the standard deduction ($16,100 single / $32,200 married in 2026).</li>
 <li><strong>Social Security</strong> - 6.2% of wages up to $184,500 in 2026. Nothing is withheld above the cap.</li>
 <li><strong>Medicare</strong> - 1.45% of all wages, plus an extra 0.9% on wages above $200,000 (single) or $250,000 (married).</li>
 <li><strong>State income tax</strong> - 0% in nine states, a flat rate in about fifteen, and graduated brackets in the rest.</li>
 </ul>
-<h2>Total deductions by income</h2>
-<table>
+<h2 class="reveal">Total deductions by income</h2>
+<table class="reveal">
 <thead><tr><th>Annual gross</th><th class="num">Federal tax</th><th class="num">FICA</th><th class="num">Total with 0% state</th><th class="num">Total with 5% state</th></tr></thead>
 <tbody>
 <tr><td>$30,000</td><td class="num">$1,420</td><td class="num">$2,295</td><td class="num">12.4%</td><td class="num">17.4%</td></tr>
@@ -54,16 +58,16 @@
 </tbody>
 </table>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
-<h2>Why the marginal rate is not the effective rate</h2>
+<h2 class="reveal">Why the marginal rate is not the effective rate</h2>
 <p>If you earn $75,000 as a single filer, your top marginal bracket is 22%. But your first $12,400 of taxable income is taxed at 10%, the next $38,000 at 12%, and only the remainder at 22%. The average rate on your taxable income works out much lower than 22%. Add FICA and the share of gross that disappears is about 20% - not 22% plus 7.65% as people often assume.</p>
-<h2>What lowers the share that disappears</h2>
-<ul>
+<h2 class="reveal">What lowers the share that disappears</h2>
+<ul class="reveal">
 <li><strong>401(k) contributions</strong> - a pre-tax deferral reduces federal and state taxable income but not FICA.</li>
 <li><strong>HSA contributions</strong> - similar effect, and often the most tax-efficient pre-tax deduction.</li>
 <li><strong>Filing jointly</strong> - doubles the standard deduction and widens every bracket.</li>
 <li><strong>Child tax credit</strong> - $2,000 per qualifying child, which reduces the actual tax owed.</li>
 </ul>
-<h2>Frequently asked questions</h2>
+<h2 class="reveal">Frequently asked questions</h2>
 <h3>Why do I take home about 70% of my salary?</h3>
 <p>Because the combined effect of federal tax, FICA and state tax usually lands between 15% and 30% of gross, depending on income and state. The 30-35% that people quote usually assumes a high-tax state, a mid-to-high income and no pre-tax deductions; a lower income or a no-income-tax state lands much closer to 15%.</p>
 <h3>Is FICA taken out before or after federal tax?</h3>
@@ -71,6 +75,12 @@
 <h3>Do I get FICA back?</h3>
 <p>Normally no. Social Security and Medicare withholdings are not refunded the way overpaid federal income tax is. There are limited cases - a nonresident alien under a totalization agreement, or a wrong SSN - but they are exceptions, not the rule.</p>
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32 and current FICA rates for tax year 2026. Not tax advice.</p></footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
 </article>
 </div>
 </body>
