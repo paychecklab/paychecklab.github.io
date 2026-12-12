@@ -42,6 +42,61 @@ HOURS = [20, 25, 30, 35, 40, 45, 50]
 SCRIPT = "<script>\n(function(){\n  var d=document.getElementById('qc-data'); if(!d) return;\n  var C=JSON.parse(d.textContent);\n  var rEl=document.getElementById('qc-rate'), hEl=document.getElementById('qc-hours');\n  var aEl=document.getElementById('qc-annual'), nEl=document.getElementById('qc-net');\n  var FED=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]];\n  var STD=C.std||16100, SS=.062, SSCAP=184500, MED=.0145, ADDT=.009, ADDTH=200000;\n  function fed(t){var x=0,p=0;for(var i=0;i<FED.length;i++){var c=FED[i][0],r=FED[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return x;}\n  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}\n  function calc(){\n    var r=parseFloat(rEl.value), h=parseFloat(hEl.value);\n    if(!isFinite(r)||r<0||!isFinite(h)||h<=0){aEl.textContent='-';nEl.textContent='-';return;}\n    var g=r*h*52;\n    var f=fed(Math.max(0,g-STD));\n    var ss=Math.min(g,SSCAP)*SS, me=g*MED+Math.max(0,g-ADDTH)*ADDT;\n    aEl.textContent=money(g); nEl.textContent=money(g-f-ss-me);\n  }\n  rEl.addEventListener('input',calc); hEl.addEventListener('input',calc); calc();\n})();\n</script>"
 
 
+def _seed(label):
+    return sum(ord(c) for c in label)
+
+
+def _pick(label, seq):
+    return seq[_seed(label) % len(seq)]
+
+
+def table_lede(rate, label):
+    a40 = rate * 40 * 52
+    a50 = rate * 50 * 52
+    return _pick(label, [
+        "Same rate, different weeks. Take-home assumes a single filer taking the standard deduction in a "
+        "state with no income tax. A 20-hour week at $%s brings %s gross, a 50-hour week %s."
+        % (label, money(rate * 20 * 52), money(a50)),
+        "The table holds the hourly rate fixed at $%s and changes only the hours, so every column is the "
+        "same wage on a different schedule. Annual gross runs from %s at 20 hours to %s at 50."
+        % (label, money(rate * 20 * 52), money(a50)),
+        "Hours, not rate, drive this table. At $%s an hour the yearly figure moves from %s on a part-time "
+        "20-hour week to %s on a 50-hour week, with take-home shown after federal tax and FICA only."
+        % (label, money(rate * 20 * 52), money(a50)),
+        "Every row uses the same $%s hourly rate; only the hours change. A standard 40-hour week grosses "
+        "%s, and the 50-hour row is %s before tax." % (label, money(a40), money(a50)),
+    ])
+
+
+def capture_line(label):
+    return _pick(label + "c", [
+        "One email when the new brackets and FICA caps are published, plus what it changes for a rate of "
+        "$%s an hour." % label,
+        "Get told once when the IRS publishes next year's tables, with the net difference at $%s an hour."
+        % label,
+        "The 2027 tables in a single message: new brackets, new FICA cap, and the effect on $%s an hour."
+        % label,
+        "No newsletter - one message when the brackets change, with the take-home maths for $%s an hour."
+        % label,
+    ])
+
+
+def overtime_answer(rate, label):
+    g45 = rate * 40 + rate * 1.5 * 5
+    a45 = g45 * 52
+    return _pick(label + "o", [
+        "No. Every number here is regular hours. Hours past 40 in a week are usually paid at 1.5x, so a "
+        "45-hour week at $%s is %s a year gross rather than the %s a 40-hour week produces."
+        % (label, money(a45), money(rate * 40 * 52)),
+        "Regular hours only. Overtime is billed at time-and-a-half, which means five extra hours a week at "
+        "$%s adds %s a year to gross pay before tax." % (label, money(rate * 1.5 * 5 * 52)),
+        "The figures stop at straight time. With five hours of overtime a week at $%s the annual gross "
+        "figure rises to %s, and federal tax and FICA are then applied on top." % (label, money(a45)),
+        "Straight time only. An overtime hour at $%s is worth %s, so five such hours a week lift the yearly "
+        "gross by %s." % (label, money(rate * 1.5), money(rate * 1.5 * 5 * 52)),
+    ])
+
+
 def render(rate):
     rate = float(rate)
     label = ("%g" % rate)
@@ -71,10 +126,7 @@ def render(rate):
          "Roughly %s a year, or %s a month, for a single filer in a state with no income tax. "
          "State income tax and any 401(k) contribution come off on top."
          % (money(net), money(net / 12))),
-        ("Does $%s an hour include overtime?" % label,
-         "No. Every number here is regular hours. Hours past 40 in a week are usually paid at "
-         "1.5x, so one extra shift is worth more than the grid shows - a 45-hour week at this "
-         "rate is on the table above."),
+        ("Does $%s an hour include overtime?" % label, overtime_answer(rate, label)),
         ("What is that per day?",
          "An 8-hour day before tax is %s. After tax it is closer to %s."
          % (money(rate * 8), money(net / 260))),
@@ -109,8 +161,7 @@ def render(rate):
         '</div>\n'
         '<script type="application/json" id="qc-data">' + qc + '</script>\n'        + '\n' + SCRIPT + '\n'
         '<h2 class="reveal" id="grid-h">By hours worked</h2>\n'        '<div class="tablewrap">\n'
-        '<p>Same rate, different weeks. Take-home is a single filer with the standard deduction '
-        'and no state income tax.</p>\n'
+        '<p>' + table_lede(rate, label) + '</p>\n'
         '<table class="data">\n'
         '<thead><tr><th>Hours per week</th><th>Weekly</th><th>Annual</th><th>Take-home</th></tr></thead>\n'
         '<tbody>\n' + rows + '\n</tbody>\n</table>\n</div>\n'
@@ -125,7 +176,7 @@ def render(rate):
         '<!-- paylab-capture -->\n'
         '<section class="capture" aria-labelledby="capture-h">\n'
         '  <h2 id="capture-h">When the 2027 IRS tables drop, you will know first</h2>\n'
-        '  <p>One email when the brackets and FICA caps are published, plus what actually changes for your paycheck.</p>\n'
+        '  <p>' + capture_line(label) + '</p>\n'
         '  <form class="capture-form" onsubmit="return false;">\n'
         '    <label class="sr-only" for="' + email_id + '">Email address</label>\n'
         '    <input id="' + email_id + '" type="email" name="email" required placeholder="you@example.com" autocomplete="email">\n'

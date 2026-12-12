@@ -84,12 +84,15 @@
 <h2 class="reveal">How the {{NAME}} take-home figure is built</h2>
 <p>Start with gross wages, then subtract four things: federal income tax, Social Security, Medicare and state income tax. Federal tax uses the progressive 2026 brackets and a standard deduction of {{STD_DEDUCT}} for single filers. Social Security is 6.2% up to a wage cap of {{SS_BASE}}; Medicare is 1.45%, plus an extra 0.9% above {{EXTRA_THRESHOLD}}. The state layer is then applied according to {{NAME}}'s schedule.</p>
 
+<h2 class="reveal">What {{NAME}} takes at each salary level</h2>
+<p>{{STATE_TAX_BREAKDOWN}}</p>
+
 <h2 class="reveal">Why your real paycheck can be different</h2>
 <ul class="reveal">
-<li><strong>Filing status.</strong> Married-filing-jointly brackets are wider and the standard deduction is double, so a two-earner household usually keeps a higher percentage.</li>
-<li><strong>Pre-tax deductions.</strong> A 401(k) deferral reduces federal and state taxable income, but not Social Security or Medicare.</li>
-<li><strong>Local taxes.</strong> Cities and counties can add their own wage taxes in some states.</li>
-<li><strong>Credits.</strong> The child tax credit and earned income credit can lower your effective rate below a straight bracket calculation.</li>
+<li><strong>Filing status.</strong> {{WHY_FILING}}</li>
+<li><strong>Pre-tax deductions.</strong> {{WHY_PRETAX}}</li>
+<li><strong>Local taxes.</strong> {{WHY_LOCAL}}</li>
+<li><strong>Credits.</strong> {{WHY_CREDITS}}</li>
 </ul>
 
 <h2 class="reveal">How {{NAME}} taxes your paycheck</h2>
@@ -98,11 +101,14 @@
 
 <div class="netcap">
 <p>The figure above tells you what {{NAME}} takes. The other half of the money question is what you do with the rest - savings rate, debt payoff and whether your withholding matches your lifestyle.</p>
-<p><a href="/">Open the full calculator</a> and run your own gross pay, filing status and 401(k) to see the number that lands in your account.</p>
+<p>{{CLOSING}}</p>
 </div>
 
+<h2 class="reveal">{{COMPARE_HEADING}}</h2>
+<p>{{COMPARE_BODY}}</p>
+
 <h2 class="reveal">How to use a paycheck calculator correctly</h2>
-<p>Enter your gross pay per paycheck, and your weekly hours if you are hourly. Pick your filing status. Add any pre-tax 401(k) percentage. Then compare the result against your pay stub. Payroll systems round FICA and withholding slightly differently, so expect a few dollars of difference, not a different answer.</p>
+<p>{{HOWTO}}</p>
 
 <h2 class="reveal">Frequently asked questions</h2>
 <h3>Is the {{NAME}} estimate accurate?</h3>
@@ -110,7 +116,7 @@
 <h3>Does {{NAME}} tax overtime differently?</h3>
 <p>Mostly no - {{NAME}} treats overtime wages like ordinary wages. A few temporary exemptions have appeared in recent years, but they expire and rarely cover a full year.</p>
 <h3>What if I work in a different state than I live?</h3>
-<p>Many states have reciprocal agreements. If they do not, you can owe tax to your work state and receive a credit toward your home state. This page assumes a single state for simplicity.</p>
+<p>{{RECIPROCITY}}</p>
 
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p></footer>
 </article>

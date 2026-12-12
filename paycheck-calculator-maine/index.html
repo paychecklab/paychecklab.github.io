@@ -27,12 +27,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
-
-<style id="adunits">
-.ad-slot{margin:32px 0;min-height:0;text-align:center;overflow:hidden}
-.ad-slot .ad-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b97a6;margin:0 0 6px}
-.ad-slot ins{display:block;width:100%}
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -44,18 +38,17 @@
 </header>
 <article>
 <h1>Maine Paycheck Calculator 2026</h1>
-<!-- paylab-top-ad -->
-<div class="ad-slot" data-ad-unit="top"><span class="ad-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8212832228328571" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-<!-- /paylab-top-ad -->
 <p class="lead">Maine uses a graduated state income tax with a top rate of <strong>7.15%</strong>, on top of federal tax, Social Security and Medicare.</p>
-<div class="quickcalc" data-state="maine">
+<div class="quickcalc">
   <h2 class="reveal">Try your salary in Maine</h2>
-  <div class="qc-row"><label class="field" for="qc-pay">Gross pay per year<input id="qc-pay" type="number" inputmode="decimal" value="50000" step="1000"></label></div>
+  <div class="qc-row"><label class="field" for="qc-pay">Gross pay per year
+<input id="qc-pay" type="number" inputmode="decimal" value="50000" step="1000"></label></div>
   <p class="qc-out" id="qc-out" aria-live="polite"></p>
       <a class="cta" href="#table"><strong>See the full table</strong></a>
 
-  <script type="application/json" id="qc-data">{"brackets": [[27399, 0.058], [64849, 0.0675], [999999999, 0.0715]], "std": 8350}</script>
+  <script type="application/json" id="qc-data">{"brackets":[[27399,0.058],[64849,0.0675],[999999999,0.0715]],"std":8350}</script>
   <script>
+
 (function(){
   var d=document.getElementById('qc-data'); if(!d) return;
   var C=JSON.parse(d.textContent);
@@ -75,9 +68,9 @@
   }
   if(pay){pay.addEventListener('input',calc);calc();}
 })();
-</script>
-</div>
 
+  </script>
+</div>
 
 <h2 class="reveal">Take-home pay in Maine at three common salaries</h2>
 <p>These figures are for single filers with no pre-tax deductions, using 2026 federal brackets and Maine state rules. Your actual paycheck changes with filing status, 401(k) contributions and local taxes, so treat this as a baseline.</p>
@@ -93,12 +86,15 @@
 <h2 class="reveal">How the Maine take-home figure is built</h2>
 <p>Start with gross wages, then subtract four things: federal income tax, Social Security, Medicare and state income tax. Federal tax uses the progressive 2026 brackets and a standard deduction of $16,100 for single filers. Social Security is 6.2% up to a wage cap of $184,500; Medicare is 1.45%, plus an extra 0.9% above $200,000. The state layer is then applied according to Maine's schedule.</p>
 
+<h2 class="reveal">What Maine takes at each salary level</h2>
+<p>$2,551 of Maine wages goes to the state at this salary (5.10% effective), on top of $3,820 federal and $3,825 FICA, so the net figure is $39,804; At $75,000 gross, Maine withholds $4,246 (5.66%), the IRS gets $7,670, FICA takes $5,738, leaving $57,347; $6,033 of Maine wages goes to the state at this salary (6.03% effective), on top of $13,170 federal and $7,650 FICA, so the net figure is $73,147.</p>
+
 <h2 class="reveal">Why your real paycheck can be different</h2>
 <ul class="reveal">
-<li><strong>Filing status.</strong> Married-filing-jointly brackets are wider and the standard deduction is double, so a two-earner household usually keeps a higher percentage.</li>
-<li><strong>Pre-tax deductions.</strong> A 401(k) deferral reduces federal and state taxable income, but not Social Security or Medicare.</li>
-<li><strong>Local taxes.</strong> Cities and counties can add their own wage taxes in some states.</li>
-<li><strong>Credits.</strong> The child tax credit and earned income credit can lower your effective rate below a straight bracket calculation.</li>
+<li><strong>Filing status.</strong> Married-filing-jointly brackets are roughly double the single ones, so a two-earner household usually keeps a larger share of a given salary than this single-filer page shows.</li>
+<li><strong>Pre-tax deductions.</strong> A traditional 401(k) deferral leaves taxable wages untouched on both the federal return and the Maine return, but Social Security and Medicare are still charged on the deferral.</li>
+<li><strong>Local taxes.</strong> Cities and counties may add their own wage tax on top of the state rate, and none of that appears in the figures above.</li>
+<li><strong>Credits.</strong> The child tax credit and earned income credit are applied after the bracket maths and can pull the effective rate well below what a straight bracket calculation predicts.</li>
 </ul>
 
 <h2 class="reveal">How Maine taxes your paycheck</h2>
@@ -107,11 +103,14 @@
 
 <div class="netcap">
 <p>The figure above tells you what Maine takes. The other half of the money question is what you do with the rest - savings rate, debt payoff and whether your withholding matches your lifestyle.</p>
-<p><a href="/">Open the full calculator</a> and run your own gross pay, filing status and 401(k) to see the number that lands in your account.</p>
+<p>Put your own gross pay into the <a href="/">homepage calculator</a> with the filing status from your W-4, and treat the difference from this page as the value of your pre-tax benefits.</p>
 </div>
 
+<h2 class="reveal">Where Maine sits on a $75,000 salary</h2>
+<p>On an identical $75,000 salary a single filer keeps $57,347 in Maine, which ranks 47 of the 50 states modelled here. The same salary keeps $55,594 in Oregon and $61,592 in Wyoming, so the state line alone moves the annual figure by $5,999.</p>
+
 <h2 class="reveal">How to use a paycheck calculator correctly</h2>
-<p>Enter your gross pay per paycheck, and your weekly hours if you are hourly. Pick your filing status. Add any pre-tax 401(k) percentage. Then compare the result against your pay stub. Payroll systems round FICA and withholding slightly differently, so expect a few dollars of difference, not a different answer.</p>
+<p>Enter gross pay per check, pick the filing status that matches your W-4, then add any pre-tax 401(k) percentage. Compare against a real stub: payroll software rounds FICA and withholding slightly differently, so expect a few dollars of drift rather than a different answer.</p>
 
 <h2 class="reveal">Frequently asked questions</h2>
 <h3>Is the Maine estimate accurate?</h3>
@@ -119,60 +118,9 @@
 <h3>Does Maine tax overtime differently?</h3>
 <p>Mostly no - Maine treats overtime wages like ordinary wages. A few temporary exemptions have appeared in recent years, but they expire and rarely cover a full year.</p>
 <h3>What if I work in a different state than I live?</h3>
-<p>Many states have reciprocal agreements. If they do not, you can owe tax to your work state and receive a credit toward your home state. This page assumes a single state for simplicity.</p>
+<p>Maine has no reciprocal agreements; a New Hampshire resident working in Maine files a non-resident Maine return.</p>
 
-<!-- paylab-bottom-ad -->
-<div class="ad-slot" data-ad-unit="bottom"><span class="ad-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8212832228328571" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-<!-- /paylab-bottom-ad -->
-<nav class="related-nav" aria-label="Calculators"><a href="/salary-to-hourly-calculator/">Salary to hourly</a><a href="/hourly-to-salary-calculator/">Hourly to salary</a><a href="/biweekly-paycheck-calculator/">Biweekly pay</a><a href="/how-much-is-taken-out-of-paycheck/">What is deducted</a></nav>
-<footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p><!-- paylab-capture -->
-<section class="capture" aria-labelledby="capture-h">
-  <h2 class="reveal" id="capture-h">When the 2027 IRS tables drop, you will know first</h2>
-  <p>Nothing else. One email when the brackets, standard deduction and FICA caps are published, plus a note on what actually changes for your paycheck.</p>
-  <form class="capture-form" onsubmit="return false;">
-    <label class="sr-only" for="cap-email-paycheck-calculator-maine-indexhtml">Email address</label>
-    <input id="cap-email-paycheck-calculator-maine-indexhtml" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
-    <button type="submit">Notify me</button>
-  </form>
-  <p class="capture-note" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function(){
-  var f=document.querySelector('.capture-form');
-  if(!f) return;
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var inp=f.querySelector('input[type=email]');
-    var note=document.querySelector('.capture-note');
-    var v=(inp.value||'').trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){note.textContent='That email looks off - mind checking it?';return;}
-    try{
-      var path=location.pathname.replace(/\/$/,'')||'home';
-      var list=JSON.parse(localStorage.getItem('paylab_capture')||'{}');
-      list[path]=v; localStorage.setItem('paylab_capture',JSON.stringify(list));
-    }catch(e){}
-    note.textContent='Saved. You will get the 2027 tables when they are published.';
-    f.querySelector('button').disabled=true;
-  });
-})();
-</script>
-
-</footer>
-<script>
-(function(){var els=document.querySelectorAll('.reveal');
-if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{threshold:.12});
-els.forEach(function(e){io.observe(e)});})();
-</script>
-<section class="related" aria-labelledby="rel-h">
-<h2 id="rel-h">Keep going</h2>
-<p>Run the same state through an hourly wage, or switch to another state's schedule.</p>
-<ul class="states">
-<li><a href="/maine-salary-calculator/">Maine hourly to take-home</a></li>
-<li><a href="/hourly-to-salary-calculator/">Hourly to salary converter</a></li>
-<li><a href="/paycheck-calculator/">All 50 states</a></li>
-</ul>
-</section>
+<footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p></footer>
 </article>
 </div>
 </body>

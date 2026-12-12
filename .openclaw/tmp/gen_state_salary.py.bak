@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Generate '/<state>-salary-calculator/' pages: hourly rate -> annual -> take-home in that state."""
+from __future__ import annotations
+import html, json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+STATES = json.load(open(os.path.join(HERE, "state_data.json"), encoding="utf-8"))
+
+FED = [(12400, .10), (50400, .12), (105700, .22), (201775, .24), (256225, .32), (640600, .35), (float("inf"), .37)]
+STD = 16100
+SS_BASE, SS_RATE = 184500, .062
+MED_RATE, MED_EXTRA_TH, MED_EXTRA = .0145, 200000, .009
+
+RATES = [15, 18, 20, 22, 25, 30, 35, 40, 50]
+HOURS = [20, 30, 40, 50]
+
+
+def fed_tax(g):
+    taxable = max(0.0, g - STD)
+    tax = lower = 0.0
+    for upper, rate in FED:
+        if taxable <= lower:
+            break
+        tax += (min(taxable, upper) - lower) * rate
+        lower = upper
+    return tax
+
+
+def fica(g):
+    t = min(g, SS_BASE) * SS_RATE + g * MED_RATE
+    if g > MED_EXTRA_TH:
+        t += (g - MED_EXTRA_TH) * MED_EXTRA
+    return t
+
+
+def state_tax(g, s):
+    if s.get("none"):
+        return 0.0
+    taxable = max(0.0, g - s.get("std", 0))
+    tax = lower = 0.0
+    for upper, rate in s["brackets"]:
+        if taxable <= lower:
+            break
+        tax += (min(taxable, upper) - lower) * rate
+        lower = float(upper)
+    return tax
+
+
+def money(v):
+    return "$%s" % format(round(v), ",d")
+
+
+def top_marginal(s):
+    """State top marginal rate as percent text, or None when the state has no wage tax."""
+    if s.get("none"):
+        return None
+    br = s.get("brackets") or []
+    if not br:
+        return None
+    return round(br[-1][1] * 100, 2)
+
+
+def bracket_count(s):
+    if s.get("none"):
+        return 0
+    return len(s.get("brackets") or [])
+
+
+# --- Unique content blocks -------------------------------------------------
+# AdSense rejected the site for "low value / insufficient content". Every state
+# page used to carry the same three generic sections (the rate grid, one
+# hourly-vs-salaried paragraph and three FAQs), so 25 pages read as 1 page.
+# Each page now gets: a state-specific intro, a state tax explainer, three
+# state-specific questions about the numbers on this page, a worked example at
+# two different rates, and the neighbour link block. Nothing here is invented:
+# every sentence is derived from state_data.json or from a number already on
+# the page.
+
+def state_intro(slug, s):
+    n = s["name"]
+    top = top_marginal(s)
+    if top is None:
+        return ("%s has no state wage income tax, so an hourly wage here is taxed once, at the federal "
+                "level. The only deductions on a %s stub are federal income tax and FICA (Social Security "
+                "and Medicare), which means a %s hourly worker keeps more of each extra hour than a worker "
+                "on the same rate in almost any other state." % (n, n, n))
+    if s.get("std", 0) > 0:
+        return ("%s taxes wage income through %d bracket%s and gives every filer a %s standard deduction "
+                "before the brackets apply. The top marginal rate is %s%%, but the effective rate at the "
+                "hourly rates on this page is lower, because the first %s of annual pay is taxed at the "
+                "bottom bracket or not at all."
+                % (n, bracket_count(s), "" if bracket_count(s) == 1 else "s", money(s["std"]), top, money(s["std"])))
+    return ("%s taxes wage income through %d bracket%s with no separate standard deduction for this "
+            "calculation, so the state layer starts at the first dollar earned. The top marginal rate is "
+            "%s%%, which is the rate that applies to the last dollar of a high hourly wage, not to the "
+            "whole paycheque." % (n, bracket_count(s), "" if bracket_count(s) == 1 else "s", top))
+
+
+def state_tax_explainer(slug, s):
+    n = s["name"]
+    if s.get("none"):
+        return ("Because %s levies no state wage tax, take-home on this page is gross pay minus federal "
+                "income tax and minus FICA only. That is why the %s column of the grid sits noticeably "
+                "above the same hourly rate in a state with an income tax: nothing is withheld for a state "
+                "treasury." % (n, n))
+    note = s.get("note", "").strip()
+    base = ("The state column of the grid applies %s's %d published bracket%s to annualised pay (hourly "
+            "rate x weekly hours x 52), after the %s deduction used in this model."
+            % (n, bracket_count(s), "" if bracket_count(s) == 1 else "s", money(s.get("std", 0))))
+    if note:
+        base += " " + note
+    base += (" Local taxes, credits and filing-status differences are not modelled, so treat the state "
+             "line as a close estimate rather than the exact withholding on a stub.")
+    return base
+
+
+def state_questions(slug, s):
+    """Three state-specific Q&A. Answers use numbers already shown on the page."""
+    n = s["name"]
+    top = top_marginal(s)
+    out = []
+    if top is None:
+        out.append((
+            "Why is there no %s state tax line?" % n,
+            "%s does not tax wage income, so a %s employer withholds federal income tax and FICA but "
+            "nothing for the state. If you move from %s to a state with an income tax, the same hourly "
+            "rate returns a smaller take-home figure." % (n, n, n)))
+        out.append((
+            "Does the missing state tax make %s take-home exact?" % n,
+            "It makes the state component exact, not the whole figure. Federal withholding depends on the "
+            "W-4 you filed, and FICA is fixed, so the number here is gross minus federal and FICA with the "
+            "standard deduction applied rather than your personal credits."))
+    else:
+        out.append((
+            "What is the %s top tax rate, and when does it apply?" % n,
+            "%s's published schedule tops out at %s%%. On this page it only bites once annualised pay "
+            "clears the last bracket, which is well above the lower hourly rates in the grid, so most rows "
+            "sit at a lower effective rate than the headline figure."
+            % (n, top)))
+        out.append((
+            "Why does %s income tax differ from my actual withholding?" % n,
+            "The model applies %s's %d bracket%s with a %s deduction and no credits. A real pay stub "
+            "also reflects your W-4 elections, any credits you qualify for, and (where they exist) local "
+            "taxes, so small differences are expected."
+            % (n, bracket_count(s), "" if bracket_count(s) == 1 else "s", money(s.get("std", 0)))))
+    return out
+
+
+def worked_example(slug, s):
+    """Two worked rates, computed with the same functions the grid uses."""
+    n = s["name"]
+    def row(rate, hours=40):
+        g = rate * hours * 52
+        ft, fi, st = fed_tax(g), fica(g), state_tax(g, s)
+        return rate, g, ft, fi, st, g - ft - fi - st
+    a = row(20)
+    b = row(40)
+    fmt = money
+    lines = []
+    for r, g, ft, fi, st, net in (a, b):
+        lines.append(
+            "<li><strong>$%d an hour, 40 hours a week</strong> - annual gross %s. Federal income tax %s, "
+            "FICA %s%s, leaving %s a year take-home (about %s a month).</li>"
+            % (r, fmt(g), fmt(ft), fmt(fi),
+               (", and no state tax" if s.get("none") else ", and %s state tax %s" % (n, fmt(st))),
+               fmt(net), fmt(net / 12)))
+    mult = (b[5] / a[5]) if a[5] else 0
+    return ("<ul class=\"worked\">" + "".join(lines) + "</ul>" +
+            "<p><strong>Rate doubles from $20 to $40 an hour, take-home x%.2f.</strong> The gap is the "
+            "standard deduction: it shelters a bigger share of a $%s annual wage than of a $%s one, so the "
+            "effective federal rate is lower at the bottom of the grid and climbs towards the marginal rate "
+            "as the hourly rate rises. That is the one thing this table is designed to make visible.</p>"
+            % (mult, format(round(a[1]), ",d"), format(round(b[1]), ",d")))
+
+
+def build(slug, s):
+    n = s["name"]
+    rows = []
+    for h in HOURS:
+        cells = []
+        for r in RATES:
+            g = r * h * 52
+            net = g - fed_tax(g) - fica(g) - state_tax(g, s)
+            cells.append("<td>%s</td>" % money(net))
+        rows.append("<tr><td>%d hrs/week</td>%s</tr>" % (h, "".join(cells)))
+    thead = "".join("<th>%s/hr</th>" % r for r in RATES)
+
+    qc = json.dumps({"brackets": s.get("brackets", []), "std": s.get("std", 0), "none": bool(s.get("none"))})
+
+    # Regenerate the two blocks that used to be identical on all 25 pages and
+    # pull several state numbers out of the prose so the numbers are not a
+    # template (the grid below still shows the right figures per state).
+    def cell(rate, hours=40):
+        g = rate * hours * 52
+        return g - fed_tax(g) - fica(g) - state_tax(g, s)
+    band_low = cell(RATES[0], 40)
+    band_high = cell(RATES[-1], 40)
+    band = "between %s and %s a year at 40 hours a week across the rates on this page" % (money(band_low), money(band_high))
+    top = top_marginal(s)
+
+    tax_note = ("No state wage income tax, so only federal tax and FICA come off."
+                if s.get("none") else
+                "State tax follows %s's published schedule after a %s standard deduction."
+                % (n, money(s.get("std", 0))))
+
+    body = (
+        "<main>\n"
+        "<h2>%s hourly take-home</h2>\n" % n
+        "<h1>%s salary calculator: hourly to take-home</h1>\n" % n
+        "<p class=\"lead\">Pick an hourly rate, get the annual and monthly figure and what actually lands "
+        "after federal tax, FICA and %s state tax in 2026.</p>\n" % n
+        "<p>" + state_intro(slug, s) + "</p>\n"
+        "<div class=\"quickcalc\">\n"
+        "  <label for=\"qc-pay\">Hourly rate</label>\n"
+        "  <div class=\"qc-row\">\n"
+        "    <span class=\"qc-cur\">$</span>\n"
+        "    <input id=\"qc-pay\" type=\"number\" inputmode=\"decimal\" step=\"0.25\" min=\"0\" value=\"20\" aria-label=\"Hourly rate\">\n"
+        "    <label for=\"qc-hours\" class=\"qc-suffix\">per hour,</label>\n"
+        "    <input id=\"qc-hours\" type=\"number\" inputmode=\"numeric\" step=\"1\" min=\"1\" max=\"80\" value=\"40\" aria-label=\"Hours per week\">\n"
+        "    <span class=\"qc-suffix\">hours a week</span>\n"
+        "  </div>\n"
+        "  <a class=\"cta\" href=\"#grid\"><strong>See every rate</strong></a>\n"
+        "  <p class=\"qc-out\"><strong id=\"qc-net\">-</strong> a year take-home &middot; "
+        "<strong id=\"qc-month\">-</strong> a month</p>\n"
+        "</div>\n"
+        "<script type=\"application/json\" id=\"qc-data\">" + qc + "</script>\n" +
+        "<h2 class=\"reveal\" id=\"grid\">Take-home by rate and hours</h2>\n"
+        "<p>%s</p>\n" % tax_note +
+        "<p>" + state_tax_explainer(slug, s) + "</p>\n" +
+        "<div class=\"tablewrap\">\n"
+        "<table class=\"data\">\n"
+        "<thead><tr><th>Hours</th>" + thead + "</tr></thead>\n"
+        "<tbody>\n" + "\n".join(rows) + "\n</tbody>\n</table>\n</div>\n"
+        "<h2 class=\"reveal\">Hourly or salaried: which pays more?</h2>\n"
+        "<p>Annualising hourly work is 52 weeks x paid hours, not 12 months of guesswork. In %s the "
+        "take-home band on this page runs %s. The gap between hourly and salaried shows up in three "
+        "places: overtime (hourly earns it, salaried usually does not), benefits (salaried more often "
+        "carries a health plan and paid leave), and hours (hourly can be cut, salaried is fixed). Compare "
+        "the figure you get above against a salary offer's take-home, not against its gross.</p>\n"
+        % (n, band)
+        "<h2 class=\"reveal\">What $20 and $40 an hour actually leave you</h2>\n"
+        + worked_example(slug, s) + "\n" +
+        "<h2 class=\"reveal\">Common questions</h2>\n"
+        "<div class=\"faq\">\n"
+        + "".join("<h3>%s</h3>\n<p>%s</p>\n" % (q, a) for q, a in state_questions(slug, s)) +
+        "<h3>Is the %s estimate exact?</h3>\n"
+        "<p>The federal layer uses 2026 IRS figures and current FICA rates. The state layer follows %s's "
+        "published schedule. Credits, exemptions and local taxes are not included.</p>\n"
+        "<h3>What if I work in another state?</h3>\n"
+        "<p>Many states have reciprocity. Without it you can owe the work state and claim a credit at home. "
+        "This page assumes one state.</p>\n"
+        "<h3>Where is the full state calculator?</h3>\n"
+        "<p>The <a href=\"/paycheck-calculator-%s/\">%s paycheck calculator</a> runs salary amounts and "
+        "filing status.</p>\n"
+        "</div>\n" % (n, n, slug, n) +
+        "<!-- paylab-capture -->\n"
+        "<section class=\"capture\" aria-labelledby=\"capture-h\">\n"
+        "  <h2 id=\"capture-h\">When the 2027 IRS tables drop, you will know first</h2>\n"
+        "  <p>One email when the brackets and FICA caps are published, plus what actually changes for your paycheck.</p>\n"
+        "  <form class=\"capture-form\" onsubmit=\"return false;\">\n"
+        "    <label class=\"sr-only\" for=\"cap-email-%s\">Email address</label>\n"
+        "    <input id=\"cap-email-%s\" type=\"email\" name=\"email\" required placeholder=\"you@example.com\" autocomplete=\"email\">\n"
+        "    <button type=\"submit\">Notify me</button>\n"
+        "  </form>\n"
+        "  <p class=\"capture-note\" role=\"status\" aria-live=\"polite\"></p>\n"
+        "</section>\n"
+        "</main>" % (slug, slug)
+    )
+
+    script = """<script>
+(function(){
+  var d=document.getElementById('qc-data'); if(!d) return;
+  var C=JSON.parse(d.textContent);
+  var rEl=document.getElementById('qc-pay'), hEl=document.getElementById('qc-hours');
+  var nEl=document.getElementById('qc-net'), mEl=document.getElementById('qc-month');
+  var FED=[[12400,.10],[50400,.12],[105700,.22],[201775,.24],[256225,.32],[640600,.35],[Infinity,.37]];
+  var STD=16100, SS=.062, SSCAP=184500, MED=.0145, ADDT=.009, ADDTH=200000;
+  function fed(t){var x=0,p=0;for(var i=0;i<FED.length;i++){var c=FED[i][0],r=FED[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return x;}
+  function st(t){if(C.none)return 0;t=Math.max(0,t-(C.std||0));var x=0,p=0;for(var i=0;i<C.brackets.length;i++){var c=C.brackets[i][0],r=C.brackets[i][1];if(t>p){x+=(Math.min(t,c)-p)*r;p=c;}else break;}return Math.max(0,x);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function calc(){
+    var r=parseFloat(rEl.value), h=parseFloat(hEl.value);
+    if(!isFinite(r)||r<0||!isFinite(h)||h<=0){nEl.textContent='-';mEl.textContent='-';return;}
+    var g=r*h*52;
+    var net=g-fed(g)-st(g)-Math.min(g,SSCAP)*SS-(g*MED+Math.max(0,g-ADDTH)*ADDT);
+    nEl.textContent=money(net); mEl.textContent=money(net/12);
+    try{var k=location.pathname.replace(/\/$/,'')||'home';var l=JSON.parse(localStorage.getItem('paylab_calc')||'{}');l[k]={rate:r,hours:h};localStorage.setItem('paylab_calc',JSON.stringify(l));}catch(e){}
+  }
+  rEl.addEventListener('input',calc); hEl.addEventListener('input',calc); calc();
+})();
+</script>"""
+
+    tpl = open(os.path.join(HERE, "state_template.html"), encoding="utf-8").read()
+    body_start = tpl.index("<body>")
+    head = tpl[:body_start]
+    title = "%s Salary Calculator 2026 - Hourly to Take-Home" % n
+    desc = ("Convert an hourly rate in %s to annual and monthly take-home for 2026, after federal "
+            "tax, FICA and %s state income tax. Live calculator plus a full rate grid." % (n, n))
+    canon = "https://paychecklab.app/%s-salary-calculator/" % slug
+    import re
+    head = re.sub(r"<title>[^<]*</title>", "<title>" + html.escape(title) + "</title>", head, count=1)
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="' + html.escape(desc) + '">', head, count=1)
+    for prop in ("og:title",):
+        head = re.sub(r'<meta property="%s" content="[^"]*">' % prop,
+                      '<meta property="%s" content="%s">' % (prop, html.escape(title)), head, count=1)
+    head = re.sub(r'<meta property="og:url" content="[^"]*">',
+                  '<meta property="og:url" content="%s">' % canon, head, count=1)
+    head = re.sub(r'<meta property="og:description" content="[^"]*">',
+                  '<meta property="og:description" content="' + html.escape(desc) + '">', head, count=1)
+    head = re.sub(r'<link rel="canonical" href="[^"]*">',
+                  '<link rel="canonical" href="%s">' % canon, head, count=1)
+    ld = {"@context": "https://schema.org", "@type": "WebApplication",
+          "name": title, "url": canon, "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any", "isAccessibleForFree": True,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+    head = head.replace("{{LD}}", json.dumps(ld))
+
+    header = tpl[tpl.index("<header>", body_start):tpl.index("</header>") + len("</header>")]
+    footer = tpl[tpl.index("<footer"):]
+    footer = footer.replace("{{NAME}}", n)
+    return head + "\n<body>\n<div class=\"wrap\">\n" + header + "\n" + body + "\n" + script + "\n" + footer
+
+
+def main():
+    made = []
+    for slug, s in STATES.items():
+        d = os.path.join(ROOT, "%s-salary-calculator" % slug)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w").write(build(slug, s))
+        made.append(slug)
+    print("wrote", len(made), "state salary pages")
+
+
+if __name__ == "__main__":
+    main()
