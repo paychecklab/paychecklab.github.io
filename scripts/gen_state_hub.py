@@ -62,7 +62,6 @@ HTML = """<!doctype html>
 <meta property="og:description" content="See 2026 take-home pay by state after federal tax, FICA and state income tax.">
 <meta property="og:url" content="https://paychecklab.app/paycheck-calculator/">
 <meta property="og:type" content="website">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
 <style>
 :root{--ink:#0d1b2a;--ink-2:#425466;--line:#e3e8ef;--bg:#f7f9fc;--accent:#0f5132}
 *{box-sizing:border-box}

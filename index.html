@@ -21,18 +21,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://paychecklab.app/favicon-192.png">
 <link rel="canonical" href="https://paychecklab.app/">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212832228328571" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","WebPage"],"name":"Paycheck Calculator 2026","url":"https://paychecklab.app/","description":"Free 2026 paycheck calculator: take-home pay after federal income tax, Social Security and Medicare. Hourly or salaried, all 50 states.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PaycheckLab","url":"https://paychecklab.app/"}}</script>
 <link rel="stylesheet" href="/assets/site.css">
-
-<style id="adunits">
-.ad-slot{margin:32px 0;min-height:0;text-align:center;overflow:hidden}
-.ad-slot .ad-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b97a6;margin:0 0 6px}
-.ad-slot ins{display:block;width:100%}
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -96,11 +89,6 @@
 </div>
 
 </div>
-<!-- paylab-top-ad -->
-<div class="ad-slot" data-ad-unit="top"><span class="ad-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8212832228328571" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-<!-- /paylab-top-ad -->
-
-
 <h2 class="reveal" id="gives-h">What this gives you</h2>
 <table class="data" aria-labelledby="gives-h">
   <thead><tr><th>Step</th><th>What happens</th></tr></thead>
@@ -237,9 +225,6 @@
   });
 })();
 </script>
-<!-- paylab-bottom-ad -->
-<div class="ad-slot" data-ad-unit="bottom"><span class="ad-label">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8212832228328571" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
-<!-- /paylab-bottom-ad -->
 </main>
 <nav class="foot" aria-label="Site">
   <a href="/">Home</a>
@@ -249,6 +234,7 @@
   <a href="/biweekly-paycheck-calculator/">Biweekly pay</a>
   <a href="/how-much-is-taken-out-of-paycheck/">What is deducted</a>
   <a href="/25-an-hour-is-how-much-a-year/">$25/hour calculator</a>
+  <a href="/guides/">Guides</a>
   <a href="/about/">About</a>
   <a href="/privacy/">Privacy</a>
   <a href="/terms/">Terms</a>
@@ -295,10 +281,7 @@ document.getElementById("go").addEventListener("click",calc);
 document.querySelectorAll("#pay,#freq,#hours,#status,#pretax,#state").forEach(function(el){
   el.addEventListener("input",calc);el.addEventListener("change",calc);});
 calc();
-var io=new IntersectionObserver(function(es){
-  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+/* reveal handling is in the .reveal script below (adds .is-in) */
 </script>
 <script>
 (function(){var els=document.querySelectorAll('.reveal');
