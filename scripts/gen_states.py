@@ -33,7 +33,8 @@ _FLAT = {
     "michigan": (0.0425, 0),        # flat 4.25% of taxable income
     "north-carolina": (0.0425, 0),  # flat 4.25% for 2026
     "pennsylvania": (0.0307, 0),    # flat 3.07% of compensation
-    "utah": (0.0455, 0),            # flat 4.55% plus taxpayer credit (not modelled)
+    "utah": (0.0455, 0),           # flat 4.55% plus taxpayer credit (not modelled)
+    "ohio": (0.0275, 26050),       # 2026 flat 2.75% over $26,050 (HB 96)
 }
 _NO_TAX_EXTRA = ["florida", "nevada", "tennessee", "texas", "washington"]
 # States with a graduated schedule whose brackets are not in state_data.json (2026 schedules).
@@ -375,9 +376,96 @@ def compare_text(slug, s):
                                       money(hi[0]), hi[1], money(hi[0] - lo[0])))
     return head, body
 
+
+def bracket_table(s):
+    n = s["name"]
+    if s.get("none"):
+        return ("<p>%s does not tax wage income, so there is no state bracket to apply. "
+                "The only payroll deductions are federal income tax, Social Security and Medicare.</p>" % n)
+    br = sorted(s["brackets"], key=lambda b: b[0])
+    rows = []
+    lower = 0.0
+    for upper, rate in br:
+        if upper >= 999999999:
+            span = "%s and above" % money(lower) if lower else "All taxable income"
+        elif lower == 0:
+            span = "Up to %s" % money(upper)
+        else:
+            span = "%s to %s" % (money(lower), money(upper))
+        rows.append("<tr><td>%s</td><td>%.2f%%</td></tr>" % (span, rate * 100))
+        lower = float(upper)
+    return ("<p>%s brackets for 2026 apply to taxable wages after the %s state standard deduction.</p>"
+            % (n, money(s.get("std", 0))) +
+            "<div class=\"tablewrap\"><table class=\"data\"><thead><tr><th>Taxable annual income</th>"
+            "<th>State rate</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
+
+
+def hourly_table(s):
+    rows = []
+    for r in (15, 20, 25, 30, 40):
+        g = r * 40 * 52
+        st = state_tax(g, s)
+        f = federal_tax(g)
+        fi = fica(g)
+        net = g - f - fi - st
+        rows.append("<tr><td>$%d/hr</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                    % (r, money(g), money(st), money(f + fi), money(net)))
+    return ("<div class=\"tablewrap\"><table class=\"data\"><thead><tr><th>Hourly rate</th>"
+            "<th>Gross / year</th><th>State tax</th><th>Federal + FICA</th><th>Net / year</th></tr></thead>"
+            "<tbody>" + "".join(rows) + "</tbody></table></div>")
+
+
+def paycheck_table(s):
+    rows = []
+    for sal in SALARIES:
+        st = state_tax(sal, s)
+        f = federal_tax(sal)
+        fi = fica(sal)
+        net = sal - f - fi - st
+        rows.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+                    % (money(sal), money(f), money(fi), money(st), money(net),
+                       money(net / 26), money(net / 12)))
+    return ("<div class=\"tablewrap\"><table class=\"data\"><thead><tr><th>Salary</th>"
+            "<th>Federal tax</th><th>FICA</th><th>State tax</th><th>Net / year</th>"
+            "<th>Net biweekly</th><th>Net / month</th></tr></thead><tbody>" + "".join(rows) +
+            "</tbody></table></div>")
+
+
+def faq_rate(s):
+    n = s["name"]
+    if s.get("none"):
+        return "%s does not tax wages in 2026, so the state rate on a paycheck is 0%%." % n
+    br = sorted(s["brackets"], key=lambda b: b[0])
+    rates = sorted(set(r for _, r in br))
+    if len(rates) == 1:
+        return ("%s applies a flat %.2f%% rate to taxable wages above its %s standard deduction in 2026."
+                % (n, rates[0] * 100, money(s.get("std", 0))))
+    return ("%s uses %d brackets in 2026, from %.2f%% up to %.2f%%, applied after a %s standard deduction."
+            % (n, len(br), rates[0] * 100, rates[-1] * 100, money(s.get("std", 0))))
+
+
+def faq_salary(s):
+    sal = 75000
+    st = state_tax(sal, s)
+    f = federal_tax(sal)
+    fi = fica(sal)
+    net = sal - f - fi - st
+    return ("A $75,000 salary in %s leaves about %s a year after %s federal income tax, %s FICA and %s "
+            "state income tax - roughly %s a month or %s per biweekly check."
+            % (s["name"], money(net), money(f), money(fi), money(st), money(net / 12), money(net / 26)))
+
+
+def build_p(s):
+    return ("Gross pay is reduced by federal income tax (2026 single brackets after the $16,100 federal "
+            "standard deduction), FICA (6.2%% Social Security up to $184,500 and 1.45%% Medicare, plus "
+            "0.9%% above $200,000) and %s state income tax. This page assumes one job, single filing "
+            "status, no dependants and no pre-tax deductions; employer rounding can move a real stub by "
+            "a few dollars." % s["name"])
+
+
 def build(slug, s):
     global STATS
-    head_cmp, body_cmp = compare_text(slug, s) if _real(slug, s) else ("", "")
+    head_cmp, body_cmp = compare_text(slug, s)
     why_filing, why_pretax, why_local, why_credits, howto = why_text(slug, s)
     _ix = sum(ord(c) for c in slug)
     all_states = sorted(STATES.items())
@@ -437,6 +525,12 @@ def build(slug, s):
             .replace("{{STD_DEDUCT}}", money(STD_DEDUCT_SINGLE))
             .replace("{{SS_BASE}}", money(SS_WAGE_BASE))
             .replace("{{EXTRA_THRESHOLD}}", money(MED_EXTRA_THRESHOLD))
+            .replace("{{HOURLY_TABLE}}", hourly_table(s))
+            .replace("{{PAYCHECK_TABLE}}", paycheck_table(s))
+            .replace("{{BRACKET_TABLE}}", bracket_table(s))
+            .replace("{{BUILD_P}}", build_p(s))
+            .replace("{{FAQ_RATE}}", faq_rate(s))
+            .replace("{{FAQ_SALARY}}", faq_salary(s))
             .replace("{{LD}}", json.dumps(ld, separators=(",",":"), ensure_ascii=False)))
     return out
 

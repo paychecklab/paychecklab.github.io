@@ -173,17 +173,6 @@ def render(rate):
         'hours, not 48, unless the job gives you unpaid leave.</p>\n'
         '<h2 class="reveal" id="faq-h">Common questions</h2>\n'
         '<div class="faq">\n' + faq_html + '\n</div>\n'
-        '<!-- paylab-capture -->\n'
-        '<section class="capture" aria-labelledby="capture-h">\n'
-        '  <h2 id="capture-h">When the 2027 IRS tables drop, you will know first</h2>\n'
-        '  <p>' + capture_line(label) + '</p>\n'
-        '  <form class="capture-form" onsubmit="return false;">\n'
-        '    <label class="sr-only" for="' + email_id + '">Email address</label>\n'
-        '    <input id="' + email_id + '" type="email" name="email" required placeholder="you@example.com" autocomplete="email">\n'
-        '    <button type="submit">Notify me</button>\n'
-        '  </form>\n'
-        '  <p class="capture-note" role="status" aria-live="polite"></p>\n'
-        '</section>\n'
         '</main>')
 
     tpl = open(os.path.join(ROOT, "scripts", "state_template.html")).read()

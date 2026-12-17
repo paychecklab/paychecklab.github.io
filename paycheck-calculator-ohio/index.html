@@ -32,12 +32,12 @@
 <header>
 <div class="header-inner">
   <p class="brandline"><a href="/">PaycheckLab</a></p>
-  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+  <nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/">Calculator</a><a href="/about/">About</a></nav>
 </div>
 </header>
 <article>
 <h1>Ohio Paycheck Calculator 2026</h1>
-<p class="lead">Ohio has <strong>no state wage income tax</strong>, so take-home pay is federal income tax and FICA only.</p>
+<p class="lead">Ohio applies a <strong>flat 2.75%</strong> state income tax to taxable wages, on top of federal tax, Social Security and Medicare.</p>
 <div class="quickcalc">
   <h2 class="reveal">Try your salary in Ohio</h2>
   <div class="qc-row"><label class="field" for="qc-pay">Gross pay per year
@@ -45,7 +45,7 @@
   <p class="qc-out" id="qc-out" aria-live="polite"></p>
       <a class="cta" href="#table"><strong>See the full table</strong></a>
 
-  <script type="application/json" id="qc-data">{"brackets":[[999999999,0.0]],"std":0}</script>
+  <script type="application/json" id="qc-data">{"brackets":[[999999999,0.0275]],"std":26050}</script>
   <script>
 
 (function(){
@@ -76,48 +76,42 @@
 <table class="reveal" id="table">
 <thead><tr><th>Salary</th><th class="num">Net / year</th><th class="num">Net / mo</th><th class="num">Effective tax rate</th></tr></thead>
 <tbody>
-<tr><td>$50,000</td><td class="num">$42,355</td><td class="num">$3,530</td><td class="num">15.3%</td></tr>
-<tr><td>$75,000</td><td class="num">$61,592</td><td class="num">$5,133</td><td class="num">17.9%</td></tr>
-<tr><td>$100,000</td><td class="num">$79,180</td><td class="num">$6,598</td><td class="num">20.8%</td></tr>
+<tr><td>$50,000</td><td class="num">$41,696</td><td class="num">$3,475</td><td class="num">16.6%</td></tr>
+<tr><td>$75,000</td><td class="num">$60,246</td><td class="num">$5,021</td><td class="num">19.7%</td></tr>
+<tr><td>$100,000</td><td class="num">$77,146</td><td class="num">$6,429</td><td class="num">22.9%</td></tr>
 </tbody></table>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
 
-<h2 class="reveal">How the Ohio take-home figure is built</h2>
-<p>Start with gross wages, then subtract four things: federal income tax, Social Security, Medicare and state income tax. Federal tax uses the progressive 2026 brackets and a standard deduction of $16,100 for single filers. Social Security is 6.2% up to a wage cap of $184,500; Medicare is 1.45%, plus an extra 0.9% above $200,000. The state layer is then applied according to Ohio's schedule.</p>
+<h2 class="reveal">Take-home by hourly rate in Ohio</h2>
+<p>These rows use a 40-hour week (2,080 hours a year) and apply Ohio's own brackets, so the hourly figure is the annual net divided by 2,080.</p>
+<div class="tablewrap"><table class="data"><thead><tr><th>Hourly rate</th><th>Gross / year</th><th>State tax</th><th>Federal + FICA</th><th>Net / year</th></tr></thead><tbody><tr><td>$15/hr</td><td>$31,200</td><td>$142</td><td>$3,951</td><td>$27,108</td></tr><tr><td>$20/hr</td><td>$41,600</td><td>$428</td><td>$5,994</td><td>$35,178</td></tr><tr><td>$25/hr</td><td>$52,000</td><td>$714</td><td>$8,038</td><td>$43,248</td></tr><tr><td>$30/hr</td><td>$62,400</td><td>$1,000</td><td>$10,082</td><td>$51,319</td></tr><tr><td>$40/hr</td><td>$83,200</td><td>$1,572</td><td>$15,839</td><td>$65,790</td></tr></tbody></table></div>
+
+<h2 class="reveal">Take-home per paycheck in Ohio</h2>
+<div class="tablewrap"><table class="data"><thead><tr><th>Salary</th><th>Federal tax</th><th>FICA</th><th>State tax</th><th>Net / year</th><th>Net biweekly</th><th>Net / month</th></tr></thead><tbody><tr><td>$50,000</td><td>$3,820</td><td>$3,825</td><td>$659</td><td>$41,696</td><td>$1,604</td><td>$3,475</td></tr><tr><td>$75,000</td><td>$7,670</td><td>$5,738</td><td>$1,346</td><td>$60,246</td><td>$2,317</td><td>$5,021</td></tr><tr><td>$100,000</td><td>$13,170</td><td>$7,650</td><td>$2,034</td><td>$77,146</td><td>$2,967</td><td>$6,429</td></tr></tbody></table></div>
 
 <h2 class="reveal">What Ohio takes at each salary level</h2>
-<p>At $100,000 the state takes nothing, federal income tax is about $13,170 and FICA about $7,650, leaving $79,180; At $50,000 the state takes nothing, federal income tax is about $3,820 and FICA about $3,825, leaving $42,355; $75,000 gross in Ohio means $7,670 to federal income tax and $5,738 to FICA, with no state deduction and $61,592 net.</p>
-
-<h2 class="reveal">Why your real paycheck can be different</h2>
-<ul class="reveal">
-<li><strong>Filing status.</strong> Head-of-household filing sits between single and joint rates, so a parent claiming a dependent withholds less than the single-filer column used here.</li>
-<li><strong>Pre-tax deductions.</strong> A traditional 401(k) deferral leaves taxable wages untouched on both the federal return and the Ohio return, but Social Security and Medicare are still charged on the deferral.</li>
-<li><strong>Local taxes.</strong> Local add-ons vary by city, so two employees at the same salary in different parts of Ohio can see different withholding.</li>
-<li><strong>Credits.</strong> Refundable credits are outside this model; for a household that qualifies, the real effective tax rate on wages can be several points lower than the number here.</li>
-</ul>
+<p>On $100,000 gross, Ohio takes $2,034 (2.03% of gross), federal tax is $13,170, FICA is $7,650 and $77,146 is left; On $50,000 gross, Ohio takes $659 (1.32% of gross), federal tax is $3,820, FICA is $3,825 and $41,696 is left; $1,346 of Ohio wages goes to the state at this salary (1.79% effective), on top of $7,670 federal and $5,738 FICA, so the net figure is $60,246.</p>
 
 <h2 class="reveal">How Ohio taxes your paycheck</h2>
-<p>Ohio has no state wage income tax, so there is no state line on your paycheck and take-home is federal income tax plus FICA only.</p>
+<p>Ohio applies a <strong>flat 2.75%</strong> rate to state taxable wages after a standard deduction of <strong>$26,050</strong>.</p>
 <p></p>
+<p>Ohio has reciprocal agreements with Indiana, Kentucky, Michigan, Pennsylvania and West Virginia, covering nearly its whole border.</p>
 
-<div class="netcap">
-<p>The figure above tells you what Ohio takes. The other half of the money question is what you do with the rest - savings rate, debt payoff and whether your withholding matches your lifestyle.</p>
-<p>Every employer rounds slightly differently, so enter the real figures in the <a href="/">full calculator</a> and compare against an actual stub rather than any estimate.</p>
-</div>
+<h2 class="reveal">Where Ohio sits on a $75,000 salary</h2>
+<p>On an identical $75,000 salary a single filer keeps $60,246 in Ohio, which ranks 11 of the 50 states modelled here. The same salary keeps $55,594 in Oregon and $61,592 in Wyoming, so the state line alone moves the annual figure by $5,999.</p>
 
-<h2 class="reveal"></h2>
-<p></p>
+<h2 class="reveal">State tax brackets and deduction in Ohio</h2>
+<p>Ohio brackets for 2026 apply to taxable wages after the $26,050 state standard deduction.</p><div class="tablewrap"><table class="data"><thead><tr><th>Taxable annual income</th><th>State rate</th></tr></thead><tbody><tr><td>All taxable income</td><td>2.75%</td></tr></tbody></table></div>
 
-<h2 class="reveal">How to use a paycheck calculator correctly</h2>
-<p>Enter gross pay per check, pick the filing status that matches your W-4, then add any pre-tax 401(k) percentage. Compare against a real stub: payroll software rounds FICA and withholding slightly differently, so expect a few dollars of drift rather than a different answer.</p>
+<h2 class="reveal">How the Ohio take-home figure is built</h2>
+<p>Gross pay is reduced by federal income tax (2026 single brackets after the $16,100 federal standard deduction), FICA (6.2% Social Security up to $184,500 and 1.45% Medicare, plus 0.9% above $200,000) and Ohio state income tax. This page assumes one job, single filing status, no dependants and no pre-tax deductions; employer rounding can move a real stub by a few dollars.</p>
 
 <h2 class="reveal">Frequently asked questions</h2>
-<h3>Is the Ohio estimate accurate?</h3>
-<p>The federal layer uses 2026 IRS figures and current FICA rates. The state layer follows Ohio's published schedule. Neither accounts for personal credits, exemptions or local add-ons, so the number is a close baseline rather than a filing-quality result.</p>
-<h3>Does Ohio tax overtime differently?</h3>
-<p>Mostly no - Ohio treats overtime wages like ordinary wages. A few temporary exemptions have appeared in recent years, but they expire and rarely cover a full year.</p>
-<h3>What if I work in a different state than I live?</h3>
-<p>Ohio has reciprocal agreements with Indiana, Kentucky, Michigan, Pennsylvania and West Virginia, covering nearly its whole border.</p>
+<h3>What is the Ohio income tax rate for 2026?</h3>
+<p>Ohio applies a flat 2.75% rate to taxable wages above its $26,050 standard deduction in 2026.</p>
+<h3>How much take-home pay does $75,000 give in Ohio?</h3>
+<p>A $75,000 salary in Ohio leaves about $60,246 a year after $7,670 federal income tax, $5,738 FICA and $1,346 state income tax - roughly $5,021 a month or $2,317 per biweekly check.</p>
+<p>For filing status, pre-tax 401(k) contributions and hourly conversions, use the <a href="/">paycheck calculator</a> or read the <a href="/guides/">paycheck guides</a>.</p>
 
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p></footer>
 </article>

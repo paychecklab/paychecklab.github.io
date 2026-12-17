@@ -80,42 +80,36 @@
 </tbody></table>
 <a class="cta" href="/"><strong>Run your own numbers</strong><span>Free 2026 take-home pay calculator - federal, FICA and state tax included.</span></a>
 
-<h2 class="reveal">How the {{NAME}} take-home figure is built</h2>
-<p>Start with gross wages, then subtract four things: federal income tax, Social Security, Medicare and state income tax. Federal tax uses the progressive 2026 brackets and a standard deduction of {{STD_DEDUCT}} for single filers. Social Security is 6.2% up to a wage cap of {{SS_BASE}}; Medicare is 1.45%, plus an extra 0.9% above {{EXTRA_THRESHOLD}}. The state layer is then applied according to {{NAME}}'s schedule.</p>
+<h2 class="reveal">Take-home by hourly rate in {{NAME}}</h2>
+<p>These rows use a 40-hour week (2,080 hours a year) and apply {{NAME}}'s own brackets, so the hourly figure is the annual net divided by 2,080.</p>
+{{HOURLY_TABLE}}
+
+<h2 class="reveal">Take-home per paycheck in {{NAME}}</h2>
+{{PAYCHECK_TABLE}}
 
 <h2 class="reveal">What {{NAME}} takes at each salary level</h2>
 <p>{{STATE_TAX_BREAKDOWN}}</p>
 
-<h2 class="reveal">Why your real paycheck can be different</h2>
-<ul class="reveal">
-<li><strong>Filing status.</strong> {{WHY_FILING}}</li>
-<li><strong>Pre-tax deductions.</strong> {{WHY_PRETAX}}</li>
-<li><strong>Local taxes.</strong> {{WHY_LOCAL}}</li>
-<li><strong>Credits.</strong> {{WHY_CREDITS}}</li>
-</ul>
-
 <h2 class="reveal">How {{NAME}} taxes your paycheck</h2>
 <p>{{STATE_DETAIL}}</p>
 <p>{{NOTE}}</p>
-
-<div class="netcap">
-<p>The figure above tells you what {{NAME}} takes. The other half of the money question is what you do with the rest - savings rate, debt payoff and whether your withholding matches your lifestyle.</p>
-<p>{{CLOSING}}</p>
-</div>
+<p>{{RECIPROCITY}}</p>
 
 <h2 class="reveal">{{COMPARE_HEADING}}</h2>
 <p>{{COMPARE_BODY}}</p>
 
-<h2 class="reveal">How to use a paycheck calculator correctly</h2>
-<p>{{HOWTO}}</p>
+<h2 class="reveal">State tax brackets and deduction in {{NAME}}</h2>
+{{BRACKET_TABLE}}
+
+<h2 class="reveal">How the {{NAME}} take-home figure is built</h2>
+<p>{{BUILD_P}}</p>
 
 <h2 class="reveal">Frequently asked questions</h2>
-<h3>Is the {{NAME}} estimate accurate?</h3>
-<p>The federal layer uses 2026 IRS figures and current FICA rates. The state layer follows {{NAME}}'s published schedule. Neither accounts for personal credits, exemptions or local add-ons, so the number is a close baseline rather than a filing-quality result.</p>
-<h3>Does {{NAME}} tax overtime differently?</h3>
-<p>Mostly no - {{NAME}} treats overtime wages like ordinary wages. A few temporary exemptions have appeared in recent years, but they expire and rarely cover a full year.</p>
-<h3>What if I work in a different state than I live?</h3>
-<p>{{RECIPROCITY}}</p>
+<h3>What is the {{NAME}} income tax rate for 2026?</h3>
+<p>{{FAQ_RATE}}</p>
+<h3>How much take-home pay does $75,000 give in {{NAME}}?</h3>
+<p>{{FAQ_SALARY}}</p>
+<p>For filing status, pre-tax 401(k) contributions and hourly conversions, use the <a href="/">paycheck calculator</a> or read the <a href="/guides/">paycheck guides</a>.</p>
 
 <footer><p class="muted">Tax figures: IRS Rev. Proc. 2025-32, current FICA rates and state department of revenue schedules for tax year 2026. Not tax advice - confirm with the IRS or your state revenue agency.</p></footer>
 </article>

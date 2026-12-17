@@ -329,25 +329,6 @@ def build(slug, s):
         "<p>%s</p>\n" % budget +
         "<h2 class=\"reveal\">Common questions</h2>\n"
         "<div class=\"faq\">\n" + faq + "</div>\n" +
-        "<!-- paylab-capture -->\n"
-        "<section class=\"capture\" aria-labelledby=\"capture-h\">\n"
-        "  <h2 id=\"capture-h\">When the 2027 IRS tables drop, you will know first</h2>\n"
-        "  <p>%s</p>\n" % pick(i,
-            "One email when the 2027 IRS brackets and FICA caps are published, and what it changes for the "
-            "hourly rate you are on now.",
-            "Get told once when the new tax tables land, with the take-home difference for your rate and "
-            "hours, not a newsletter.",
-            "The 2027 tables in one email: new brackets, new FICA cap, and the net effect on an hourly "
-            "worker's check.",
-            "No drip campaign - a single message when the IRS publishes next year's figures, plus the "
-            "arithmetic for your current rate.") +
-        "  <form class=\"capture-form\" onsubmit=\"return false;\">\n"
-        "    <label class=\"sr-only\" for=\"cap-email-%s\">Email address</label>\n" % slug +
-        "    <input id=\"cap-email-%s\" type=\"email\" name=\"email\" required placeholder=\"you@example.com\" autocomplete=\"email\">\n" % slug +
-        "    <button type=\"submit\">Notify me</button>\n"
-        "  </form>\n"
-        "  <p class=\"capture-note\" role=\"status\" aria-live=\"polite\"></p>\n"
-        "</section>\n"
         "</main>"
     )
 
@@ -366,7 +347,7 @@ def build(slug, s):
     var r=parseFloat(rEl.value), h=parseFloat(hEl.value);
     if(!isFinite(r)||r<0||!isFinite(h)||h<=0){nEl.textContent='-';mEl.textContent='-';return;}
     var g=r*h*52;
-    var net=g-fed(g)-st(g)-Math.min(g,SSCAP)*SS-(g*MED+Math.max(0,g-ADDTH)*ADDT);
+    var net=g-fed(Math.max(0,g-STD))-st(g)-Math.min(g,SSCAP)*SS-(g*MED+Math.max(0,g-ADDTH)*ADDT);
     nEl.textContent=money(net); mEl.textContent=money(net/12);
     try{var k=location.pathname.replace(/\/$/,'')||'home';var l=JSON.parse(localStorage.getItem('paylab_calc')||'{}');l[k]={rate:r,hours:h};localStorage.setItem('paylab_calc',JSON.stringify(l));}catch(e){}
   }

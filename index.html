@@ -193,38 +193,6 @@
         <p>Each extra dollar is taxed at your marginal rate, plus 7.65% FICA, plus state. In the 24% federal bracket a $1,000 raise typically lands as $630 to $670.</p></details>
     
 
-<!-- paylab-capture -->
-<section class="capture" aria-labelledby="capture-h">
-  <h2 id="capture-h">When the 2027 IRS tables drop, you will know first</h2>
-  <p>Nothing else. One email when the brackets, standard deduction and FICA caps are published, plus a note on what actually changes for your paycheck.</p>
-  <form class="capture-form" onsubmit="return false;">
-    <label class="sr-only" for="cap-email-indexhtml">Email address</label>
-    <input id="cap-email-indexhtml" type="email" name="email" required placeholder="you@example.com" autocomplete="email">
-    <button type="submit">Notify me</button>
-  </form>
-  <p class="capture-note" role="status" aria-live="polite"></p>
-</section>
-<script>
-(function(){
-  var f=document.querySelector('.capture-form');
-  if(!f) return;
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var inp=f.querySelector('input[type=email]');
-    var note=document.querySelector('.capture-note');
-    var v=(inp.value||'').trim();
-    if(!note){return;}
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){note.textContent='That email looks off - mind checking it?';return;}
-    try{
-      var path=location.pathname.replace(/\/$/,'')||'home';
-      var list=JSON.parse(localStorage.getItem('paylab_capture')||'{}');
-      list[path]=v; localStorage.setItem('paylab_capture',JSON.stringify(list));
-    }catch(e){}
-    note.textContent='Saved. You will get the 2027 tables when they are published.';
-    f.querySelector('button').disabled=true;
-  });
-})();
-</script>
 </main>
 <nav class="foot" aria-label="Site">
   <a href="/">Home</a>
