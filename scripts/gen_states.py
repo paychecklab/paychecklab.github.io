@@ -27,25 +27,25 @@ _FLAT = {
 
     "colorado": (0.044, 0),         # flat 4.4% of federal taxable income
     "illinois": (0.0495, 0),        # flat 4.95%, no state standard deduction
-    "indiana": (0.0305, 0),         # flat 3.05% of adjusted gross income
+    "indiana": (0.0295, 0),         # flat 3.05% of adjusted gross income
     "kentucky": (0.035, 0),         # flat 3.5% for 2026
     "massachusetts": (0.05, 0),     # 5% flat on wages
     "michigan": (0.0425, 0),        # flat 4.25% of taxable income
-    "north-carolina": (0.0425, 0),  # flat 4.25% for 2026
+    "north-carolina": (0.0399, 0),  # flat 4.25% for 2026
     "pennsylvania": (0.0307, 0),    # flat 3.07% of compensation
-    "utah": (0.0455, 0),           # flat 4.55% plus taxpayer credit (not modelled)
+    "utah": (0.0450, 0),           # flat 4.55% plus taxpayer credit (not modelled)
     "ohio": (0.0275, 26050),       # 2026 flat 2.75% over $26,050 (HB 96)
 }
 _NO_TAX_EXTRA = ["florida", "nevada", "tennessee", "texas", "washington"]
 # States with a graduated schedule whose brackets are not in state_data.json (2026 schedules).
 _GRAD = {
-    "california": {"brackets": [[10756, .01], [25499, .02], [40244, .04], [55866, .06], [70606, .08],
-                                [360659, .093], [432787, .103], [721314, .113], [999999999, .123]],
+    "california": {"brackets": [[11079, .01], [26264, .02], [41452, .04], [57542, .06], [72724, .08],
+                                [371479, .093], [445771, .103], [742953, .113], [1000000, .123], [999999999, .133]],
                     "std": 5540},
     "new-york": {"brackets": [[8500, .04], [11700, .045], [13900, .0525], [80650, .0585], [215400, .0625],
                               [1077550, .0685], [5000000, .0965], [25000000, .103], [999999999, .109],
                               ], "std": 8000},
-    "georgia": {"brackets": [[999999999, .0539]], "std": 12000},
+    "georgia": {"brackets": [[999999999, .0519]], "std": 12000},
     "virginia": {"brackets": [[3000, .02], [5000, .03], [17000, .05], [999999999, .0575]], "std": 8000},
     "wisconsin": {"brackets": [[14680, .035], [29370, .044], [323290, .053], [999999999, .0765]],
                   "std": 13560},
@@ -53,13 +53,20 @@ _GRAD = {
                               [150000, .0525], [250000, .055], [999999999, .0575]], "std": 2550},
     "minnesota": {"brackets": [[31690, .0535], [104090, .068], [193240, .0785], [999999999, .0985]],
                   "std": 14850},
-    "missouri": {"brackets": [[1325, .02], [2650, .025], [3975, .03], [5290, .035], [6605, .04],
-                              [7920, .045], [999999999, .05]], "std": 14600},
+    "missouri": {"brackets": [[1348, 0.0], [2696, .02], [4044, .025], [5392, .03], [6740, .035],
+                              [8088, .04], [9436, .045], [999999999, .047]], "std": 16100},
     "montana": {"brackets": [[4730, .047], [999999999, .059]], "std": 5920},
     "oregon": {"brackets": [[4400, .0475], [11050, .0675], [125000, .0875], [999999999, .099]],
                "std": 2910},
     "new-jersey": {"brackets": [[20000, .014], [35000, .0175], [40000, .035], [75000, .05525],
                                 [500000, .0637], [1000000, .0897], [999999999, .1075]], "std": 0},
+}
+_NO_TAX_NOTES = {
+    "florida": "Florida has no state individual income tax on wages. The state relies on sales tax and corporate income tax; local property taxes are set by counties. Remote workers who move to Florida keep their federal and FICA lines but add no state wage withholding.",
+    "nevada": "Nevada has no state income tax on wages. Businesses pay a Modified Business Tax on payroll and a Commerce Tax, but those are employer taxes and are not deducted from an employee's paycheck. Sales and property taxes are separate.",
+    "tennessee": "Tennessee has no state income tax on wages; the Hall income tax on interest and dividends was repealed in 2021. The state relies on sales tax, which is among the highest combined rates in the country, plus business and property taxes. Cities do not levy their own income tax.",
+    "texas": "Texas has no state individual income tax on wages. Businesses pay a franchise tax on margins, and property taxes are locally set and relatively high. An employee's paycheck shows federal income tax and FICA, with no Texas withholding line.",
+    "washington": "Washington taxes no wage income. It levies a capital gains excise tax on high earners above a threshold and a business and occupation tax on businesses; employees see no state wage withholding.",
 }
 for _slug, _name in _EXTRA_NAMES.items():
     if _slug in _GRAD:
@@ -71,8 +78,8 @@ for _slug, _name in _EXTRA_NAMES.items():
                                   "note": ""})
     elif _slug in _NO_TAX_EXTRA:
         STATES.setdefault(_slug, {"name": _name, "brackets": [], "none": True, "std": 0,
-                                  "note": "%s has no state income tax on wages, so the state line on a "
-                                          "pay stub stays blank." % _name})
+                                  "note": _NO_TAX_NOTES.get(_slug, "%s has no state income tax on wages, so the state line on a "
+                                          "pay stub stays blank." % _name)})
     else:
         STATES.setdefault(_slug, {"name": _name, "brackets": [], "none": True, "std": 0,
                                   "note": ""})
@@ -124,11 +131,22 @@ def state_detail(s):
         top = max(rates)
         return (f"{n} applies a <strong>flat {top*100:.2f}%</strong> rate to state taxable wages "
                 f"after a standard deduction of <strong>{money(s.get('std',0))}</strong>.")
-    parts = ", ".join(f"{r*100:.2f}% above {money(u)}" for u, r in s["brackets"][:-1])
+    parts = []
+    prev = 0
+    for upper, rate in s["brackets"][:-1]:
+        if rate == 0:
+            parts.append(f"0% up to {money(upper)}")
+        elif prev == 0:
+            parts.append(f"{rate*100:.2f}% up to {money(upper)}")
+        else:
+            parts.append(f"{rate*100:.2f}% from {money(prev)} to {money(upper)}")
+        prev = upper
     top = max(rates) * 100
-    return (f"{n} uses a graduated schedule: {parts}, with a top rate of "
-            f"<strong>{top:.2f}%</strong> above {money(s['brackets'][-2][0])}, "
-            f"after a standard deduction of <strong>{money(s.get('std',0))}</strong>.")
+    tail = f", with a top rate of <strong>{top:.2f}%</strong> above {money(s['brackets'][-2][0])}"
+    if n == "California":
+        tail += " (the 13.30% top rate includes the 1% Mental Health Services Tax on taxable income above $1,000,000)"
+    return (f"{n} uses a graduated schedule: " + ", ".join(parts) + tail +
+            f", after a standard deduction of <strong>{money(s.get('std',0))}</strong>.")
 
 def lead_text(s):
     n = s["name"]

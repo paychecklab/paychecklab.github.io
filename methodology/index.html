@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffd249">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology - How PaycheckLab Calculates 2026 Take-Home Pay</title>
+<meta name="description" content="How PaycheckLab calculates 2026 take-home pay: federal brackets, FICA, state schedules, assumptions, sources and limitations.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PaycheckLab">
+<meta property="og:title" content="Methodology - How PaycheckLab Calculates 2026 Take-Home Pay">
+<meta property="og:description" content="How PaycheckLab calculates 2026 take-home pay: federal brackets, FICA, state schedules, assumptions, sources and limitations.">
+<meta property="og:url" content="https://paychecklab.app/methodology/">
+<meta property="og:image" content="https://paychecklab.app/favicon-192.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://paychecklab.app/favicon-192.png">
+<link rel="canonical" href="https://paychecklab.app/methodology/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Methodology - PaycheckLab","url":"https://paychecklab.app/methodology/","description":"How PaycheckLab calculates 2026 take-home pay: federal brackets, FICA, state schedules, assumptions, sources and limitations.","isPartOf":{"@type":"WebSite","name":"PaycheckLab","url":"https://paychecklab.app/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header><div class="header-inner"><p class="brandline"><a href="/">PaycheckLab</a></p><nav class="header-nav"><a href="/paycheck-calculator/">All states</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></div></header>
+<article>
+<a class="back" href="/">&larr; Paycheck calculator</a>
+<h1>Methodology</h1>
+<p>Last updated: 25 December 2026.</p>
+<p class="lead">PaycheckLab estimates US take-home pay for the 2026 tax year. Every calculator uses the same order of operations: annualise gross pay, subtract pre-tax deferrals, apply federal income tax, subtract FICA, then apply the state schedule. This page lists the sources and the limits of that model.</p>
+<h2 class="reveal">Federal income tax</h2>
+<p>Gross pay is annualised from the selected pay frequency. For hourly pay the model uses 52 weeks multiplied by hours per week. Traditional 401(k) contributions are subtracted from gross pay before federal and state income tax, but not before FICA. The standard deduction is <strong>$16,100</strong> for single filers, <strong>$32,200</strong> for married filing jointly and <strong>$24,150</strong> for heads of household. The remaining taxable income runs through the 2026 brackets published in <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="nofollow noopener">IRS Rev. Proc. 2025-32</a> and summarised in <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="nofollow noopener">IR-2025-103</a>.</p>
+<h2 class="reveal">FICA</h2>
+<p>Social Security is 6.2% of wages up to the 2026 wage base of <strong>$184,500</strong>; the maximum employee withholding is $11,439. Medicare is 1.45% of all wages, plus the 0.9% Additional Medicare Tax above $200,000 for single and head-of-household filers or $250,000 for married filing jointly. The wage base and COLA figures come from the <a href="https://www.ssa.gov/news/en/press/releases/2025-10-24.html" target="_blank" rel="nofollow noopener">SSA 2026 announcement</a>; the rates are on the IRS <a href="https://www.irs.gov/taxtopics/tc751" target="_blank" rel="nofollow noopener">FICA topic page</a>.</p>
+<h2 class="reveal">State income tax</h2>
+<p>State figures use each state's 2026 published schedule. Flat-rate states apply the single rate to state taxable wages after the state standard deduction where one is modelled. Graduated states apply each bracket to the slice of income in that bracket, in order, after the state deduction. States with no wage income tax show a zero state line. Local and county taxes, state credits, state-specific pretax items and reciprocal-agreement adjustments are not modelled. California's top rate is shown as 13.30% because it includes the 1% Mental Health Services Tax on taxable income above $1,000,000; the bracket table and the <a href="https://www.ftb.ca.gov/forms/2024/2024-540nr-booklet.html" target="_blank" rel="nofollow noopener">California Form 540NR instructions</a> show that surtax separately.</p>
+<h2 class="reveal">What the model does not include</h2>
+<p>The estimator does not model personal credits, itemised deductions, dependants, multiple jobs in one household, self-employment tax, local income taxes, payroll rounding, state disability insurance or benefit deductions other than a 401(k). It shows a single filer by default unless a filing status is selected. It is a baseline for understanding a paycheck, not a return or a payroll system.</p>
+<h2 class="reveal">Corrections and sources</h2>
+<p>If a rate, threshold or calculation looks wrong, send the page URL, the figure and the official source to <a href="mailto:hello@paychecklab.app">hello@paychecklab.app</a>. We check the official publication before changing a number and update the page and its source list together. The <a href="/guides/">guides</a> explain each part of the calculation with worked examples, and the <a href="/about/">about page</a> describes the site.</p>
+<h2 class="reveal">Advertising and independence</h2>
+<p>The site has applied for Google AdSense approval. If approved, advertising may appear alongside the calculators and guides. Advertising does not influence the tax figures, the sources or the editorial content. See the <a href="/privacy/">privacy policy</a> for data and cookie choices.</p>
+<nav class="related-nav" aria-label="Site"><a href="/">Calculator</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<footer><p class="muted">&copy; 2026 PaycheckLab &middot; Not tax advice</p></footer>
+</article>
+</div>
+</body>
+</html>
